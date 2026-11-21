@@ -118,8 +118,48 @@ const servicePillars = defaultPillars.map((pillar) => {
     subLinks: menuSubLinks,
   };
 });
-const defaultActiveId = 'it-lifecycle';
-const defaultPillar = servicePillars.find(p => p.id === defaultActiveId) || servicePillars[0];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const DIVISION_URL_MAP: Record<string, string> = {
+  '/information-management': 'information-management',
+  '/services/information-management': 'information-management',
+  '/it-lifecycle-services-destruction': 'it-lifecycle',
+  '/services/it-lifecycle-services-destruction': 'it-lifecycle',
+  '/services/it-lifecycle': 'it-lifecycle',
+  '/secure-shredding-document-integrity': 'secure-shredding',
+  '/services/secure-shredding-document-integrity': 'secure-shredding',
+  '/services/secure-destruction': 'secure-shredding',
+  '/moving-relocation-services': 'moving-relocation',
+  '/services/moving-relocation-services': 'moving-relocation',
+  '/services/relocation': 'moving-relocation',
+};
+
+let activePillarId = DIVISION_URL_MAP[currentPath] || '';
+let activeSubSlug = '';
+
+if (!activePillarId && currentPath.startsWith('/services/')) {
+  const currentSlug = currentPath.replace(/^\/services\//, '').split('/')[0];
+  const canonicalCurrent = getServiceCanonicalSlug(currentSlug);
+
+  for (const pillar of servicePillars) {
+    const matched = pillar.subLinks.find(
+      (link) => getServiceCanonicalSlug(link.slug) === canonicalCurrent || link.slug === currentSlug
+    );
+    if (matched) {
+      activePillarId = pillar.id;
+      activeSubSlug = getServiceCanonicalSlug(matched.slug);
+      break;
+    }
+  }
+}
+
+// Fallback to default if route is not a service page
+if (!activePillarId) {
+  activePillarId = 'it-lifecycle';
+}
+
+const activePillar = servicePillars.find(p => p.id === activePillarId) || servicePillars[0];
 ---
 
 <!-- =========================================================
@@ -153,7 +193,7 @@ const defaultPillar = servicePillars.find(p => p.id === defaultActiveId) || serv
 
           <div class="space-y-1">
             {servicePillars.map((pillar) => {
-              const isActive = pillar.id === defaultActiveId;
+              const isActive = pillar.id === activePillarId;
               return (
                 <a
                   href={`/${pillar.slug}`}
@@ -207,14 +247,14 @@ const defaultPillar = servicePillars.find(p => p.id === defaultActiveId) || serv
             id="active-pillar-title"
             class="services-middle-heading text-xs font-bold uppercase tracking-wider text-[#5A6874] transition-colors"
           >
-            {defaultPillar.title.toUpperCase()}
+            {activePillar.title.toUpperCase()}
           </h3>
         </div>
 
         <!-- DYNAMIC PANELS CONTAINER -->
         <div class="services-panels-container relative flex-1">
           {servicePillars.map((pillar) => {
-            const isActive = pillar.id === defaultActiveId;
+            const isActive = pillar.id === activePillarId;
             return (
               <div
                 id={`tab-panel-${pillar.id}`}
@@ -225,15 +265,26 @@ const defaultPillar = servicePillars.find(p => p.id === defaultActiveId) || serv
                 <div class="services-submenu grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-8 xl:gap-x-10 gap-y-3 lg:gap-y-3.5">
                   {pillar.subLinks.map((link) => {
                     const subSlug = getServiceCanonicalSlug(link.slug);
+                    const isLinkActive = isActive && (subSlug === activeSubSlug || currentPath === `/services/${subSlug}`);
                     return (
                       <a
                         href={`/services/${subSlug}`}
-                        class="service-link group flex flex-col justify-start py-0.5 text-[#1E293B] hover:text-[#0F623A] transition-colors duration-150 cursor-pointer"
+                        data-sub-slug={subSlug}
+                        class={`service-link group flex items-center justify-between py-0.5 transition-colors duration-150 cursor-pointer ${
+                          isLinkActive ? 'active-sublink text-[#0F623A] font-bold' : 'text-[#1E293B] hover:text-[#0F623A]'
+                        }`}
                       >
-
-                        <span class="text-[14.5px] lg:text-[15px] font-medium leading-normal whitespace-nowrap group-hover:text-[#0F623A] transition-colors">
+                        <span class={`text-[14.5px] lg:text-[15px] leading-normal whitespace-nowrap group-hover:text-[#0F623A] transition-colors ${
+                          isLinkActive ? 'text-[#0F623A] font-bold' : 'font-medium'
+                        }`}>
                           {link.name}
                         </span>
+                        <span
+                          class={`active-dot w-1.5 h-1.5 rounded-full bg-[#0F623A] shrink-0 ml-2 transition-opacity duration-150 ${
+                            isLinkActive ? 'opacity-100' : 'opacity-0'
+                          }`}
+                          aria-hidden="true"
+                        ></span>
                       </a>
                     );
                   })}
@@ -352,6 +403,11 @@ const defaultPillar = servicePillars.find(p => p.id === defaultActiveId) || serv
 
   #services-megamenu-panel .service-link:hover {
     color: #0F623A !important;
+  }
+
+  #services-megamenu-panel .service-link.active-sublink {
+    color: #0F623A !important;
+    font-weight: 700 !important;
   }
 
   #services-megamenu-panel .all-services-link {

@@ -253,6 +253,11 @@ export function openMenu(menuId: string, triggerType: 'hover' | 'click' = 'hover
     hideTimers.delete(menuId);
   }
 
+  // If opening services menu, sync active tab and sublink with current route
+  if (menuId === 'services') {
+    syncServicesActiveState(panel);
+  }
+
   activeMenuId = menuId;
   openedAt = Date.now();
   openedBy = triggerType;
@@ -347,10 +352,133 @@ function handleTriggerClick(event: MouseEvent, menuId: string) {
    INTERNAL PANEL INTERACTIONS (Tabs & Links)
 ========================================================= */
 
+const SERVICE_DIVISION_MAP: Record<string, string> = {
+  '/information-management': 'information-management',
+  '/services/information-management': 'information-management',
+  '/it-lifecycle-services-destruction': 'it-lifecycle',
+  '/services/it-lifecycle-services-destruction': 'it-lifecycle',
+  '/services/it-lifecycle': 'it-lifecycle',
+  '/secure-shredding-document-integrity': 'secure-shredding',
+  '/services/secure-shredding-document-integrity': 'secure-shredding',
+  '/services/secure-destruction': 'secure-shredding',
+  '/moving-relocation-services': 'moving-relocation',
+  '/services/moving-relocation-services': 'moving-relocation',
+  '/services/relocation': 'moving-relocation',
+};
+
+function syncServicesActiveState(panel: HTMLElement) {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const tabBtns = panel.querySelectorAll<HTMLElement>('.service-tab-btn');
+  const tabPanels = panel.querySelectorAll<HTMLElement>('.service-tab-panel');
+  const activeTitle = panel.querySelector<HTMLElement>('#active-pillar-title');
+  const allSubLinks = panel.querySelectorAll<HTMLAnchorElement>('.service-link');
+
+  let targetTabId: string | null = null;
+  let targetTitle: string = '';
+
+  // 1. Reset all sublinks
+  allSubLinks.forEach((link) => {
+    link.classList.remove('active-sublink', 'font-bold');
+    link.classList.add('font-medium');
+    const dot = link.querySelector<HTMLElement>('.active-dot');
+    if (dot) {
+      dot.classList.remove('opacity-100');
+      dot.classList.add('opacity-0');
+    }
+    const label = link.querySelector<HTMLElement>('span:first-child');
+    if (label) {
+      label.classList.remove('text-[#0F623A]', 'font-bold');
+      label.classList.add('font-medium');
+    }
+  });
+
+  // 2. Check if a sub-service link matches current URL
+  if (path.startsWith('/services/')) {
+    const currentSlug = path.replace(/^\/services\//, '').split('/')[0];
+
+    for (const link of allSubLinks) {
+      const href = link.getAttribute('href')?.replace(/\/+$/, '') || '';
+      const subSlug = link.getAttribute('data-sub-slug') || '';
+      const isMatch =
+        href === path ||
+        (subSlug && path === `/services/${subSlug}`) ||
+        (subSlug && subSlug.replace(/-services$/, '') === currentSlug.replace(/-services$/, ''));
+
+      if (isMatch) {
+        link.classList.add('active-sublink', 'font-bold');
+        link.classList.remove('font-medium');
+        const dot = link.querySelector<HTMLElement>('.active-dot');
+        if (dot) {
+          dot.classList.remove('opacity-0');
+          dot.classList.add('opacity-100');
+        }
+        const label = link.querySelector<HTMLElement>('span:first-child');
+        if (label) {
+          label.classList.add('text-[#0F623A]', 'font-bold');
+          label.classList.remove('font-medium');
+        }
+
+        const parentPanel = link.closest<HTMLElement>('.service-tab-panel');
+        if (parentPanel) {
+          targetTabId = parentPanel.id.replace('tab-panel-', '');
+        }
+        break;
+      }
+    }
+  }
+
+  // 3. If no sublink matched, check division hub mapping
+  if (!targetTabId) {
+    if (SERVICE_DIVISION_MAP[path]) {
+      targetTabId = SERVICE_DIVISION_MAP[path];
+    }
+  }
+
+  // 4. Default to 'it-lifecycle' if no service route matched
+  if (!targetTabId) {
+    targetTabId = 'it-lifecycle';
+  }
+
+  // 5. Find target title
+  const targetBtn = panel.querySelector<HTMLElement>(`.service-tab-btn[data-service-tab="${targetTabId}"]`);
+  if (targetBtn) {
+    targetTitle = targetBtn.getAttribute('data-pillar-title') || '';
+  }
+
+  // 6. Switch tab buttons
+  tabBtns.forEach((btn) => {
+    const isTarget = btn.getAttribute('data-service-tab') === targetTabId;
+    if (isTarget) {
+      btn.classList.add('active-tab', 'bg-[#C3E8D5]', 'text-[#0F172A]', 'font-semibold');
+      btn.classList.remove('text-[#1E293B]', 'hover:bg-[#E4EFE9]');
+    } else {
+      btn.classList.remove('active-tab', 'bg-[#C3E8D5]', 'text-[#0F172A]', 'font-semibold');
+      btn.classList.add('text-[#1E293B]', 'hover:bg-[#E4EFE9]');
+    }
+  });
+
+  if (activeTitle && targetTitle) {
+    activeTitle.textContent = targetTitle.toUpperCase();
+  }
+
+  tabPanels.forEach((panelItem) => {
+    if (panelItem.id === `tab-panel-${targetTabId}`) {
+      panelItem.classList.remove('hidden', 'opacity-0');
+      panelItem.classList.add('block', 'opacity-100');
+    } else {
+      panelItem.classList.add('hidden', 'opacity-0');
+      panelItem.classList.remove('block', 'opacity-100');
+    }
+  });
+}
+
 function initServicesTabs(panel: HTMLElement) {
   const tabBtns = panel.querySelectorAll<HTMLElement>('.service-tab-btn');
   const tabPanels = panel.querySelectorAll<HTMLElement>('.service-tab-panel');
   const activeTitle = panel.querySelector<HTMLElement>('#active-pillar-title');
+
+  // Initial sync with current route
+  syncServicesActiveState(panel);
 
   const switchTab = (tabId: string, pillarTitle?: string) => {
     tabBtns.forEach((btn) => {
@@ -370,13 +498,12 @@ function initServicesTabs(panel: HTMLElement) {
 
     tabPanels.forEach((panelItem) => {
       if (panelItem.id === `tab-panel-${tabId}`) {
-        panelItem.classList.remove('hidden');
+        panelItem.classList.remove('hidden', 'opacity-0');
         void panelItem.offsetHeight;
-        panelItem.classList.remove('opacity-0');
-        panelItem.classList.add('opacity-100');
+        panelItem.classList.add('block', 'opacity-100');
       } else {
         panelItem.classList.add('hidden', 'opacity-0');
-        panelItem.classList.remove('opacity-100');
+        panelItem.classList.remove('block', 'opacity-100');
       }
     });
   };
