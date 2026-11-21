@@ -7,6 +7,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/layout/Container.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import CTA from '../../components/global/cta.astro';
+import ServiceScenarios from '../../components/it-support/ServiceScenarios.astro';
+import ServiceScopeClarity from '../../components/it-support/ServiceScopeClarity.astro';
 import {
   allITSubServices,
   getITServiceBySlug,
@@ -86,7 +88,7 @@ const faqSchema = {
   <!-- =====================================================
        1. HERO SECTION (NO EYEBROW TAGS)
   ====================================================== -->
-  <section class="relative pt-8 sm:pt-12 pb-14 sm:pb-16 bg-gradient-to-b from-[#F2F8F5] via-white to-white border-b border-slate-100">
+  <section class="relative pt-8 sm:pt-12 pb-14 sm:pb-16 bg-transparent border-b border-slate-100">
     <Container>
       <!-- Clean Breadcrumb -->
       <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 mb-6" aria-label="Breadcrumbs">
@@ -176,10 +178,21 @@ const faqSchema = {
   </section>
 
   <!-- =====================================================
-       3. HIGH-LEVEL ENTERPRISE SECTION: SLA & ARCHITECTURE MATRIX
-       (Added as requested for high-level enterprise page depth)
+       3. WHERE THIS SERVICE ADDS VALUE (PRACTICAL BUSINESS SCENARIOS)
+       (Section 1: Reusable Editorial Scenario Cards)
   ====================================================== -->
-  <section class="py-16 sm:py-20 bg-[#F4F8F5] border-y border-slate-200/80">
+  <ServiceScenarios
+    serviceName={service.name}
+    categoryName={service.category}
+    heading={service.scenariosHeading || `When ${service.name} Makes a Difference`}
+    scenarios={service.scenarios}
+  />
+
+  <!-- =====================================================
+       4. HIGH-LEVEL ENTERPRISE SECTION: SLA & ARCHITECTURE MATRIX
+       (White background to maintain alternating rhythm)
+  ====================================================== -->
+  <section class="py-16 sm:py-20 bg-white border-b border-slate-100">
     <Container>
       <div class="max-w-3xl mx-auto text-center mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
@@ -193,10 +206,10 @@ const faqSchema = {
         </p>
       </div>
 
-      <!-- 4 Pillars Grid -->
+      <!-- 4 Pillars Grid (Slate-50 Cards on White Section) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- 1. Multi-Tier Escalation -->
-        <div class="p-6 rounded-[20px] bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="p-6 rounded-[20px] bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:bg-[#F2F8F5]/50 transition-colors">
           <div>
             <div class="w-10 h-10 rounded-[12px] bg-[#EAF5F1] text-[#07572F] flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -208,13 +221,13 @@ const faqSchema = {
               Immediate Tier-2 engineer intake without automated call queues, with direct escalation to senior infrastructure architects.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#07572F]">
+          <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
             15-Min Priority Triage
           </div>
         </div>
 
         <!-- 2. Nationwide Dispatch -->
-        <div class="p-6 rounded-[20px] bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="p-6 rounded-[20px] bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:bg-[#F2F8F5]/50 transition-colors">
           <div>
             <div class="w-10 h-10 rounded-[12px] bg-[#EAF5F1] text-[#07572F] flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -227,13 +240,13 @@ const faqSchema = {
               Dedicated field engineers dispatched from regional UK hubs with diagnostic gear, loan hardware, and replacement components.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#07572F]">
+          <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
             4-Hour Emergency Dispatch
           </div>
         </div>
 
         <!-- 3. Certified Security -->
-        <div class="p-6 rounded-[20px] bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="p-6 rounded-[20px] bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:bg-[#F2F8F5]/50 transition-colors">
           <div>
             <div class="w-10 h-10 rounded-[12px] bg-[#EAF5F1] text-[#07572F] flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -245,13 +258,13 @@ const faqSchema = {
               AES 256-bit encrypted connections, Cyber Essentials Plus accreditation, and immutable audit logs ensuring strict GDPR compliance.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#07572F]">
+          <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
             Bank-Grade Encryption
           </div>
         </div>
 
         <!-- 4. Transparent Governance -->
-        <div class="p-6 rounded-[20px] bg-white border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="p-6 rounded-[20px] bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:bg-[#F2F8F5]/50 transition-colors">
           <div>
             <div class="w-10 h-10 rounded-[12px] bg-[#EAF5F1] text-[#07572F] flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
@@ -263,7 +276,7 @@ const faqSchema = {
               Real-time ticket tracking, 99.4% first-contact resolution, dedicated Technical Account Managers, and zero long-term lock-in.
             </p>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-semibold text-[#07572F]">
+          <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
             99.4% First-Contact Fix
           </div>
         </div>
@@ -272,9 +285,10 @@ const faqSchema = {
   </section>
 
   <!-- =====================================================
-       4. OPERATIONAL WORKFLOW (4-STEP PROCESS)
+       5. OPERATIONAL WORKFLOW (4-STEP PROCESS)
+       (Light green background to maintain alternating rhythm)
   ====================================================== -->
-  <section class="py-14 sm:py-20 bg-white border-b border-slate-100">
+  <section class="py-14 sm:py-20 bg-[#F4F8F5] border-y border-slate-200/80">
     <Container>
       <div class="max-w-3xl mx-auto text-center mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
@@ -285,26 +299,27 @@ const faqSchema = {
         </h2>
       </div>
 
+      <!-- 4-Step Grid (White Cards on Light Green Section) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-[18px] bg-slate-50 border border-slate-200/80 shadow-2xs">
+        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
           <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">1</div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Rapid Triage</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Ticket logged via portal, phone hotline, or automated telemetry with priority SLA tagging.</p>
         </div>
 
-        <div class="p-6 rounded-[18px] bg-slate-50 border border-slate-200/80 shadow-2xs">
+        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
           <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">2</div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Diagnostic Analysis</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Certified engineers conduct root-cause diagnostics via secure remote session or field dispatch.</p>
         </div>
 
-        <div class="p-6 rounded-[18px] bg-slate-50 border border-slate-200/80 shadow-2xs">
+        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
           <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">3</div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Permanent Resolution</h3>
           <p class="text-xs text-slate-600 leading-relaxed">Implementation of tested configurations, component swaps, firmware updates, or patches.</p>
         </div>
 
-        <div class="p-6 rounded-[18px] bg-slate-50 border border-slate-200/80 shadow-2xs">
+        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
           <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">4</div>
           <h3 class="text-base font-bold text-slate-900 mb-1.5">Verification &amp; Close</h3>
           <p class="text-xs text-slate-600 leading-relaxed">User verification, automated telemetry audit, and post-incident documentation sign-off.</p>
@@ -314,7 +329,17 @@ const faqSchema = {
   </section>
 
   <!-- =====================================================
-       5. FREQUENTLY ASKED QUESTIONS (8 TO 10 Q&As)
+       6. SCOPE, HANDOVER & ACCOUNTABILITY (SERVICE CLARITY)
+       (Section 2: Reusable Scope & Governance Framework)
+  ====================================================== -->
+  <ServiceScopeClarity
+    serviceName={service.name}
+    heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
+    scopeItems={service.scopeItems}
+  />
+
+  <!-- =====================================================
+       7. FREQUENTLY ASKED QUESTIONS (8 TO 10 Q&As)
        (Uses exact unified FAQSection design as free-collection subpages)
   ====================================================== -->
   <FAQSection

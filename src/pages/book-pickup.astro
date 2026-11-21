@@ -39,7 +39,7 @@ const pageDescription = "Book an IT equipment collection. Choose from Free Natio
   <!-- =====================================================
        1. HERO HEADER SECTION
        ===================================================== -->
-  <section class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 bg-[#0A1A16] text-white overflow-hidden">
+  <section id="hero-book-pickup" class="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24 bg-[#0A1A16] text-white overflow-hidden">
     <!-- Ambient Backdrop Effects -->
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(20,107,92,0.4),rgba(10,26,22,0))] pointer-events-none"></div>
     <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
@@ -52,13 +52,11 @@ const pageDescription = "Book an IT equipment collection. Choose from Free Natio
           <span>/</span>
           <a href="/collection/all-equipement" class="hover:text-white transition-colors">IT Equipment Collection</a>
           <span>/</span>
-          <span class="text-white font-medium">Book a Pickup</span>
+          <span class="text-white !text-white font-medium">Book a Pickup</span>
         </nav>
 
-       
-
         <!-- Headline -->
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white font-display leading-[1.12] mb-5">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white !text-white font-display leading-[1.12] mb-5">
           Book Your IT Equipment Pickup
         </h1>
 
@@ -1296,3 +1294,20 @@ const pageDescription = "Book an IT equipment collection. Choose from Free Natio
   setupBookingTabs();
   document.addEventListener('astro:page-load', setupBookingTabs);
 </script>
+
+<style>
+  /* Dark Hero Section - Bulletproof White Text */
+  #hero-book-pickup h1 {
+    color: #FFFFFF !important;
+  }
+  #hero-book-pickup p {
+    color: #CBD5E1 !important;
+  }
+  #hero-book-pickup nav a,
+  #hero-book-pickup nav span {
+    color: rgba(110, 231, 183, 0.9) !important;
+  }
+  #hero-book-pickup nav span:last-child {
+    color: #FFFFFF !important;
+  }
+</style>

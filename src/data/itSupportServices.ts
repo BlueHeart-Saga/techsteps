@@ -1,3 +1,14 @@
+export interface ITScenario {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ITScopeItem {
+  title: string;
+  description: string;
+}
+
 export interface ITSubService {
   slug: string;
   name: string;
@@ -10,6 +21,10 @@ export interface ITSubService {
   sla: string;
   customRoute?: string; // If reusing an existing page
   faqs: { question: string; answer: string }[];
+  scenariosHeading?: string;
+  scenarios?: ITScenario[];
+  scopeHeading?: string;
+  scopeItems?: ITScopeItem[];
 }
 
 export interface ITCategory {
@@ -47,6 +62,48 @@ export const itSupportCategories: ITCategory[] = [
           'Silent remote patch deployment & background maintenance'
         ],
         sla: '15-minute critical response',
+        scenariosHeading: 'When Remote IT Support Makes a Difference',
+        scenarios: [
+          {
+            number: '01',
+            title: 'An employee cannot access a business application',
+            description: 'Rapid remote triage to diagnose user profile errors, SSO token faults, or cloud permissions. Engineers investigate the user, device, and network path without disrupting team operations.'
+          },
+          {
+            number: '02',
+            title: 'A workstation is disrupting daily work',
+            description: 'Diagnostic investigation into system hangs, driver crashes, memory leaks, or software conflicts via secure background telemetry without waiting for on-site travel.'
+          },
+          {
+            number: '03',
+            title: 'Several users experience the same issue',
+            description: 'Correlating simultaneous disruption across departments to isolate shared VPN bottlenecks, local DNS failures, or SaaS outages, coordinating a single unified fix.'
+          },
+          {
+            number: '04',
+            title: 'Your internal IT team needs additional capacity',
+            description: 'Supplementary first-line intake and overflow triage during peak project migrations, holidays, or out-of-hours shifts with comprehensive ticket documentation.'
+          }
+        ],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+            title: 'Scope confirmation',
+            description: 'Agree on affected systems, required administrative access, and the exact technical steps before any remote session begins.'
+          },
+          {
+            title: 'Controlled execution',
+            description: 'Carry out authorized technical work using encrypted tools with appropriate operational safeguards and rollback plans.'
+          },
+          {
+            title: 'Clear service records',
+            description: 'Provide an immutable service record detailing actions taken, root causes identified, and post-resolution recommendations.'
+          },
+          {
+            title: 'Escalation when required',
+            description: 'Seamless escalation to senior infrastructure specialists or regional on-site dispatch if physical hardware intervention is required.'
+          }
+        ],
         faqs: [
           {
             question: 'How fast do your remote technicians respond?',
@@ -82,6 +139,48 @@ export const itSupportCategories: ITCategory[] = [
           'Emergency disaster recovery site deployment'
         ],
         sla: '4-hour nationwide on-site dispatch',
+                scenariosHeading: 'When Onsite IT Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Critical server hardware failure or storage controller fault',
+                    description: 'Field engineer dispatched with certified replacement modules, RAID controllers, and diagnostic probes to restore infrastructure without shipping delays.'
+          },
+          {
+                    number: '02',
+                    title: 'Multi-workstation network cabling or physical port failure',
+                    description: 'On-site cable continuity testing, patch panel re-termination, and managed switch replacement to re-establish desktop connectivity across departments.'
+          },
+          {
+                    number: '03',
+                    title: 'Executive workspace setup or high-priority board meeting tech',
+                    description: 'Dedicated white-glove floor technician presence to set up AV gear, executive docking stations, and test video conferencing reliability before scheduled sessions.'
+          },
+          {
+                    number: '04',
+                    title: 'Periodic preventive office floor-walking and audit',
+                    description: 'Scheduled engineering walkthroughs to inspect physical cabling hygiene, test UPS batteries, clear hardware faults, and resolve accumulated user desktop snags.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Onsite attendance agreement',
+                    description: 'Establish confirmed arrival window, premises security pass clearance, and access protocols for comms rooms.'
+          },
+          {
+                    title: 'Physical inspection & diagnostics',
+                    description: 'Carry out hardware testing, structured cabling tracing, or component replacement using certified static-safe tools.'
+          },
+          {
+                    title: 'Return-to-service validation',
+                    description: 'Comprehensive live testing with local users to verify normal operation before engineer leaves site.'
+          },
+          {
+                    title: 'Field documentation sign-off',
+                    description: 'Detailed work log detailing parts replaced, configuration changes made, and post-visit recommendations.'
+          }
+],
         faqs: [
           {
             question: 'Which areas of the UK do you cover for on-site support?',
@@ -113,6 +212,48 @@ export const itSupportCategories: ITCategory[] = [
           'Multi-factor authentication (MFA) and SSO policy enforcement'
         ],
         sla: '1-hour escalated engineering triage',
+                scenariosHeading: 'When Technical Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Complex line-of-business application crash or database lock',
+                    description: 'Tier-3 technical investigation into SQL connection timeouts, runtime errors, and dependency conflicts to restore software functionality.'
+          },
+          {
+                    number: '02',
+                    title: 'Legacy software compatibility failure after system upgrade',
+                    description: 'Troubleshooting application virtualization, legacy API emulation, and permission requirements to preserve critical workflows.'
+          },
+          {
+                    number: '03',
+                    title: 'Security certificate expiration or SSL communication error',
+                    description: 'Diagnostic renewal and binding of TLS/SSL certificates across web servers, internal APIs, and mail transport layers.'
+          },
+          {
+                    number: '04',
+                    title: 'Cross-platform data synchronization failures',
+                    description: 'Investigating cloud storage sync halts, API webhooks, and endpoint telemetry to resolve data discrepancies between systems.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Technical intake & logs analysis',
+                    description: 'Review system event logs, crash dumps, and application architecture before deploying code or configuration changes.'
+          },
+          {
+                    title: 'Controlled diagnostic environment',
+                    description: 'Isolate faults in sandbox or staging environments when necessary to prevent impact on live business operations.'
+          },
+          {
+                    title: 'Root-cause remediation',
+                    description: 'Implement permanent bug fixes, registry corrections, or driver updates rather than temporary workarounds.'
+          },
+          {
+                    title: 'Handover documentation',
+                    description: 'Supply technical incident report outlining failure mechanics, solution deployed, and preventive configurations.'
+          }
+],
         faqs: [
           {
             question: 'Can your team liaison directly with our software vendors?',
@@ -140,6 +281,48 @@ export const itSupportCategories: ITCategory[] = [
           'System integrity verification (SFC/DISM automation)'
         ],
         sla: 'Same-day diagnostic resolution',
+                scenariosHeading: 'When IT Troubleshooting Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Intermittent performance bottlenecks slowing daily operations',
+                    description: 'Systematic bottleneck profiling across CPU throttling, disk I/O latency, and memory leaks to locate the exact source of sluggishness.'
+          },
+          {
+                    number: '02',
+                    title: 'Recurring blue screens (BSOD) or kernel panics on staff machines',
+                    description: 'Kernel dump analysis, driver stack inspection, and memory hardware diagnostics to eliminate unpredictable crashes.'
+          },
+          {
+                    number: '03',
+                    title: 'Mysterious network packet loss or VoIP call dropouts',
+                    description: 'Wireshark packet inspection, QoS queue auditing, and hop-by-hop latency tracing to pinpoint degraded network links.'
+          },
+          {
+                    number: '04',
+                    title: 'Peripherals failing to connect across USB-C or Thunderbolt docks',
+                    description: 'Firmware updates, controller renegotiation, and power-state debugging to resolve docking station anomalies.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Hypothesis & diagnostics plan',
+                    description: 'Define structured troubleshooting isolation steps to prevent random trial-and-error changes.'
+          },
+          {
+                    title: 'Methodical isolation',
+                    description: 'Systematically rule out hardware, OS, driver, and network layers with diagnostic verification at each phase.'
+          },
+          {
+                    title: 'Definitive resolution',
+                    description: 'Apply targeted fix, update firmware or replace degraded components to resolve the root underlying fault.'
+          },
+          {
+                    title: 'Post-triage monitoring',
+                    description: '24-hour observation period to confirm the symptom does not recur under standard operational load.'
+          }
+],
         faqs: [
           {
             question: 'What happens if a workstation cannot be repaired software-wise?',
@@ -175,6 +358,48 @@ export const itSupportCategories: ITCategory[] = [
           'Secure high-density employee Wi-Fi coverage'
         ],
         sla: 'Turnkey project milestones with 0-downtime go-live',
+                scenariosHeading: 'When Office IT Setup Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Moving into a new commercial office or expanding floors',
+                    description: 'End-to-end IT commissioning: structured Cat6 cabling, comms rack mounting, Wi-Fi heatmapping, and workstation docking readiness.'
+          },
+          {
+                    number: '02',
+                    title: 'Rapid team expansion requiring standardized desk IT',
+                    description: 'Bulk deployment of pre-imaged dual-screen workstations, cable management spines, ergonomic monitor arms, and VoIP phones.'
+          },
+          {
+                    number: '03',
+                    title: 'Modernising hybrid meeting rooms and boardrooms',
+                    description: 'Installation of Microsoft Teams / Zoom certified meeting room systems, ceiling mic arrays, and 4K displays with one-touch join.'
+          },
+          {
+                    number: '04',
+                    title: 'Segregating secure corporate and guest network infrastructure',
+                    description: 'Configuring VLAN segmentation, PoE switch provisioning, and secure guest Wi-Fi portals compliant with ISO 27001.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Site survey & floor plan mapping',
+                    description: 'Audit power outlets, patch panel capacities, ISP demarcation points, and desk layout specifications.'
+          },
+          {
+                    title: 'Scheduled staging & deployment',
+                    description: 'Structured physical assembly, neat Velcro cable loom management, and firmware provisioning outside core business hours.'
+          },
+          {
+                    title: 'Connectivity & acceptance testing',
+                    description: 'Full throughput certification on every wall port, Wi-Fi signal verification, and multi-user login stress tests.'
+          },
+          {
+                    title: 'Handover documentation & floor plan',
+                    description: 'Deliver complete as-built network rack diagrams, port patch registers, and equipment asset inventories.'
+          }
+],
         faqs: [
           {
             question: 'Can you work outside normal office hours during an office setup?',
@@ -203,6 +428,48 @@ export const itSupportCategories: ITCategory[] = [
         ],
         sla: 'Weekend turnaround with Day-1 go-live guarantee',
         customRoute: '/moving-relocation-services',
+                scenariosHeading: 'When Office IT Relocation Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Full corporate headquarters move to a new premises',
+                    description: 'Coordinated de-commissioning, flight-case transit, and re-commissioning of comms racks, servers, and multi-floor workstation fleets.'
+          },
+          {
+                    number: '02',
+                    title: 'Zero-downtime weekend server migration',
+                    description: 'Scheduled out-of-hours de-racking on Friday evening, secure GPS-tracked transport, and re-racking with full testing by Sunday afternoon.'
+          },
+          {
+                    number: '03',
+                    title: 'Inter-floor office consolidation or departmental restructuring',
+                    description: 'Systematic audit, tagging, and relocation of IT assets with cable dressing and desk re-patching.'
+          },
+          {
+                    number: '04',
+                    title: 'Disposal of redundant legacy hardware during relocation',
+                    description: 'Integrated certified ITAD collection for surplus equipment with compliant data sanitisation and zero-landfill recycling.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Pre-move audit & inventory manifest',
+                    description: 'Document every MAC address, asset serial number, and cabling port map prior to unplugging any hardware.'
+          },
+          {
+                    title: 'Secure chain-of-custody transit',
+                    description: 'Transportation in anti-static padded flight cases inside dedicated GPS-tracked security vehicles.'
+          },
+          {
+                    title: 'Re-installation & systems boot',
+                    description: 'Exact rack elevation re-assembly, patch lead replication, power sequencing, and SAN/switch health checks.'
+          },
+          {
+                    title: 'Monday morning floor support',
+                    description: 'Dedicated on-site engineering presence during the first working day to assist employees with immediate desk questions.'
+          }
+],
         faqs: [
           {
             question: 'How do you ensure zero data loss during server moves?',
@@ -230,6 +497,48 @@ export const itSupportCategories: ITCategory[] = [
           'Core and distribution switch firmware updates'
         ],
         sla: '24/7 infrastructure telemetry monitoring',
+                scenariosHeading: 'When IT Infrastructure Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Hypervisor or virtual machine cluster performance degradation',
+                    description: 'Balancing compute workloads, resolving VM disk contention, and optimizing storage IOPS across VMware ESXi or Hyper-V clusters.'
+          },
+          {
+                    number: '02',
+                    title: 'Storage Area Network (SAN) or NAS capacity alerts',
+                    description: 'Expanding LUN allocations, optimizing RAID arrays, configuring tiered storage, and decommissioning redundant volume snapshots.'
+          },
+          {
+                    number: '03',
+                    title: 'Active Directory corruption or domain controller replication failure',
+                    description: 'Metadata cleanups, FSMO role verifications, and DNS zone integrity repairs to preserve domain authentication.'
+          },
+          {
+                    number: '04',
+                    title: 'Server room environmental & UPS battery alerts',
+                    description: 'Inspecting cooling efficiency, sensor telemetry, automatic transfer switches (ATS), and UPS runtime reserves.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Infrastructure discovery & topology review',
+                    description: 'Map interconnected switches, hosts, SAN fabrics, and domain controllers before implementing changes.'
+          },
+          {
+                    title: 'Change control execution',
+                    description: 'Implement infrastructure maintenance within agreed change windows with documented rollback safeguards.'
+          },
+          {
+                    title: 'Cluster health & redundancy checks',
+                    description: 'Verify failover high-availability (HA), quorum voting, and disaster recovery replication integrity.'
+          },
+          {
+                    title: 'Audit & configuration log',
+                    description: 'Provide updated topology schematics, capacity trend forecasts, and maintenance record logs.'
+          }
+],
         faqs: [
           {
             question: 'How often should UPS backup batteries be tested?',
@@ -257,6 +566,48 @@ export const itSupportCategories: ITCategory[] = [
           'AirPrint and mobile printing configuration'
         ],
         sla: 'Same-day driver & spooler resolution',
+                scenariosHeading: 'When Printer & Scanner Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Departmental multifunction printer (MFP) unreachable across network',
+                    description: 'Resolving static IP conflicts, print queue locks, DHCP reservations, and print server spooler services.'
+          },
+          {
+                    number: '02',
+                    title: 'Scan-to-email or scan-to-folder authentication failures',
+                    description: 'Updating SMTP TLS settings, SMBv2/v3 file sharing permissions, and Active Directory service accounts on scanner units.'
+          },
+          {
+                    number: '03',
+                    title: 'Secure follow-me print and badge swipe reader outages',
+                    description: 'Troubleshooting PaperCut/SafeCom server connectivity, RFID card badge readers, and release queue synchronization.'
+          },
+          {
+                    number: '04',
+                    title: 'Heavy-duty paper feed jams, roller wear, and printhead streaks',
+                    description: 'Physical maintenance, feed roller replacement, fuser unit checks, and calibration for crisp output.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Device communication audit',
+                    description: 'Verify IP routing, print server communication, driver compatibility, and firmware versions.'
+          },
+          {
+                    title: 'Driver & protocol configuration',
+                    description: 'Deploy uniform PCL/PostScript universal drivers across corporate Windows, macOS, and mobile endpoints.'
+          },
+          {
+                    title: 'Functional verification test',
+                    description: 'Test duplex printing, high-resolution scanning, secure PIN release, and accounting log tracking.'
+          },
+          {
+                    title: 'Maintenance & fleet documentation',
+                    description: 'Record consumables status, counter readings, and device IP documentation in central asset register.'
+          }
+],
         faqs: [
           {
             question: 'Do you support multi-function copiers from major brands?',
@@ -292,6 +643,48 @@ export const itSupportCategories: ITCategory[] = [
           'Loaner laptop provision during extended hardware services'
         ],
         sla: 'Next business day replacement options',
+                scenariosHeading: 'When Desktop & Laptop Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Laptop screen cracked or battery swelling during active project',
+                    description: 'Expedited on-site or courier display replacement, OEM battery swap, and electrical safety inspection.'
+          },
+          {
+                    number: '02',
+                    title: 'Workstation overheating, thermal throttling, and fan noise',
+                    description: 'Internal heatsink de-dusting, high-performance thermal paste re-application, and chassis airflow optimization.'
+          },
+          {
+                    number: '03',
+                    title: 'Keyboard liquid spillage or chassis impact damage',
+                    description: 'Component-level diagnostic assessment, keyboard replacement, and motherboard ultrasonic cleaning to salvage device.'
+          },
+          {
+                    number: '04',
+                    title: 'Mass hardware upgrade to NVMe SSDs and high-capacity RAM',
+                    description: 'Zero-data-loss drive cloning, memory module installation, and benchmark verification to extend device lifespan.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Diagnostic assessment & quote',
+                    description: 'Conduct hardware component testing and provide upfront approval of repair costs and OEM part availability.'
+          },
+          {
+                    title: 'Cleanroom bench repair',
+                    description: 'Anti-static ESD-controlled repair using genuine manufacturer components with certified torque standards.'
+          },
+          {
+                    title: 'Quality assurance & burn-in test',
+                    description: 'Run diagnostic stress benchmarks on CPU, memory, battery charging cycles, and display integrity.'
+          },
+          {
+                    title: 'Warranty & return manifest',
+                    description: 'Supply repair warranty certificate, component serial numbers, and return-to-service sign-off.'
+          }
+],
         faqs: [
           {
             question: 'Can you support both Apple Mac and Windows PC environments?',
@@ -319,6 +712,48 @@ export const itSupportCategories: ITCategory[] = [
           'Internal fan cleaning, bearing re-lubrication, and thermal pad repasting'
         ],
         sla: '24-to-48 hour workshop turnaround',
+                scenariosHeading: 'When Hardware Repair Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Mission-critical server power supply unit (PSU) redundancy failure',
+                    description: 'Hot-swapping redundant power supplies, verifying circuit loads, and testing voltage rails without taking server offline.'
+          },
+          {
+                    number: '02',
+                    title: 'RAID array degraded with failed enterprise SAS hard drives',
+                    description: 'Hot-swapping failed drives, monitoring RAID rebuild progress, and validating volume parity without data loss.'
+          },
+          {
+                    number: '03',
+                    title: 'Laptop motherboard power rail short circuit or blown capacitor',
+                    description: 'Board-level micro-soldering, SMD component replacement, and power IC testing to avoid costly full motherboard replacement.'
+          },
+          {
+                    number: '04',
+                    title: 'Damaged USB-C charging ports or ethernet socket pins',
+                    description: 'Surface-mount connector re-soldering, track repair, and structural anchoring to restore robust physical connectivity.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Diagnostic triage & component sourcing',
+                    description: 'Identify fault down to component level and obtain client approval before proceeding with hardware work.'
+          },
+          {
+                    title: 'Certified static-safe repair',
+                    description: 'Execute repair under strict ESD protocols using precision soldering stations and genuine replacement parts.'
+          },
+          {
+                    title: 'Extended load & temperature testing',
+                    description: 'Subject repaired hardware to full thermal load tests to verify stability under demanding operational conditions.'
+          },
+          {
+                    title: 'Repair certification & warranty',
+                    description: 'Issue detailed repair certificate specifying parts replaced with 90-day comprehensive repair warranty.'
+          }
+],
         faqs: [
           {
             question: 'Do repairs come with a warranty?',
@@ -346,6 +781,48 @@ export const itSupportCategories: ITCategory[] = [
           'Asset tag barcode application and serial inventory logging'
         ],
         sla: 'Certified installation sign-off report',
+                scenariosHeading: 'When Hardware Installation Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Mounting new enterprise rack servers and SAN enclosures',
+                    description: 'Precision rack elevation mounting, redundant PDU power cabling, and dual-redundant 10GbE SFP+ optical fiber uplinks.'
+          },
+          {
+                    number: '02',
+                    title: 'Deploying multi-monitor trading or CAD design workstations',
+                    description: 'Installing ergonomic multi-arm desk mounts, high-refresh DisplayPort cables, and calibrated color profiles.'
+          },
+          {
+                    number: '03',
+                    title: 'Installing uninterruptible power supply (UPS) systems in comms rooms',
+                    description: 'Rack-mounting smart UPS units, wiring automatic bypass switches, and setting up graceful server shutdown telemetry.'
+          },
+          {
+                    number: '04',
+                    title: 'Replacing legacy core network switches with managed PoE+ units',
+                    description: '1-to-1 port migration mapping, labeled patch cord replacement, and trunk link verification with zero configuration loss.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Pre-installation engineering check',
+                    description: 'Verify rack RU clearance, thermal headroom, PDU power loads, and switch port availability.'
+          },
+          {
+                    title: 'Structured mechanical mounting',
+                    description: 'Secure rail-kit mounting, cable management arm fitting, and color-coded labeled cabling.'
+          },
+          {
+                    title: 'Power-on sequencing & firmware update',
+                    description: 'Controlled initial boot, management controller (iDRAC/iLO) configuration, and latest firmware flashing.'
+          },
+          {
+                    title: 'Commissioning sign-off',
+                    description: 'Provide updated rack layout diagrams, port mappings, and asset management tagging records.'
+          }
+],
         faqs: [
           {
             question: 'Will you document installed assets in our asset database?',
@@ -373,6 +850,48 @@ export const itSupportCategories: ITCategory[] = [
           'Monitors, docking stations, and ergonomic workspace accessories'
         ],
         sla: 'Express 48-hour delivery on core stock',
+                scenariosHeading: 'When IT Equipment Procurement Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Sourcing enterprise-grade laptops during global supply chain delays',
+                    description: 'Direct Tier-1 distributor relationships ensuring priority allocation of standardized Dell, Lenovo, or HP business models.'
+          },
+          {
+                    number: '02',
+                    title: 'Equipping 50 new hires with uniform work-from-home IT packages',
+                    description: 'Procuring laptops, dual monitors, docks, headsets, and peripherals bundled and shipped directly to employees.'
+          },
+          {
+                    number: '03',
+                    title: 'Acquiring certified enterprise server components and SAN drives',
+                    description: 'Sourcing genuine manufacturer-certified enterprise hard drives, memory kits, and network mezzanine cards with warranties.'
+          },
+          {
+                    number: '04',
+                    title: 'Procuring software licensing with volume corporate discounts',
+                    description: 'Consolidating Microsoft 365, Adobe Creative Cloud, and endpoint security licenses under unified co-termed agreements.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Needs analysis & specification',
+                    description: 'Recommend business-grade specifications that prevent premature obsolescence and balance budget.'
+          },
+          {
+                    title: 'Vendor negotiation & quote',
+                    description: 'Leverage volume distributor partnerships to secure commercial discounts and guaranteed lead times.'
+          },
+          {
+                    title: 'Order tracking & asset tagging',
+                    description: 'Track logistics, pre-record device serial numbers, and apply custom asset barcode labels prior to delivery.'
+          },
+          {
+                    title: 'Warranty & support registration',
+                    description: 'Register all equipment with manufacturer for 3-year or 5-year next-business-day on-site support warranties.'
+          }
+],
         faqs: [
           {
             question: 'Can we offset purchase costs by trading in old company laptops?',
@@ -408,6 +927,48 @@ export const itSupportCategories: ITCategory[] = [
           'Automated dependency checks (.NET, Visual C++, Java runtimes)'
         ],
         sla: 'Automated 1-click deployment catalogues',
+                scenariosHeading: 'When Software Installation Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Deploying enterprise software across 100+ endpoints simultaneously',
+                    description: 'Building silent MSI/Intune deployment packages with automated license activation and standardized user defaults.'
+          },
+          {
+                    number: '02',
+                    title: 'Specialized engineering/CAD software with network license server',
+                    description: 'Installing complex packages, configuring FlexLM license servers, and verifying firewall port exceptions.'
+          },
+          {
+                    number: '03',
+                    title: 'Accounting or ERP client software database connection setup',
+                    description: 'Configuring ODBC drivers, SQL server endpoints, and encryption certificates for seamless database communication.'
+          },
+          {
+                    number: '04',
+                    title: 'Sanitizing conflicting older versions during major application rollouts',
+                    description: 'Clean uninstallation of legacy runtimes, clearing registry residue, and applying fresh vendor patches.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'System readiness & licensing check',
+                    description: 'Verify hardware specifications, OS prerequisites, and software license compliance before installation.'
+          },
+          {
+                    title: 'Controlled deployment execution',
+                    description: 'Deploy application packages silently or via scripted unattended installation without interrupting active users.'
+          },
+          {
+                    title: 'Post-install validation & user test',
+                    description: 'Verify file associations, license checkouts, add-in stability, and document templates.'
+          },
+          {
+                    title: 'Configuration documentation',
+                    description: 'Document software installation paths, registry keys, license keys, and update policies in corporate IT wiki.'
+          }
+],
         faqs: [
           {
             question: 'Can you restrict end users from installing unauthorized software?',
@@ -435,6 +996,48 @@ export const itSupportCategories: ITCategory[] = [
           'Emergency OS recovery and recovery partition staging'
         ],
         sla: 'Zero-data-loss migration guarantee',
+                scenariosHeading: 'When Operating System Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Mass fleet migration from Windows 10 to Windows 11',
+                    description: 'Automated compatibility readiness checks, TPM 2.0 verification, and staged in-place migration with zero data loss.'
+          },
+          {
+                    number: '02',
+                    title: 'Corrupted system files causing boot loops or startup repair failures',
+                    description: 'DISM/SFC system image repairs, BCD bootloader rebuilds, and offline hive restorations to recover unbootable PCs.'
+          },
+          {
+                    number: '03',
+                    title: 'Managing dual-OS environments with macOS and Windows 11',
+                    description: 'Standardizing security profiles, FileVault/BitLocker encryption policies, and Active Directory single-sign-on.'
+          },
+          {
+                    number: '04',
+                    title: 'User profile corruption or temp profile login issues',
+                    description: 'Rebuilding corrupted registry hives, restoring user appdata, and repairing SID associations without data loss.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'System backup & restore point',
+                    description: 'Capture full system image or verify active cloud backup before touching core OS system files.'
+          },
+          {
+                    title: 'Non-destructive OS remediation',
+                    description: 'Repair corrupted system files, registry hives, and security descriptors while keeping applications and user data intact.'
+          },
+          {
+                    title: 'Security hardening & patch update',
+                    description: 'Apply latest cumulative security rollup, enforce BitLocker/FileVault encryption, and disable vulnerable legacy protocols.'
+          },
+          {
+                    title: 'Performance validation',
+                    description: 'Measure boot times, background resource utilization, and event viewer error counts before sign-off.'
+          }
+],
         faqs: [
           {
             question: 'How do you handle Windows 10 end-of-life migrations?',
@@ -462,6 +1065,48 @@ export const itSupportCategories: ITCategory[] = [
           'Azure AD / Entra ID Identity Protection & Self-Service Password Reset'
         ],
         sla: 'Tier-3 Microsoft Certified partner support',
+                scenariosHeading: 'When Microsoft 365 Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'User locked out due to multi-factor authentication (MFA) reset',
+                    description: 'Securely validating user identity, clearing stale Authenticator bindings, and re-enrolling phone/FIDO2 hardware keys.'
+          },
+          {
+                    number: '02',
+                    title: 'SharePoint Online / OneDrive synchronization errors and sync loops',
+                    description: 'Resolving file locking conflicts, path length limitations, permissions inheritance, and desktop cache issues.'
+          },
+          {
+                    number: '03',
+                    title: 'Setting up shared mailboxes, calendar delegation, and room bookings',
+                    description: 'Configuring automapping, Send As / Send on Behalf permissions, and resource scheduling policies in Exchange Admin.'
+          },
+          {
+                    number: '04',
+                    title: 'Onboarding new joiners with customized M365 security groups & apps',
+                    description: 'Automated user provisioning with Entra ID group membership, Intune device enrollment, and app licensing.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Tenant identity & permission verification',
+                    description: 'Verify change authority and audit global admin permissions before modifying tenant policies.'
+          },
+          {
+                    title: 'Admin center implementation',
+                    description: 'Apply targeted configurations in Entra ID, Exchange Online, SharePoint, or Intune using best practices.'
+          },
+          {
+                    title: 'End-user validation test',
+                    description: 'Verify mail delivery, Teams channel access, calendar sharing, and mobile Outlook sync with end-user.'
+          },
+          {
+                    title: 'Audit logging & documentation',
+                    description: 'Record change details, assigned license SKUs, and security baseline compliance in ticket record.'
+          }
+],
         faqs: [
           {
             question: 'Can you migrate our files from an on-premise file server to SharePoint Online?',
@@ -489,6 +1134,48 @@ export const itSupportCategories: ITCategory[] = [
           'Automated disclaimer footers and signature synchronization'
         ],
         sla: '99.99% email deliverability & hygiene',
+                scenariosHeading: 'When Email Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Outgoing emails bouncing or landing in customer spam folders',
+                    description: 'Auditing and correcting SPF, DKIM, and DMARC DNS records to restore 100% email deliverability and sender reputation.'
+          },
+          {
+                    number: '02',
+                    title: 'Outlook desktop client repeatedly prompting for passwords or freezing',
+                    description: 'Clearing corrupted Windows Credential Manager tokens, fixing Modern Auth registry keys, and repairing OST data files.'
+          },
+          {
+                    number: '03',
+                    title: 'Suspected phishing attack or compromised user mailbox',
+                    description: 'Immediate session revocation, password reset, inbox forwarding rule inspection, and mailbox audit log extraction.'
+          },
+          {
+                    number: '04',
+                    title: 'Migrating mailboxes from legacy IMAP/Google Workspace to Exchange',
+                    description: 'Zero-downtime mailbox staging, delta synchronization, and seamless MX switchover over a single weekend.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Mailflow & DNS diagnostic triage',
+                    description: 'Trace message headers, bounce codes, and DNS records to isolate delivery failure mechanisms.'
+          },
+          {
+                    title: 'Targeted client/server resolution',
+                    description: 'Repair mailbox profiles, update mail transport rules, or remediate anti-spam blacklist listings.'
+          },
+          {
+                    title: 'Send/receive verification',
+                    description: 'Send diagnostic test messages across external mail providers to verify transport encryption and SPF/DKIM passes.'
+          },
+          {
+                    title: 'Security report & recommendations',
+                    description: 'Document remediation steps and recommend tenant-wide anti-phishing or retention policies.'
+          }
+],
         faqs: [
           {
             question: 'Why are our outbound company emails going into spam folders?',
@@ -524,6 +1211,48 @@ export const itSupportCategories: ITCategory[] = [
           'VLAN tag conflict resolution and routing leak fixes'
         ],
         sla: 'Rapid packet-level triage',
+                scenariosHeading: 'When Network Troubleshooting Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Entire office suddenly loses internet connectivity',
+                    description: 'Emergency triage to isolate upstream ISP fiber faults, router gateway lockups, or primary WAN port failures with 4G backup failover.'
+          },
+          {
+                    number: '02',
+                    title: 'Intermittent network drops causing ERP disconnects and VoIP jitter',
+                    description: 'Diagnosing duplex mismatches, spanning tree (STP) topology recalculations, or broadcast storm loops across switches.'
+          },
+          {
+                    number: '03',
+                    title: 'Remote employees unable to connect to corporate SSL/IPsec VPN',
+                    description: 'Debugging VPN concentrator tunnels, expired CA certificates, routing table conflicts, and split-tunneling policies.'
+          },
+          {
+                    number: '04',
+                    title: 'IP address conflict halting warehouse barcode printers or terminals',
+                    description: 'Auditing DHCP server scope leases, identifying rogue static IP devices, and re-allocating reserved ranges.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Packet capture & topology tracing',
+                    description: 'Isolate fault location using SNMP telemetry, Wireshark captures, and routing table analysis.'
+          },
+          {
+                    title: 'Controlled network remediation',
+                    description: 'Apply configuration fixes, renegotiate interfaces, or reboot specific subnets without disrupting wider office.'
+          },
+          {
+                    title: 'Throughput & latency benchmarking',
+                    description: 'Test bandwidth saturation, ping jitter, and packet loss under full office operational load.'
+          },
+          {
+                    title: 'Root-cause network incident report',
+                    description: 'Deliver detailed analysis of failure trigger, mitigation applied, and architectural recommendations.'
+          }
+],
         faqs: [
           {
             question: 'Can you troubleshoot issues with our Internet Service Provider (ISP)?',
@@ -551,6 +1280,48 @@ export const itSupportCategories: ITCategory[] = [
           'PoE+ switch budget calculation for access point fleets'
         ],
         sla: 'Complete signal coverage guarantee',
+                scenariosHeading: 'When Wi-Fi Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Wi-Fi dead zones in executive boardrooms or warehouse aisles',
+                    description: 'RF spectrum analysis, channel plan recalibration, and strategic access point (AP) power adjustments to eliminate coverage gaps.'
+          },
+          {
+                    number: '02',
+                    title: 'Laptops dropping connection when walking between office meeting rooms',
+                    description: 'Configuring 802.11k/v/r fast BSS transition and client roaming thresholds for seamless handoffs.'
+          },
+          {
+                    number: '03',
+                    title: 'High-density staff meetings causing Wi-Fi bandwidth saturation',
+                    description: 'Implementing 5GHz band steering, Wi-Fi 6 OFDMA scheduling, and per-client bandwidth throttling on non-essential traffic.'
+          },
+          {
+                    number: '04',
+                    title: 'Guest Wi-Fi network leaking into internal corporate subnet',
+                    description: 'Re-architecting dynamic VLAN segmentation, client isolation, and captive portal authentication compliant with Cyber Essentials.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Wireless RF site survey',
+                    description: 'Measure signal-to-noise ratio (SNR), channel interference (CCI), and wall attenuation across premises.'
+          },
+          {
+                    title: 'Controller & AP optimization',
+                    description: 'Adjust channel widths, transmit powers, and 802.1X WPA3 enterprise encryption keys on central controller.'
+          },
+          {
+                    title: 'Coverage & roaming walkthrough',
+                    description: 'Conduct physical laptop walk-test with packet monitoring to verify smooth roaming between all access points.'
+          },
+          {
+                    title: 'Heatmap report & documentation',
+                    description: 'Deliver professional visual RF coverage heatmap and SSID security documentation.'
+          }
+],
         faqs: [
           {
             question: 'Why does our Wi-Fi disconnect when walking between conference rooms?',
@@ -578,6 +1349,48 @@ export const itSupportCategories: ITCategory[] = [
           'Content filtering, geo-blocking, and application bandwidth capping'
         ],
         sla: 'Proactive firewall security updates',
+                scenariosHeading: 'When Router & Firewall Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'New branch office needing secure site-to-site VPN tunnel',
+                    description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with BGP dynamic routing and automatic failover.'
+          },
+          {
+                    number: '02',
+                    title: 'Firewall blocking essential new business application or API',
+                    description: 'Inspecting deep packet inspection (DPI) logs, SSL inspection policies, and defining granular outbound rule exceptions.'
+          },
+          {
+                    number: '03',
+                    title: 'Cybersecurity audit demanding lockdown of open ports and vulnerabilities',
+                    description: 'Closing insecure ports, disabling legacy TLS 1.0/1.1, enforcing IPS/IDS signatures, and setting geo-blocking.'
+          },
+          {
+                    number: '04',
+                    title: 'Primary ISP fiber line severed by street roadworks',
+                    description: 'Instant automatic failover to secondary backup connection or 5G cellular gateway with zero session interruption.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Policy audit & configuration backup',
+                    description: 'Export encrypted configuration archive and review existing NAT and firewall rule hierarchies.'
+          },
+          {
+                    title: 'Rule implementation & security hardening',
+                    description: 'Deploy authorized firewall rules, NAT bindings, or VPN configurations using least-privilege security principles.'
+          },
+          {
+                    title: 'Penetration & port verification',
+                    description: 'Perform port scan validation and rule verification tests from outside network to ensure no unintended exposure.'
+          },
+          {
+                    title: 'Security changelog sign-off',
+                    description: 'Document rule justifications, ticket references, and configuration backups in security compliance repository.'
+          }
+],
         faqs: [
           {
             question: 'Which firewall brands do you manage?',
@@ -605,6 +1418,48 @@ export const itSupportCategories: ITCategory[] = [
           'SFP+ 10Gbps optical fibre uplinks between distribution racks'
         ],
         sla: 'High-availability 99.99% LAN backbone',
+                scenariosHeading: 'When LAN & WAN Support Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Connecting multiple UK regional offices with private SD-WAN',
+                    description: 'Configuring application-aware SD-WAN routing to prioritize voice/ERP traffic over redundant broadband and leased lines.'
+          },
+          {
+                    number: '02',
+                    title: 'Core distribution switch stack failure halting floor connectivity',
+                    description: 'Replacing switch member in stacking ring, synchronizing configuration files, and verifying LACP port channels.'
+          },
+          {
+                    number: '03',
+                    title: 'VLAN misconfiguration cutting off VoIP phones from PBX server',
+                    description: 'Reconfiguring 802.1Q trunking, voice VLAN tagging, and LLDP-MED auto-discovery on access switches.'
+          },
+          {
+                    number: '04',
+                    title: 'Fibre optic uplink link flapping between server room and floor rack',
+                    description: 'Cleaning optical LC connectors, measuring dBm attenuation with optical power meter, and swapping SFP+ transceivers.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Physical & logical topology inspection',
+                    description: 'Audit cable plant, optical links, VLAN assignments, and routing protocols across all switches and routers.'
+          },
+          {
+                    title: 'Switching & routing configuration',
+                    description: 'Deploy standardized VLAN, STP, and LACP port-channel configs with automated config rollback safety.'
+          },
+          {
+                    title: 'Throughput & failover stress test',
+                    description: 'Verify multi-gigabit throughput, simulate link failure to test STP convergence, and measure recovery latency.'
+          },
+          {
+                    title: 'As-built network documentation',
+                    description: 'Supply comprehensive network diagrams, VLAN schedules, and rack port mapping schedules.'
+          }
+],
         faqs: [
           {
             question: 'What is SD-WAN and how does it help multi-site businesses?',
@@ -640,6 +1495,48 @@ export const itSupportCategories: ITCategory[] = [
           'Monthly executive health scorecards and capacity forecasts'
         ],
         sla: 'Daily automated preventive sweeps',
+                scenariosHeading: 'When Proactive IT Maintenance Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Hard drive predictive SMART errors on key business server',
+                    description: 'Detecting impending disk failure days before crash; proactively hot-swapping drive with zero downtime or data loss.'
+          },
+          {
+                    number: '02',
+                    title: 'Endpoint software bloat and temporary files eating SSD storage',
+                    description: 'Automated silent disk cleanup, log purging, and registry defragmentation across entire company workstation fleet.'
+          },
+          {
+                    number: '03',
+                    title: 'Antivirus definitions falling out of date on remote employee laptops',
+                    description: 'Centralized remediation of stalled endpoint protection engines and definition updates to maintain Cyber Essentials compliance.'
+          },
+          {
+                    number: '04',
+                    title: 'Unpatched vulnerabilities exposing infrastructure over weekends',
+                    description: 'Automated out-of-hours deployment of critical Microsoft and third-party patches with automated rollback validation.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Baseline health audit',
+                    description: 'Scan endpoints and servers for missing patches, hardware wear indicators, and security policy drifts.'
+          },
+          {
+                    title: 'Scheduled maintenance execution',
+                    description: 'Execute cleanups, firmware updates, and defragmentation during agreed out-of-hours maintenance windows.'
+          },
+          {
+                    title: 'Telemetry & service verification',
+                    description: 'Confirm all background agents, antivirus signatures, and backup services are green following maintenance.'
+          },
+          {
+                    title: 'Executive maintenance report',
+                    description: 'Deliver monthly scorecard detailing patch compliance rates, resolved vulnerabilities, and hardware life expectancy.'
+          }
+],
         faqs: [
           {
             question: 'How does proactive maintenance save our business money?',
@@ -667,6 +1564,48 @@ export const itSupportCategories: ITCategory[] = [
           'External ping and HTTP/HTTPS synthetic availability checks'
         ],
         sla: '24/7/365 continuous telemetry',
+                scenariosHeading: 'When 24/7 IT Monitoring Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Web server memory spike threatening e-commerce site at 2:00 AM',
+                    description: 'Automated monitoring alerts on-call NOC engineer; service recycled and memory leak isolated before shoppers notice.'
+          },
+          {
+                    number: '02',
+                    title: 'Ransomware encryption activity detected on network share',
+                    description: 'Heuristic monitoring detects sudden burst of file renaming; immediately isolates infected endpoint from LAN within seconds.'
+          },
+          {
+                    number: '03',
+                    title: 'Backup job silently failing over consecutive nights',
+                    description: 'Automated monitoring flags uncompleted Veeam snapshot; engineer investigates VSS writer error and re-runs backup before business opens.'
+          },
+          {
+                    number: '04',
+                    title: 'Broadband line quality degrading before complete outage',
+                    description: 'SNMP latency monitoring detects escalating packet loss; ISP ticket opened proactively before office workday begins.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Telemetry sensor deployment',
+                    description: 'Install lightweight monitoring probes on endpoints, servers, firewalls, and critical cloud services.'
+          },
+          {
+                    title: 'Threshold tuning & alert filtering',
+                    description: 'Configure intelligent alerting thresholds to eliminate alert fatigue and ensure priority tickets trigger instant engineer dispatch.'
+          },
+          {
+                    title: '24/7 automated & NOC response',
+                    description: 'Continuous monitoring by automated AI remediation and senior UK network operations center engineers.'
+          },
+          {
+                    title: 'Monthly SLA & availability reporting',
+                    description: 'Provide transparent monthly dashboards showing server uptime, network latency, and incident resolution times.'
+          }
+],
         faqs: [
           {
             question: 'Will monitoring software slow down our staff computers?',
@@ -694,6 +1633,48 @@ export const itSupportCategories: ITCategory[] = [
           'Compliance dashboards showing fleet patch percentages in real time'
         ],
         sla: '14-day zero-day remediation cadence',
+                scenariosHeading: 'When Patch Management Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Critical zero-day vulnerability announced in Windows OS',
+                    description: 'Testing vendor emergency patch in isolated staging ring, then rapid silent deployment to 100% of fleet within 24 hours.'
+          },
+          {
+                    number: '02',
+                    title: 'Third-party application updates (Chrome, Zoom, Adobe) neglected by users',
+                    description: 'Centralized silent packaging and out-of-hours updating without requiring local administrator rights.'
+          },
+          {
+                    number: '03',
+                    title: 'Windows update causing blue-screen reboot loop on specific laptop model',
+                    description: 'Patch ring testing catches hardware incompatibility; deployment halted and bad update blacklisted for affected model.'
+          },
+          {
+                    number: '04',
+                    title: 'Preparing for annual Cyber Essentials Plus certification audit',
+                    description: 'Generating comprehensive vulnerability compliance reports demonstrating 100% high-risk patches applied within 14 days.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Patch catalogue review & staging',
+                    description: 'Filter released vendor updates and deploy to pilot test group (Ring 1) to verify stability.'
+          },
+          {
+                    title: 'Scheduled staged rollout',
+                    description: 'Automate silent deployment across departmental rings with scheduled reboot notifications that respect user workdays.'
+          },
+          {
+                    title: 'Exception handling & remediation',
+                    description: 'Identify devices that missed patch window (offline or roaming) and enforce push installation upon reconnection.'
+          },
+          {
+                    title: 'Audit-ready compliance report',
+                    description: 'Deliver cryptographic proof of patch levels for compliance auditors, insurers, and Cyber Essentials assessors.'
+          }
+],
         faqs: [
           {
             question: 'How do you prevent a bad Windows update from disrupting our office?',
@@ -721,6 +1702,48 @@ export const itSupportCategories: ITCategory[] = [
           'Executive dashboard reporting on ticket volume and resolution speeds'
         ],
         sla: 'Comprehensive SLA with guaranteed response tiers',
+                scenariosHeading: 'When an IT AMC Agreement Makes a Difference',
+        scenarios: [
+          {
+                    number: '01',
+                    title: 'Predictable fixed monthly IT budget with zero unexpected repair bills',
+                    description: 'All remote troubleshooting, on-site engineer callouts, and regular maintenance bundled into a transparent monthly retainer.'
+          },
+          {
+                    number: '02',
+                    title: 'Guaranteed 15-minute SLA with dedicated named Account Manager',
+                    description: 'Priority escalation channel with a senior infrastructure specialist who knows your network topology and team inside out.'
+          },
+          {
+                    number: '03',
+                    title: 'Quarterly strategic IT steering and technology roadmap meetings',
+                    description: 'Reviewing asset lifecycles, planned office changes, and cybersecurity postures to ensure IT drives business growth.'
+          },
+          {
+                    number: '04',
+                    title: 'Complete holiday and sickness cover for your internal IT staff',
+                    description: 'Seamless engineering cover ensuring your operations never suffer when your in-house IT manager is on leave.'
+          }
+],
+        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeItems: [
+          {
+                    title: 'Onboarding & comprehensive infrastructure audit',
+                    description: 'Full non-disruptive mapping of all assets, network topologies, software licenses, and security baselines.'
+          },
+          {
+                    title: 'Service Level Agreement (SLA) contract',
+                    description: 'Clear contractual commitments covering 15-minute response times, on-site dispatch windows, and priority triage.'
+          },
+          {
+                    title: 'Unlimited ongoing support & maintenance',
+                    description: 'Comprehensive day-to-day helpdesk, proactive patching, and periodic on-site floor audits under agreed terms.'
+          },
+          {
+                    title: 'Quarterly executive reporting & reviews',
+                    description: 'Formal executive presentations on infrastructure health, resolved ticket metrics, and forward procurement budgets.'
+          }
+],
         faqs: [
           {
             question: 'What is included in an IT AMC contract?',

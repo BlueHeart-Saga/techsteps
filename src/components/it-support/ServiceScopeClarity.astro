@@ -1,0 +1,100 @@
+---
+/**
+ * Section 2: Scope, Handover & Accountability (Service Clarity)
+ * Centered editorial layout establishing clear service expectations, authorization, and audit trails.
+ * Styled on clean white background with slate-50 cards and light mint accents.
+ */
+import Container from '../layout/Container.astro';
+import type { ITScopeItem } from '../../data/itSupportServices';
+
+interface Props {
+  serviceName: string;
+  heading?: string;
+  scopeItems?: ITScopeItem[];
+}
+
+const {
+  serviceName,
+  heading = "Know What's Covered Before Work Begins",
+  scopeItems = [],
+} = Astro.props;
+
+// Fallback scope items if none provided
+const displayItems: ITScopeItem[] = (scopeItems && scopeItems.length > 0)
+  ? scopeItems
+  : [
+      {
+        title: 'Scope confirmation',
+        description: 'Agree on affected systems, required administrative access, and the exact technical steps before any remote session begins.',
+      },
+      {
+        title: 'Controlled execution',
+        description: 'Carry out authorized technical work using encrypted tools with appropriate operational safeguards and rollback plans.',
+      },
+      {
+        title: 'Clear service records',
+        description: 'Provide an immutable service record detailing actions taken, root causes identified, and post-resolution recommendations.',
+      },
+      {
+        title: 'Escalation when required',
+        description: 'Seamless escalation to senior infrastructure specialists or regional on-site dispatch if physical hardware intervention is required.',
+      },
+    ];
+---
+
+<section class="py-14 sm:py-20 bg-white border-b border-slate-100" id="service-scope-accountability">
+  <Container>
+    <!-- Centered Section Header Matching Page Standard -->
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
+        CLEAR SERVICE EXPECTATIONS
+      </span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight font-display">
+        {heading}
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto">
+        Defined operational parameters, verified permissions, and complete audit records established prior to technical engagement — no unapproved changes or unexpected costs.
+      </p>
+    </div>
+
+    <!-- 4 Sequential Accountability Stages Grid (Slate-50 Cards on White Section) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {displayItems.map((item, idx) => (
+        <div class="p-6 sm:p-7 rounded-[18px] bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col justify-between hover:border-[#07572F]/50 hover:bg-[#F2F8F5]/40 transition-all duration-200">
+          <div>
+            <!-- Step Badge & Stage Indicator -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-9 h-9 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-mono font-bold text-sm flex items-center justify-center">
+                0{idx + 1}
+              </span>
+              <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400">
+                {idx === 0 ? 'Pre-Work' : idx === 1 ? 'Active' : idx === 2 ? 'Post-Work' : 'Support'}
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base sm:text-[17px] font-bold text-slate-900 mb-2 leading-snug">
+              {item.title}
+            </h3>
+
+            <!-- Hairline Divider -->
+            <div class="w-full h-px bg-slate-200/60 my-2.5"></div>
+
+            <!-- Description -->
+            <p class="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed font-normal">
+              {item.description}
+            </p>
+          </div>
+
+          <!-- Bottom Operational Safeguard Checkmark -->
+          <div class="mt-5 pt-3 border-t border-slate-200/60 flex items-center gap-1.5 text-xs text-[#07572F] font-medium">
+            <svg class="w-3.5 h-3.5 text-[#07572F] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+            </svg>
+            <span>Verified Standard</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>
