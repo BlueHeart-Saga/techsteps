@@ -292,9 +292,9 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
       #morphing-services-section #intro-card {
         transform-origin: center;
         opacity: 0;
-        transform: scale(0.92);
+        transform: scale(0.9);
         pointer-events: none;
-        transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease;
+        transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease;
       }
 
       #morphing-services-section.is-intro-active #intro-card {
@@ -304,16 +304,16 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
 
       #morphing-services-section.is-revealed #intro-card {
         opacity: 0;
-        transform: scale(0.85);
+        transform: scale(0.82);
         pointer-events: none;
       }
 
       #morphing-services-section .morph-target-card {
         opacity: 0;
-        transform: translateY(22px) scale(0.96);
+        transform: translateY(28px) scale(0.96);
         pointer-events: none;
         transition:
-          transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
           opacity 500ms ease,
           box-shadow 250ms ease,
           border-color 250ms ease;
@@ -326,9 +326,9 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
       }
 
       #morphing-services-section.is-revealed .morph-service-1 { transition-delay: 0ms; }
-      #morphing-services-section.is-revealed .morph-service-2 { transition-delay: 90ms; }
-      #morphing-services-section.is-revealed .morph-service-3 { transition-delay: 180ms; }
-      #morphing-services-section.is-revealed .morph-service-4 { transition-delay: 270ms; }
+      #morphing-services-section.is-revealed .morph-service-2 { transition-delay: 110ms; }
+      #morphing-services-section.is-revealed .morph-service-3 { transition-delay: 220ms; }
+      #morphing-services-section.is-revealed .morph-service-4 { transition-delay: 330ms; }
 
       #morphing-services-section.is-revealed .morph-target-card:hover {
         transform: translateY(-4px) !important;
@@ -397,22 +397,33 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
             return;
           }
 
+          const stage = section.querySelector('#morphing-stage') || section;
+          const bottomOffset = window.innerHeight > 800 ? '-160px' : '-80px';
+
           const observer = new IntersectionObserver((entries) => {
             const entry = entries[0];
             if (entry && entry.isIntersecting) {
               observer.disconnect();
 
-              // Stage 1: Intro card enters smoothly
+              // Stage 1: Intro card enters smoothly when user scrolls stage into view
               section.classList.add('is-intro-active');
 
-              // Stage 2: Brief pause (600ms), then contract and reveal 4 cards permanently
+              // Stage 2: Hold intro card for 850ms so user clearly sees it, then morph into 4 cards
               setTimeout(() => {
                 section.classList.add('is-revealed');
-              }, 600);
+              }, 850);
             }
-          }, { threshold: 0.18 });
+          }, {
+            rootMargin: `0px 0px ${bottomOffset} 0px`,
+            threshold: 0.2
+          });
 
-          observer.observe(section);
+          observer.observe(stage);
+
+          document.addEventListener('astro:before-swap', () => {
+            observer.disconnect();
+            section.removeAttribute('data-cinematic-ready');
+          }, { once: true });
         };
 
         if (document.readyState === 'loading') {
