@@ -1485,67 +1485,133 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Proactive IT Maintenance',
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
-        shortDescription: 'Preventative health cycles that eradicate problems before they impact operations.',
-        longDescription: 'Don’t wait for systems to fail before seeking help. Our Proactive IT Maintenance service performs daily background audits, disk defragmentation, temporary cache purges, service state verifications, and automated backup trial restorations.',
+        metaTitle: 'Proactive IT Maintenance Services UK | TechSteps',
+        metaDescription: 'Improve IT performance with proactive IT maintenance services UK businesses trust. TechSteps provides system monitoring, updates, security checks and preventive support.',
+        keywords: [
+          'Proactive IT Maintenance UK',
+          'Managed IT Maintenance Services UK',
+          'Preventive IT Maintenance Services',
+          'Business IT Maintenance UK',
+          'IT System Maintenance Services',
+          'Server Maintenance Services UK',
+          'Workstation Maintenance Support',
+          'IT Infrastructure Maintenance UK',
+          'Scheduled IT Maintenance Services',
+          'Remote IT Maintenance Support',
+          'IT Health Check Services UK'
+        ],
+        shortDescription: 'Prevent system failures before they disrupt your business operations.',
+        longDescription: 'Prevent system failures before they disrupt your business operations. Our Proactive IT Maintenance service monitors and maintains your IT infrastructure through regular system health checks, software updates, disk optimization, security reviews, and backup verification.',
         benefits: [
-          'Prevents up to 85% of common workstation and server crashes',
-          'Extended hardware lifespans and smoother user experiences',
-          'Routine backup verification ensuring recovery when disasters strike',
-          'Fixed, predictable monthly IT expenditure'
+          'Reduce unexpected workstation and server downtime',
+          'Improve hardware performance and extend equipment lifespan',
+          'Verify backup reliability and support business recovery',
+          'Maintain predictable IT maintenance costs and budgets'
         ],
         features: [
-          'Automated daily disk health and SMART status validation',
-          'Database maintenance index rebuilding and transaction log truncating',
-          'Automated test restores from cloud and NAS backup repositories',
-          'Monthly executive health scorecards and capacity forecasts'
+          'Automated daily disk health, system performance, and SMART status checks',
+          'Operating system updates, software patching, and database maintenance',
+          'Scheduled backup verification and test restores from cloud and NAS repositories',
+          'Monthly IT health reports, performance reviews, and capacity planning'
         ],
-        sla: 'Daily automated preventive sweeps',
-                scenariosHeading: 'When Proactive IT Maintenance Makes a Difference',
+        sla: 'Daily automated preventive sweeps & 15-min response SLA',
+        scenariosHeading: 'When Proactive IT Maintenance Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Hard drive predictive SMART errors on key business server',
-                    description: 'Detecting impending disk failure days before crash; proactively hot-swapping drive with zero downtime or data loss.'
+            number: '01',
+            title: 'Early signs of hard drive failure on a critical business server',
+            description: 'Monitoring SMART warnings, disk health, and performance indicators to identify potential drive failures early and arrange replacement before business operations are affected.'
           },
           {
-                    number: '02',
-                    title: 'Endpoint software bloat and temporary files eating SSD storage',
-                    description: 'Automated silent disk cleanup, log purging, and registry defragmentation across entire company workstation fleet.'
+            number: '02',
+            title: 'Workstations slowing down because of temporary files and unused software',
+            description: 'Performing scheduled disk cleanups, removing unnecessary files, reviewing startup applications, and optimizing workstation performance across the company.'
           },
           {
-                    number: '03',
-                    title: 'Antivirus definitions falling out of date on remote employee laptops',
-                    description: 'Centralized remediation of stalled endpoint protection engines and definition updates to maintain Cyber Essentials compliance.'
+            number: '03',
+            title: 'Remote employee devices missing important security updates',
+            description: 'Monitoring endpoint update status, identifying outdated antivirus definitions, and applying required security updates to help maintain Cyber Essentials compliance.'
           },
           {
-                    number: '04',
-                    title: 'Unpatched vulnerabilities exposing infrastructure over weekends',
-                    description: 'Automated out-of-hours deployment of critical Microsoft and third-party patches with automated rollback validation.'
+            number: '04',
+            title: 'Unpatched systems increasing security risks outside office hours',
+            description: 'Scheduling critical Microsoft and third-party software patches during approved maintenance windows, followed by system checks and rollback procedures where required.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Maintenance request logged through the portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'System Health Analysis',
+            description: 'Qualified engineers review system performance, hardware health, security updates, backup status, and potential risks through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Planned Maintenance',
+            description: 'Implementation of approved software updates, disk cleanups, configuration changes, firmware updates, and required maintenance activities.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'System performance checks, backup verification, user confirmation, and post-maintenance documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Baseline health audit',
-                    description: 'Scan endpoints and servers for missing patches, hardware wear indicators, and security policy drifts.'
+            title: 'Initial system health assessment',
+            description: 'Review workstations and servers for missing security updates, hardware health warnings, performance issues, and configuration changes requiring attention.'
           },
           {
-                    title: 'Scheduled maintenance execution',
-                    description: 'Execute cleanups, firmware updates, and defragmentation during agreed out-of-hours maintenance windows.'
+            title: 'Scheduled maintenance execution',
+            description: 'Perform approved disk cleanups, software updates, firmware maintenance, and system optimisation during agreed maintenance windows.'
           },
           {
-                    title: 'Telemetry & service verification',
-                    description: 'Confirm all background agents, antivirus signatures, and backup services are green following maintenance.'
+            title: 'System performance & service verification',
+            description: 'Confirm that system services, antivirus updates, monitoring agents, and backup processes are operating correctly following scheduled maintenance.'
           },
           {
-                    title: 'Executive maintenance report',
-                    description: 'Deliver monthly scorecard detailing patch compliance rates, resolved vulnerabilities, and hardware life expectancy.'
+            title: 'IT maintenance report',
+            description: 'Provide monthly reports covering completed maintenance, patch status, identified risks, system performance, and recommendations for future improvements.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Proactive IT Maintenance Services UK, preventive maintenance schedules, technical support processes, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'How does proactive maintenance save our business money?',
-            answer: 'By resolving minor memory leaks, drive degradation, and certificate expirations before they cause catastrophic unbudgeted downtime and loss of employee hours.'
+            answer: 'Proactive maintenance helps identify hardware wear, outdated software, storage issues, and security vulnerabilities before they develop into major problems. Resolving these issues early can reduce unexpected downtime, avoid emergency repair costs, and help employees maintain productivity.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for proactive IT maintenance?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is proactive IT maintenance delivered remotely, on-site, or through a blended model?',
+            answer: 'We deliver this service flexibly according to your business requirements. System monitoring, software updates, configuration checks, and routine maintenance can be completed through encrypted remote sessions. When physical equipment inspections, hardware replacements, or infrastructure maintenance are required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business IT maintenance requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorisation and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage proactive IT maintenance alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing scheduled maintenance, system health checks, patch management, infrastructure monitoring, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to proactive IT maintenance? Are there long-term commitments?',
+            answer: 'We provide flexible IT maintenance agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
