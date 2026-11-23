@@ -25,6 +25,7 @@ import {
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string | string[];
   canonicalUrl?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -39,6 +40,7 @@ interface Props {
 const {
   title,
   description,
+  keywords,
   canonicalUrl,
   ogImage,
   ogType = 'website',
@@ -91,6 +93,7 @@ const combinedSchemas = jsonLd
     <SeoHead
       title={title}
       description={description}
+      keywords={keywords}
       canonicalUrl={canonicalUrl}
       ogImage={ogImage}
       ogType={ogType}

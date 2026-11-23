@@ -2,6 +2,7 @@
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string | string[];
   canonicalUrl?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -12,6 +13,7 @@ interface Props {
 const {
   title = 'Techsteps UK | Secure IT Recycling & Information Management',
   description = 'Techsteps delivers certified IT asset disposition, secure document integrity, ultra-secure shredding, and specialist relocation services across the UK.',
+  keywords,
   canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://techsteps.co.uk').href,
   ogImage = '/images/brand/og-image.jpg',
   ogType = 'website',
@@ -20,13 +22,16 @@ const {
 } = Astro.props;
 
 const siteName = 'Techsteps UK';
-const formattedTitle = title.includes('Techsteps') ? title : `${title} | Techsteps UK`;
+const formattedTitle = title.toLowerCase().includes('techsteps') ? title : `${title} | Techsteps UK`;
 ---
 
 <!-- Primary Meta Tags -->
 <title>{formattedTitle}</title>
 <meta name="title" content={formattedTitle} />
 <meta name="description" content={description} />
+{keywords && (
+  <meta name="keywords" content={Array.isArray(keywords) ? keywords.join(', ') : keywords} />
+)}
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="UPjuM1QB0uQoRjDL0iKb9-xJPBR31eDP1ZKya2OKjYQ" />
 <link rel="canonical" href={canonicalUrl} />

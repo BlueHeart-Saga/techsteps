@@ -14,6 +14,9 @@ export interface ITSubService {
   name: string;
   category: string;
   categorySlug: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  keywords?: string[];
   shortDescription: string;
   longDescription: string;
   benefits: string[];
@@ -25,6 +28,7 @@ export interface ITSubService {
   scenarios?: ITScenario[];
   scopeHeading?: string;
   scopeItems?: ITScopeItem[];
+  workflowSteps?: { step: number; title: string; description: string }[];
 }
 
 export interface ITCategory {
@@ -1618,67 +1622,137 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Patch Management',
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
-        shortDescription: 'Automated OS and third-party security updates tested and deployed in staged rings.',
-        longDescription: 'Unpatched software is the #1 vector for ransomware and malware infiltration. TechSteps delivers structured Patch Management: updates are first tested in an isolated lab, then deployed in pilot rings before fleet-wide rollout, guaranteeing security without breaking business apps.',
+        metaTitle: 'Patch Management Services UK | TechSteps',
+        metaDescription: 'Secure business systems with Patch Management Services UK. TechSteps tests and deploys software updates to reduce vulnerabilities and maintain compliance.',
+        keywords: [
+          'Managed Patch Management Services UK',
+          'Business Patch Management UK',
+          'Windows Patch Management Services',
+          'Automated Patch Management UK',
+          'Third-Party Software Patching',
+          'Server Patch Management UK',
+          'Software Update Management UK',
+          'IT Security Patch Management',
+          'Vulnerability and Patch Management',
+          'Endpoint Patch Management Services',
+          'Microsoft Patch Management UK',
+          'Patch Compliance Management'
+        ],
+        shortDescription: 'Keep business systems secure and up to date with professional Patch Management Services UK.',
+        longDescription: 'Keep business systems secure and up to date with professional Patch Management Services UK. It manages operating system and software updates through controlled testing, pilot deployments, and planned rollouts. Our structured approach helps to reduce disruption across your IT environment.',
         benefits: [
-          'Guaranteed compliance with UK Cyber Essentials and ISO 27001',
-          'Protects against zero-day exploits and known vulnerabilities',
-          'Scheduled out-of-hours deployment with automated reboots',
-          'Covers Microsoft OS and 100+ common third-party tools (Chrome, Zoom, Adobe)'
+          'Reduce exposure to known software vulnerabilities and security threats',
+          'Maintain patch compliance across business devices and servers',
+          'Schedule updates outside working hours to minimize disruption',
+          'Manage Microsoft and third-party application updates centrally'
         ],
         features: [
-          'Multi-ring deployment strategy (Lab > Pilot > Broad rollout)',
-          'Automated third-party application patching',
-          'Granular reboot schedules tailored to departmental working hours',
-          'Compliance dashboards showing fleet patch percentages in real time'
+          'Staged patch deployment through testing, pilot, and production groups',
+          'Automated updates for supported third-party business applications',
+          'Controlled reboot schedules based on departmental working hours',
+          'Patch compliance dashboards showing device update and installation status'
         ],
-        sla: '14-day zero-day remediation cadence',
-                scenariosHeading: 'When Patch Management Makes a Difference',
+        sla: 'Enterprise Patch Governance & Out-of-Hours Deployment',
+        scenariosHeading: 'When Patch Management Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Critical zero-day vulnerability announced in Windows OS',
-                    description: 'Testing vendor emergency patch in isolated staging ring, then rapid silent deployment to 100% of fleet within 24 hours.'
+            number: '01',
+            title: 'Critical security vulnerability identified in a Windows operating system',
+            description: 'Reviewing the vendor security update, testing it on selected devices, and prioritizing deployment across affected systems to reduce exposure to the vulnerability.'
           },
           {
-                    number: '02',
-                    title: 'Third-party application updates (Chrome, Zoom, Adobe) neglected by users',
-                    description: 'Centralized silent packaging and out-of-hours updating without requiring local administrator rights.'
+            number: '02',
+            title: 'Business applications running outdated versions across employee devices',
+            description: 'Managing updates for applications such as Chrome, Zoom, and Adobe through centralized deployment, reducing reliance on individual users to install updates.'
           },
           {
-                    number: '03',
-                    title: 'Windows update causing blue-screen reboot loop on specific laptop model',
-                    description: 'Patch ring testing catches hardware incompatibility; deployment halted and bad update blacklisted for affected model.'
+            number: '03',
+            title: 'Software update causing compatibility issues on specific business devices',
+            description: 'Testing updates across pilot devices to identify potential conflicts, pausing wider deployment where necessary, and investigating compatibility before proceeding.'
           },
           {
-                    number: '04',
-                    title: 'Preparing for annual Cyber Essentials Plus certification audit',
-                    description: 'Generating comprehensive vulnerability compliance reports demonstrating 100% high-risk patches applied within 14 days.'
+            number: '04',
+            title: 'Preparing patch records for a Cyber Essentials Plus assessment',
+            description: 'Reviewing device patch status and generating reports to help demonstrate update activity, identify outstanding vulnerabilities, and support compliance assessments.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Patch requirements are recorded through the service portal, telephone helpdesk, or monitoring system, with updates prioritized according to business and security needs.'
+          },
+          {
+            step: 2,
+            title: 'Patch Testing & Analysis',
+            description: 'Qualified engineers review available updates, assess application dependencies, and test selected patches on pilot devices through controlled deployment groups.'
+          },
+          {
+            step: 3,
+            title: 'Staged Patch Deployment',
+            description: 'Approved updates are deployed across agreed device groups, with scheduled installations, reboot notifications, and monitoring for potential issues.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Reporting',
+            description: 'Engineers review installation logs, confirm update status across endpoints, and provide patch compliance documentation to confirm successful deployment.'
+          }
+        ],
+        scopeHeading: 'How TechSteps Manages Patch Workflows',
         scopeItems: [
           {
-                    title: 'Patch catalogue review & staging',
-                    description: 'Filter released vendor updates and deploy to pilot test group (Ring 1) to verify stability.'
+            title: 'Pre-Work: Scoping & Assessment',
+            description: 'Initial scoping, asset inventory review, patch compatibility assessment, and change window scheduling before deployment begins.'
           },
           {
-                    title: 'Scheduled staged rollout',
-                    description: 'Automate silent deployment across departmental rings with scheduled reboot notifications that respect user workdays.'
+            title: 'Active: Staged Deployment',
+            description: 'Staged deployment across pilot and production groups, background installation, reboot management, and real-time failure alerting.'
           },
           {
-                    title: 'Exception handling & remediation',
-                    description: 'Identify devices that missed patch window (offline or roaming) and enforce push installation upon reconnection.'
+            title: 'Post-Work: Verification & Updates',
+            description: 'Installation verification, error investigation, roll-back assistance where needed, and compliance dashboard updates.'
           },
           {
-                    title: 'Audit-ready compliance report',
-                    description: 'Deliver cryptographic proof of patch levels for compliance auditors, insurers, and Cyber Essentials assessors.'
+            title: 'Support: Ongoing Monitoring',
+            description: 'Ongoing patch monitoring, monthly security review, vendor bulletin analysis, and audit documentation generation.'
           }
-],
+        ],
         faqs: [
           {
-            question: 'How do you prevent a bad Windows update from disrupting our office?',
-            answer: 'We never deploy patches immediately on release. All updates are vetted and released first to a non-critical pilot ring. If an update causes an issue, we pause deployment immediately.'
+            question: 'How do you prevent software updates from causing issues across our business systems?',
+            answer: 'We use a structured patch deployment process that includes vendor release evaluation, compatibility checks, and testing across pilot device groups before wider rollout. If unexpected issues are identified during testing, deployment can be paused to allow further investigation.'
+          },
+          {
+            question: 'Will software updates require systems to restart during normal business hours?',
+            answer: 'Patch schedules and system reboots are planned in coordination with your business operations. Updates and necessary restarts are typically scheduled outside working hours, during maintenance windows, or with advance notifications to minimize disruption to users.'
+          },
+          {
+            question: 'Can you manage updates for third-party business software as well as operating systems?',
+            answer: 'Yes. Alongside Windows operating system updates, we can manage patch deployment for supported third-party applications including web browsers (Chrome, Edge), productivity tools, PDF readers, and communication platforms (Teams, Zoom).'
+          },
+          {
+            question: 'Is patch management handled remotely or does an engineer need to visit our office?',
+            answer: 'Patch management is primarily delivered remotely using centralized management tools configured to your business requirements. Patch reviews, software updates, deployment configuration, and troubleshooting can generally be completed through encrypted remote sessions.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland to support on-site technical requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities and system access.'
+          },
+          {
+            question: 'Can you co-manage patch management alongside our internal IT team?',
+            answer: 'Yes. Our engineers can assist with patch testing, deployment schedules, update monitoring, failed installation investigation, and Tier-2/Tier-3 escalation while your internal team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to patch management? Are there long-term commitments?',
+            answer: 'We offer flexible support arrangements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with agreed service coverage and fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), or email our helpdesk.'
           }
         ]
       },
@@ -1767,6 +1841,9 @@ export function getITServiceBySlug(slug: string): ITSubService | undefined {
 
 export function getITServiceExpandedFaqs(service: ITSubService): { question: string; answer: string }[] {
   const specificFaqs = service.faqs || [];
+  if (specificFaqs.length >= 8) {
+    return specificFaqs;
+  }
 
   const commonEnterpriseFaqs = [
     {

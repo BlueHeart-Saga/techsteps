@@ -34,8 +34,8 @@ const currentCategory = itSupportCategories.find((c) => c.id === service.categor
 const siblingServices = currentCategory?.services.filter((s) => s.slug !== service.slug) || [];
 const serviceFaqs = getITServiceExpandedFaqs(service);
 
-const pageTitle = `${service.name} | UK IT Support & Solutions | TechSteps`;
-const pageDescription = service.shortDescription;
+const pageTitle = service.metaTitle || `${service.name} | UK IT Support & Solutions | TechSteps`;
+const pageDescription = service.metaDescription || service.shortDescription;
 const canonicalUrl = `https://techsteps.co.uk/it-support/${service.slug}`;
 
 // Breadcrumb Schema
@@ -82,7 +82,8 @@ const faqSchema = {
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  canonical={canonicalUrl}
+  keywords={service.keywords}
+  canonicalUrl={canonicalUrl}
   jsonLd={[breadcrumbSchema, faqSchema]}
 >
   <!-- =====================================================
@@ -215,7 +216,7 @@ const faqSchema = {
             </div>
             <h3 class="text-base font-bold text-slate-900 mb-2">Multi-Tier Escalation</h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-              Immediate Tier-2 engineer intake without automated call queues, with direct escalation to senior infrastructure architects.
+              Immediate Tier-2 engineer intake without unnecessary automated call queues, with direct escalation to senior infrastructure specialists when required.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
@@ -234,7 +235,7 @@ const faqSchema = {
             </div>
             <h3 class="text-base font-bold text-slate-900 mb-2">Nationwide On-Site Fleet</h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-              Dedicated field engineers dispatched from regional UK hubs with diagnostic gear, loan hardware, and replacement components.
+              Dedicated field engineers dispatched through regional UK hubs with diagnostic equipment, loan hardware, and suitable replacement components.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
@@ -252,7 +253,7 @@ const faqSchema = {
             </div>
             <h3 class="text-base font-bold text-slate-900 mb-2">ISO 27001 Security</h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-              AES 256-bit encrypted connections, Cyber Essentials Plus accreditation, and immutable audit logs ensuring strict GDPR compliance.
+              AES 256-bit encrypted connections, Cyber Essentials Plus accreditation, and secure audit logs supporting information security and GDPR compliance.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
@@ -270,7 +271,7 @@ const faqSchema = {
             </div>
             <h3 class="text-base font-bold text-slate-900 mb-2">Transparent Governance</h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-              Real-time ticket tracking, 99.4% first-contact resolution, dedicated Technical Account Managers, and zero long-term lock-in.
+              Real-time ticket tracking, 99.4% first-contact resolution, dedicated Technical Account Managers, and flexible support without restrictive long-term commitments.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
@@ -298,29 +299,18 @@ const faqSchema = {
 
       <!-- 4-Step Grid (White Cards on Light Green Section) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
-          <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">1</div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Rapid Triage</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Ticket logged via portal, phone hotline, or automated telemetry with priority SLA tagging.</p>
-        </div>
-
-        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
-          <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">2</div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Diagnostic Analysis</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Certified engineers conduct root-cause diagnostics via secure remote session or field dispatch.</p>
-        </div>
-
-        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
-          <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">3</div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Permanent Resolution</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Implementation of tested configurations, component swaps, firmware updates, or patches.</p>
-        </div>
-
-        <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
-          <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">4</div>
-          <h3 class="text-base font-bold text-slate-900 mb-1.5">Verification &amp; Close</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">User verification, automated telemetry audit, and post-incident documentation sign-off.</p>
-        </div>
+        {(service.workflowSteps || [
+          { step: 1, title: 'Rapid Triage', description: 'Ticket logged via portal, phone hotline, or automated telemetry with priority SLA tagging.' },
+          { step: 2, title: 'Diagnostic Analysis', description: 'Certified engineers conduct root-cause diagnostics via secure remote session or field dispatch.' },
+          { step: 3, title: 'Permanent Resolution', description: 'Implementation of tested configurations, component swaps, firmware updates, or patches.' },
+          { step: 4, title: 'Verification & Close', description: 'User verification, automated telemetry audit, and post-incident documentation sign-off.' }
+        ]).map((stepItem) => (
+          <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
+            <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">{stepItem.step}</div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">{stepItem.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">{stepItem.description}</p>
+          </div>
+        ))}
       </div>
     </Container>
   </section>
