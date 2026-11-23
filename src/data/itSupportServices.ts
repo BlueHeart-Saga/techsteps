@@ -801,70 +801,135 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'printer-scanner-support',
-        name: 'Printer & Scanner Support',
+        metaTitle: 'Printer Support Services UK | Business Printer Support – TechSteps',
+        metaDescription: 'Get reliable printer support services in the UK. TechSteps provides printer troubleshooting, driver installation, network configuration and maintenance for businesses.',
+        keywords: [
+          'Printer Support Services UK',
+          'Business Printer Support UK',
+          'Network Printer Support UK',
+          'Office Printer Troubleshooting UK',
+          'Printer Driver Setup UK',
+          'Managed Print Support UK',
+          'Wireless Printer Configuration UK',
+          'Corporate Printing Support',
+          'Print Queue Troubleshooting',
+          'Printer Maintenance Services UK'
+        ],
+        name: 'Printer Support',
         category: 'Office IT Support',
         categorySlug: 'office-it-support',
-        shortDescription: 'Centralised network printing, secure scan-to-folder, and driver management.',
-        longDescription: 'Eliminate daily printing frustrations with centralized printer and scanner management. We configure print servers, secure PIN follow-me printing, optical character recognition (OCR) scan-to-email/cloud destinations, and resolve spooler queues swiftly.',
+        shortDescription: 'Professional printer installation, driver configuration, network connectivity, and print queue troubleshooting for businesses.',
+        longDescription: 'Reduce printing disruptions with professional printer support services. TechSteps assists businesses with printer installation, configuration, network connectivity, print queue management and troubleshooting to keep printing operations running smoothly.',
         benefits: [
-          'Resolves driver conflicts across Windows and macOS clients',
-          'Restricts unauthorized printing and reduces paper waste',
-          'Secure confidential PIN / badge release printing',
-          'Optimized network bandwidth for large scanned PDFs'
+          'Resolve printer errors and driver issues',
+          'Reduce printing delays and interruptions',
+          'Support secure business document printing',
+          'Maintain reliable network printer access'
         ],
         features: [
-          'Universal print driver deployment via GPO / Intune',
-          'Scan-to-SharePoint, OneDrive, and SMB repository mapping',
-          'SNMP toner level monitoring and alert forwarding',
-          'AirPrint and mobile printing configuration'
+          'Printer driver installation and configuration',
+          'Network printer setup and connectivity support',
+          'Printer queue and error troubleshooting',
+          'Wireless and mobile printing configuration'
         ],
         sla: 'Same-day driver & spooler resolution',
-                scenariosHeading: 'When Printer & Scanner Support Makes a Difference',
+        scenariosHeading: 'When Printer Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Departmental multifunction printer (MFP) unreachable across network',
-                    description: 'Resolving static IP conflicts, print queue locks, DHCP reservations, and print server spooler services.'
+            number: '01',
+            title: 'Office printers are unavailable across the network',
+            description: 'Troubleshooting network connections, printer settings and queue errors to restore printing access.'
           },
           {
-                    number: '02',
-                    title: 'Scan-to-email or scan-to-folder authentication failures',
-                    description: 'Updating SMTP TLS settings, SMBv2/v3 file sharing permissions, and Active Directory service accounts on scanner units.'
+            number: '02',
+            title: 'Printer drivers cause installation or compatibility issues',
+            description: 'Identifying driver conflicts, updating software and configuring printers for employee devices.'
           },
           {
-                    number: '03',
-                    title: 'Secure follow-me print and badge swipe reader outages',
-                    description: 'Troubleshooting PaperCut/SafeCom server connectivity, RFID card badge readers, and release queue synchronization.'
+            number: '03',
+            title: 'Printing delays affect daily business activities',
+            description: 'Resolving stuck print jobs, queue errors and connectivity problems to restore normal printing.'
           },
           {
-                    number: '04',
-                    title: 'Heavy-duty paper feed jams, roller wear, and printhead streaks',
-                    description: 'Physical maintenance, feed roller replacement, fuser unit checks, and calibration for crisp output.'
+            number: '04',
+            title: 'Printers develop paper jams or hardware faults',
+            description: 'Inspecting printer components, identifying mechanical issues and providing maintenance support.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Issue Assessment',
+            description: 'Review printer errors, connectivity issues and user reports to identify the cause of printing disruptions.'
+          },
+          {
+            step: 2,
+            title: 'Printer Diagnostics',
+            description: 'Check printer settings, drivers, network connections and hardware to locate the source of the problem.'
+          },
+          {
+            step: 3,
+            title: 'Issue Resolution',
+            description: 'Apply the required configuration changes, driver updates or hardware fixes to restore printer functionality.'
+          },
+          {
+            step: 4,
+            title: 'Testing & Confirmation',
+            description: 'Test printer operations, confirm successful output and verify that users can print as expected.'
+          }
+        ],
+        scopeHeading: "Know What's Covered in Printer Support",
         scopeItems: [
           {
-                    title: 'Device communication audit',
-                    description: 'Verify IP routing, print server communication, driver compatibility, and firmware versions.'
+            title: 'Printer connectivity checks',
+            description: 'Review network connections, printer settings and driver compatibility to identify potential issues.'
           },
           {
-                    title: 'Driver & protocol configuration',
-                    description: 'Deploy uniform PCL/PostScript universal drivers across corporate Windows, macOS, and mobile endpoints.'
+            title: 'Printer driver setup',
+            description: 'Install compatible printer drivers and configure printing settings across business devices.'
           },
           {
-                    title: 'Functional verification test',
-                    description: 'Test duplex printing, high-resolution scanning, secure PIN release, and accounting log tracking.'
+            title: 'Printing functionality checks',
+            description: 'Test print quality, duplex printing, document output and secure printing settings.'
           },
           {
-                    title: 'Maintenance & fleet documentation',
-                    description: 'Record consumables status, counter readings, and device IP documentation in central asset register.'
+            title: 'Printer maintenance records',
+            description: 'Document printer issues, maintenance activities and device details to support ongoing maintenance.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our business printer support, driver deployment, queue troubleshooting, and multi-brand coverage.',
         faqs: [
           {
-            question: 'Do you support multi-function copiers from major brands?',
-            answer: 'Yes, we manage networked devices from Canon, Xerox, HP, Ricoh, Konica Minolta, and Brother.'
+            question: 'What printer brands and models do you support?',
+            answer: 'We support all major business printer brands, including HP, Canon, Xerox, Brother, Epson, Ricoh, Konica Minolta, and Lexmark across desktop, multifunction, and network production printers.'
+          },
+          {
+            question: 'How do you resolve print spooler and stuck queue errors?',
+            answer: 'Our engineers remotely restart and clear print spooler services, purge corrupted queue files, update driver ports, and optimize buffer settings to prevent future printing bottlenecks.'
+          },
+          {
+            question: 'Can you configure secure PIN or badge-release printing?',
+            answer: 'Yes. We configure secure follow-me printing and PIN authentication to protect confidential financial, legal, and HR documents from being left unattended on output trays.'
+          },
+          {
+            question: 'How do you set up wireless and mobile printing?',
+            answer: 'We configure enterprise AirPrint, Wi-Fi Direct, and secure mobile printing profiles so staff can print seamlessly and securely from laptops, tablets, and smartphones.'
+          },
+          {
+            question: 'Can you deploy printers automatically across multiple computers?',
+            answer: 'Yes. We package and distribute printer drivers and connection profiles silently using Microsoft Intune and Group Policy (GPO) for consistent setup across all company devices.'
+          },
+          {
+            question: 'What should we do if our network printer keeps dropping offline?',
+            answer: 'We diagnose IP conflicts, configure static DHCP reservations, verify switch port configurations, and update network card firmware to maintain stable printer connectivity.'
+          },
+          {
+            question: 'Do you support scanner and scan-to-email / scan-to-folder configuration?',
+            answer: 'Yes. We configure high-resolution scanning, OCR, scan-to-email with modern TLS authentication, and direct scan-to-cloud mapping (SharePoint, OneDrive, and secure SMB folders).'
+          },
+          {
+            question: 'How quickly can a technician assist with an urgent printer issue?',
+            answer: 'We provide priority remote assistance within 15 minutes for urgent print stoppage, and can dispatch onsite technicians across the UK if hardware replacement or physical maintenance is required.'
           }
         ]
       }
