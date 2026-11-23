@@ -183,74 +183,135 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'onsite-it-support',
+        metaTitle: 'Onsite IT Support Services UK | Business IT Support – TechSteps',
+        metaDescription: 'Get professional onsite IT support services across the UK. TechSteps provides hands-on technical assistance, computer troubleshooting, hardware support and IT maintenance for businesses.',
+        keywords: [
+          'Onsite IT Support Services UK',
+          'Onsite IT Support UK',
+          'Business IT Support UK',
+          'Onsite Computer Support UK',
+          'Onsite Hardware Support UK',
+          'Workstation Setup Services UK',
+          'Onsite IT Maintenance UK',
+          'Emergency Onsite IT Support',
+          'Field Engineering Support UK',
+          'Workplace IT Support'
+        ],
         name: 'Onsite IT Support',
         category: 'Helpdesk Support',
         categorySlug: 'helpdesk-support',
-        shortDescription: 'Scheduled and emergency on-site engineer dispatch across the UK.',
-        longDescription: 'When issues require physical intervention, TechSteps dispatches certified hardware and network engineers directly to your facilities. From server room malfunctions and component replacements to office workstation installations, our nationwide field engineering fleet arrives equipped with diagnostic gear and replacement parts.',
+        shortDescription: 'Hands-on technical assistance, computer troubleshooting, workstation setup and hardware maintenance at business premises.',
+        longDescription: 'TechSteps provides onsite IT support for businesses, covering hardware troubleshooting, workstation setup, network issues and equipment installation to keep daily IT operations running smoothly.',
         benefits: [
-          'Nationwide field engineering coverage with 4-hour emergency SLA',
-          'Direct hardware replacement, de-racking, and cabling fixes',
-          'Friendly, professional engineers wearing TechSteps uniforms and ID',
-          'Regular scheduled floor-walking and preventive health checks'
+          'Hands-on technical assistance at business locations',
+          'Onsite computer and hardware troubleshooting',
+          'Support for workstation setup and equipment installation',
+          'Reduced disruption through direct technical support'
         ],
         features: [
-          'Physical component diagnostics and motherboard swaps',
-          'Structured cabling repair and network switch termination',
-          'Server room rack re-cabling and UPS power testing',
-          'Emergency disaster recovery site deployment'
+          'Computer hardware inspection and troubleshooting',
+          'Workstation installation and configuration',
+          'Network connectivity and cabling support',
+          'Server room equipment checks and maintenance'
         ],
         sla: '4-hour nationwide on-site dispatch',
-                scenariosHeading: 'When Onsite IT Support Makes a Difference',
+        scenariosHeading: 'When Onsite IT Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Critical server hardware failure or storage controller fault',
-                    description: 'Field engineer dispatched with certified replacement modules, RAID controllers, and diagnostic probes to restore infrastructure without shipping delays.'
+            number: '01',
+            title: 'Computer hardware problems interrupt business operations',
+            description: 'Onsite technicians inspect computers, identify hardware faults and provide hands-on troubleshooting to restore normal system functionality.'
           },
           {
-                    number: '02',
-                    title: 'Multi-workstation network cabling or physical port failure',
-                    description: 'On-site cable continuity testing, patch panel re-termination, and managed switch replacement to re-establish desktop connectivity across departments.'
+            number: '02',
+            title: 'Office workstations require installation or setup',
+            description: 'Onsite IT support covers workstation installation, device configuration and equipment setup to prepare systems for employee use.'
           },
           {
-                    number: '03',
-                    title: 'Executive workspace setup or high-priority board meeting tech',
-                    description: 'Dedicated white-glove floor technician presence to set up AV gear, executive docking stations, and test video conferencing reliability before scheduled sessions.'
+            number: '03',
+            title: 'Network connectivity affects workplace productivity',
+            description: 'Technicians investigate physical network connections, cabling issues, and connectivity problems to help restore access across office systems.'
           },
           {
-                    number: '04',
-                    title: 'Periodic preventive office floor-walking and audit',
-                    description: 'Scheduled engineering walkthroughs to inspect physical cabling hygiene, test UPS batteries, clear hardware faults, and resolve accumulated user desktop snags.'
+            number: '04',
+            title: 'Business IT equipment needs regular maintenance',
+            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address maintenance requirements before they disrupt daily operations.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Workstation Installation',
+            description: 'Setting up computers, connecting essential equipment and configuring workstations to meet everyday business requirements.'
+          },
+          {
+            step: 2,
+            title: 'Hardware Inspection',
+            description: 'Examining computers, peripherals and IT equipment to identify physical faults and installation issues.'
+          },
+          {
+            step: 3,
+            title: 'Network & Equipment Support',
+            description: 'Assisting with physical network connections, equipment configuration and hardware troubleshooting at business locations.'
+          },
+          {
+            step: 4,
+            title: 'Maintenance & Functionality Checks',
+            description: 'Check installed equipment, verify device functionality, and address technical issues to support smooth workplace operations.'
+          }
+        ],
+        scopeHeading: 'Onsite IT Support for Business Equipment',
         scopeItems: [
           {
-                    title: 'Onsite attendance agreement',
-                    description: 'Establish confirmed arrival window, premises security pass clearance, and access protocols for comms rooms.'
+            title: 'Workplace Equipment Setup',
+            description: 'Install computers, connect peripherals and configure workstations to prepare systems for staff use.'
           },
           {
-                    title: 'Physical inspection & diagnostics',
-                    description: 'Carry out hardware testing, structured cabling tracing, or component replacement using certified static-safe tools.'
+            title: 'Hardware Inspection',
+            description: 'Inspect devices, examine physical components, and identify hardware problems accurately.'
           },
           {
-                    title: 'Return-to-service validation',
-                    description: 'Comprehensive live testing with local users to verify normal operation before engineer leaves site.'
+            title: 'Network Support',
+            description: 'Check network connections, test cabling, and resolve connectivity issues at business locations.'
           },
           {
-                    title: 'Field documentation sign-off',
-                    description: 'Detailed work log detailing parts replaced, configuration changes made, and post-visit recommendations.'
+            title: 'Maintenance Support',
+            description: 'Check equipment functionality, review performance, and identify ongoing maintenance needs.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our nationwide onsite IT engineering, emergency callouts, workstation rollouts, and physical infrastructure maintenance.',
         faqs: [
           {
-            question: 'Which areas of the UK do you cover for on-site support?',
-            answer: 'We provide nationwide on-site engineer dispatch across Greater London, the South East, Midlands, North of England, Wales, and Scotland.'
+            question: 'How fast can an onsite engineer arrive at our business premises?',
+            answer: 'We provide nationwide rapid dispatch across the UK, offering guaranteed SLA response times as fast as 4 hours for critical hardware emergencies and same-day or next-day scheduled engineer visits.'
           },
           {
-            question: 'Can we schedule recurring on-site engineer days?',
-            answer: 'Yes. Many corporate clients utilize our scheduled floor-walking service, where a dedicated engineer visits weekly or fortnightly to assist staff with hardware needs.'
+            question: 'Which areas of the UK are covered for onsite IT support?',
+            answer: 'Our mobile field engineering fleet covers all major UK regions including Greater London, the South East, Midlands, North of England, Scotland, and Wales.'
+          },
+          {
+            question: 'What types of hardware issues can your onsite engineers fix?',
+            answer: 'Our engineers diagnose and resolve motherboards, power supplies, failed storage drives, damaged network interfaces, docking station faults, and desktop hardware malfunctions with certified diagnostic tools.'
+          },
+          {
+            question: 'Can you assist with office workstation moves and new equipment setups?',
+            answer: 'Yes. We provide end-to-end workstation deployment, including physical computer assembly, cable management, peripheral connection, OS configuration, and user testing.'
+          },
+          {
+            question: 'Do we need an ongoing contract, or can we request ad-hoc onsite visits?',
+            answer: 'We provide both flexible ad-hoc emergency dispatch and fully managed recurring onsite support agreements with tailored SLAs to suit your operational requirements.'
+          },
+          {
+            question: 'How do your engineers handle physical network cabling and server room checks?',
+            answer: 'Engineers perform structured cabling continuity checks, patch panel re-terminations, rack switch replacements, and server room UPS battery and environmental reviews.'
+          },
+          {
+            question: 'Are TechSteps onsite engineers certified and background-checked?',
+            answer: 'Yes. All TechSteps field engineers carry verified photo IDs, hold relevant vendor certifications (CompTIA, Microsoft, Cisco), and are DBS-checked for client premises security.'
+          },
+          {
+            question: 'How do our staff request and track an onsite engineer visit?',
+            answer: 'Your team can request onsite dispatch through our 24/7 web portal, phone desk (+44 1784 640216), or email. Real-time updates and technician arrival tracking are provided throughout the visit.'
           }
         ]
       },
