@@ -132,7 +132,7 @@ export const CATEGORY_ARCHIVE_HERO_IMAGES: Record<string, string> = {
   'general': '/images/about/inshits/general (1).webp',
   'uncategorized': '/images/about/inshits/general (1).webp',
 };
-export const MAIN_INSIGHTS_HERO_IMAGE = '/images/about/inshits/main-hero.png';
+export const MAIN_INSIGHTS_HERO_IMAGE = '/images/about/inshits/main-hero.webp';
 
 // Fallback professional editorial summaries if backend has no category description
 export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
