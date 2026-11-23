@@ -30,6 +30,8 @@ export interface ITSubService {
   scopeHeading?: string;
   scopeItems?: ITScopeItem[];
   workflowSteps?: { step: number; title: string; description: string }[];
+  standardsHeading?: string;
+  standards?: { title: string; description: string; badge?: string }[];
 }
 
 export interface ITCategory {
@@ -102,6 +104,29 @@ export const itSupportCategories: ITCategory[] = [
             number: '04',
             title: 'Your internal IT team needs additional support',
             description: 'Remote IT support provides additional technical assistance for routine troubleshooting, software issues, and employee support during busy periods or increased support requirements.'
+          }
+        ],
+                standardsHeading: 'Remote IT Support & Service Delivery',
+        standards: [
+          {
+            title: 'Remote Technical Assistance',
+            description: 'Providing remote assistance to employees to identify and resolve computer problems, software errors, and everyday technical issues.',
+            badge: 'Remote Issue Resolution'
+          },
+          {
+            title: 'Desktop & Application Support',
+            description: 'Troubleshooting desktop performance, application errors, installation issues, and software access problems to keep business systems running.',
+            badge: 'Desktop & Software Support'
+          },
+          {
+            title: 'Network & Connectivity Support',
+            description: 'Identifying and resolving internet connectivity, network access, and remote connection issues that interrupt employee productivity.',
+            badge: 'Network Troubleshooting'
+          },
+          {
+            title: 'System Maintenance & Updates',
+            description: 'Supporting routine system updates, software maintenance, and technical checks to maintain device performance and reduce recurring IT issues.',
+            badge: 'Ongoing Remote Maintenance'
           }
         ],
         workflowSteps: [
@@ -238,6 +263,29 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address maintenance requirements before they disrupt daily operations.'
           }
         ],
+                standardsHeading: 'Onsite IT Support & Technical Services',
+        standards: [
+          {
+            title: 'Hardware Installation & Setup',
+            description: 'Professional assistance with installing computers, configuring workstations and setting up business systems.',
+            badge: 'Workstation Installation'
+          },
+          {
+            title: 'Computer & Device Troubleshooting',
+            description: 'Hands-on inspection and troubleshooting of computer hardware, device faults and system performance.',
+            badge: 'Onsite Technical Assistance'
+          },
+          {
+            title: 'Network & Cabling Support',
+            description: 'Physical network connection checks, cabling troubleshooting and equipment configuration to maintain workplace connectivity.',
+            badge: 'Network Connectivity Support'
+          },
+          {
+            title: 'IT Equipment Maintenance',
+            description: 'Regularly inspect workplace IT equipment, identify hardware issues, and provide maintenance support to minimise operational disruptions.',
+            badge: 'Preventive IT Maintenance'
+          }
+        ],
         workflowSteps: [
           {
             step: 1,
@@ -370,6 +418,29 @@ export const itSupportCategories: ITCategory[] = [
             number: '04',
             title: 'Email and application access problems occur',
             description: 'Resolving account access, email configuration and application login issues to maintain uninterrupted employee access.'
+          }
+        ],
+                standardsHeading: 'Technical Support for Essential Business Systems',
+        standards: [
+          {
+            title: 'Computer & Hardware Support',
+            description: 'Technical assistance for computer faults, device issues and hardware configuration to maintain workplace productivity.',
+            badge: 'Hardware Support'
+          },
+          {
+            title: 'Software & Application Assistance',
+            description: 'Support with software installation, application errors and configuration problems affecting daily business activities.',
+            badge: 'Application Support'
+          },
+          {
+            title: 'Network & Connectivity Assistance',
+            description: 'Troubleshooting network access, internet connections and communication issues across business systems.',
+            badge: 'Connectivity Support'
+          },
+          {
+            title: 'System Maintenance & Configuration',
+            description: 'Assistance with system updates, software configuration and routine technical checks to maintain IT performance.',
+            badge: 'System Maintenance'
           }
         ],
         workflowSteps: [
@@ -581,6 +652,29 @@ export const itSupportCategories: ITCategory[] = [
             number: '04',
             title: 'Establishing office network infrastructure',
             description: 'Setting up network connections, Wi-Fi access and separate business and guest network access.'
+          }
+        ],
+                standardsHeading: 'Essential Technology for Modern Workplaces',
+        standards: [
+          {
+            title: 'Employee Workstation Setup',
+            description: 'Preparing desks with computers, monitors and connected accessories for everyday work.',
+            badge: 'Employee Workspace Setup'
+          },
+          {
+            title: 'Structured Cabling Installation',
+            description: 'Organising office data cabling and network connections for workplace devices.',
+            badge: 'Office Cabling Setup'
+          },
+          {
+            title: 'Conference Room Equipment',
+            description: 'Setting up displays, microphones and video conferencing equipment for meetings.',
+            badge: 'Meeting Room Technology'
+          },
+          {
+            title: 'Office IT Equipment Configuration',
+            description: 'Connecting and configuring printers, computers and other essential office devices.',
+            badge: 'Business Equipment Setup'
           }
         ],
         workflowSteps: [
@@ -856,6 +950,29 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Inspecting printer components, identifying mechanical issues and providing maintenance support.'
           }
         ],
+                standardsHeading: 'Printer Support Standards & Service Approach',
+        standards: [
+          {
+            title: 'Printer Issue Assessment',
+            description: 'Identify printer errors, driver conflicts and connection problems to determine the right troubleshooting approach.',
+            badge: 'Accurate Issue Diagnosis'
+          },
+          {
+            title: 'Printer Setup & Configuration',
+            description: 'Configure business printers, install drivers and establish network connections for employee devices.',
+            badge: 'Smooth Printer Installation'
+          },
+          {
+            title: 'Printing Security',
+            description: 'Support secure printer configuration and appropriate access settings to protect business documents.',
+            badge: 'Secure Printing Support'
+          },
+          {
+            title: 'Ongoing Printer Maintenance',
+            description: 'Help maintain printer performance by addressing recurring errors, paper jams and hardware issues.',
+            badge: 'Reliable Printer Performance'
+          }
+        ],
         workflowSteps: [
           {
             step: 1,
@@ -996,6 +1113,29 @@ export const itSupportCategories: ITCategory[] = [
             number: '04',
             title: 'Laptops need storage or memory upgrades',
             description: 'Install SSDs and upgrade RAM to improve performance and extend device life.'
+          }
+        ],
+                standardsHeading: 'Laptop Care & Performance Standards',
+        standards: [
+          {
+            title: 'Hardware Health Checks',
+            description: 'Identify battery, screen, keyboard and internal component issues through laptop inspections.',
+            badge: 'Hardware Health'
+          },
+          {
+            title: 'Software & System Updates',
+            description: 'Keep laptop operating systems, drivers and essential applications updated.',
+            badge: 'System Updates'
+          },
+          {
+            title: 'Hardware Upgrade Support',
+            description: 'Improve laptop performance with suitable SSD, RAM and component upgrades.',
+            badge: 'Hardware Upgrades'
+          },
+          {
+            title: 'Repair & Maintenance Support',
+            description: 'Address common laptop faults and maintain device functionality through timely repairs.',
+            badge: 'Repair & Maintenance'
           }
         ],
         workflowSteps: [
