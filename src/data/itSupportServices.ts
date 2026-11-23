@@ -914,70 +914,133 @@ export const itSupportCategories: ITCategory[] = [
     services: [
       {
         slug: 'software-installation',
+        metaTitle: 'Software Installation Services UK | TechSteps',
+        metaDescription: 'Get reliable software installation services UK businesses trust. TechSteps delivers automated deployment, application configuration, licence management and support.',
+        keywords: [
+          'Business Software Installation UK',
+          'Enterprise Software Deployment UK',
+          'Managed Software Installation Services',
+          'Remote Software Installation Support',
+          'Corporate Software Deployment',
+          'Application Packaging Services UK',
+          'Bulk Software Installation',
+          'Software Configuration Services'
+        ],
         name: 'Software Installation',
         category: 'Software Support',
         categorySlug: 'software-support',
-        shortDescription: 'Automated software rollouts, silent installation packages, and license compliance.',
-        longDescription: 'Deploy business software across 10 or 1,000 devices effortlessly. We package applications for silent, zero-touch deployment using Microsoft Intune and Group Policy, verify license entitlements, and eliminate user permission bottlenecks.',
+        shortDescription: 'Reliable software installation, automated deployment, application configuration, licence management and support.',
+        longDescription: 'Deploy business applications across 10 or 1,000 devices efficiently. We package applications for silent, zero-touch deployment using Microsoft Intune and Group Policy, configure software settings, manage licence assignments, and ensure consistent installations across your business.',
         benefits: [
-          'Zero disruption: silent installs run in the background',
-          'Enforces corporate license compliance and avoids vendor audits',
-          'Standardized software suites across departments',
-          'Removal of unapproved bloatware and shadow IT apps'
+          'Faster deployment: automated installations run consistently in the background',
+          'Improved software compliance through accurate licence assignment and tracking',
+          'Consistent application configurations across all business departments',
+          'Removal of outdated applications and conflicting software versions'
         ],
         features: [
           'MSI / Win32 application packaging for Intune and SCCM',
-          'Bulk license key activation and subscription assignment',
-          'Specialist software rollouts (Adobe Creative Cloud, AutoCAD, Sage)',
-          'Automated dependency checks (.NET, Visual C++, Java runtimes)'
+          'Bulk software deployment and subscription configuration',
+          'Business application rollouts (Microsoft 365, Adobe Creative Cloud, AutoCAD)',
+          'Automated prerequisite checks (.NET, Visual C++, Java runtimes)'
         ],
-        sla: 'Automated 1-click deployment catalogues',
-                scenariosHeading: 'When Software Installation Makes a Difference',
+        sla: 'Guaranteed 15-Minute Response SLA',
+        scenariosHeading: 'When Software Installation Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Deploying enterprise software across 100+ endpoints simultaneously',
-                    description: 'Building silent MSI/Intune deployment packages with automated license activation and standardized user defaults.'
+            number: '01',
+            title: 'Deploying business applications across 100+ endpoints simultaneously',
+            description: 'Creating silent MSI/Intune deployment packages with automated configuration, licence assignment, and consistent application settings.'
           },
           {
-                    number: '02',
-                    title: 'Specialized engineering/CAD software with network license server',
-                    description: 'Installing complex packages, configuring FlexLM license servers, and verifying firewall port exceptions.'
+            number: '02',
+            title: 'Installing specialist engineering and CAD software with network licensing',
+            description: 'Deploying complex applications, configuring network licence servers, and validating software connectivity and access permissions.'
           },
           {
-                    number: '03',
-                    title: 'Accounting or ERP client software database connection setup',
-                    description: 'Configuring ODBC drivers, SQL server endpoints, and encryption certificates for seamless database communication.'
+            number: '03',
+            title: 'Configuring accounting and ERP software with business databases',
+            description: 'Installing application clients, configuring ODBC drivers, SQL server connections, and security certificates for reliable database access.'
           },
           {
-                    number: '04',
-                    title: 'Sanitizing conflicting older versions during major application rollouts',
-                    description: 'Clean uninstallation of legacy runtimes, clearing registry residue, and applying fresh vendor patches.'
+            number: '04',
+            title: 'Removing conflicting software versions during application upgrades',
+            description: 'Uninstalling outdated applications, removing residual configuration files, and deploying updated software with the latest vendor patches.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Installation Assessment',
+            description: 'Request logged through the support portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Software Compatibility Analysis',
+            description: 'Qualified engineers assess system requirements, application dependencies, licensing, and device compatibility through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Software Deployment',
+            description: 'Implementation of tested application packages, installation configurations, licence assignments, and required software updates.'
+          },
+          {
+            step: 4,
+            title: 'Testing & Completion',
+            description: 'Application functionality checks, user verification, deployment records, and post-installation documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'System readiness & licensing check',
-                    description: 'Verify hardware specifications, OS prerequisites, and software license compliance before installation.'
+            title: 'Software compatibility & licence assessment',
+            description: 'Check device specifications, operating system requirements, application dependencies, and software licence availability before deployment.'
           },
           {
-                    title: 'Controlled deployment execution',
-                    description: 'Deploy application packages silently or via scripted unattended installation without interrupting active users.'
+            title: 'Managed software deployment',
+            description: 'Install business applications through silent deployment packages or automated scripts while minimising disruption to active users.'
           },
           {
-                    title: 'Post-install validation & user test',
-                    description: 'Verify file associations, license checkouts, add-in stability, and document templates.'
+            title: 'Application testing & functionality checks',
+            description: 'Verify software performance, licence activation, file associations, application integrations, and user access after installation.'
           },
           {
-                    title: 'Configuration documentation',
-                    description: 'Document software installation paths, registry keys, license keys, and update policies in corporate IT wiki.'
+            title: 'Installation records & configuration documentation',
+            description: 'Document installation paths, application settings, licence assignments, and update procedures within your corporate IT documentation.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Software Installation Services UK, application deployment processes, technical support, and nationwide service coverage.',
         faqs: [
           {
-            question: 'Can you restrict end users from installing unauthorized software?',
-            answer: 'Yes. We configure AppLocker and Intune application control policies to ensure only IT-approved software can execute on company endpoints.'
+            question: 'Can you prevent employees from installing unauthorized applications?',
+            answer: 'Yes. We configure AppLocker and Microsoft Intune application control policies to restrict unauthorized installations and ensure employees use IT-approved business applications.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for software installation?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine installation requests and software guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is software installation delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible software installation support according to your business requirements. Application deployment, configuration, and troubleshooting can be completed through encrypted remote sessions. When physical device access or hardware-related assistance is required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site software installation?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business software installation requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during software installation?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you manage software deployment alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist application packaging, bulk deployment, software configuration, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to software installation? Are there long-term commitments?',
+            answer: 'We provide flexible software installation and support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can employees request software installation and track progress?',
+            answer: 'Employees can submit software installation requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
