@@ -1554,67 +1554,134 @@ export const itSupportCategories: ITCategory[] = [
         name: 'IT Monitoring',
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
-        shortDescription: 'Around-the-clock 24/7/365 RMM telemetry, server health tracking, and alerting.',
-        longDescription: 'Our Network Operations Centre (NOC) monitors your endpoints, servers, firewalls, and cloud services 24 hours a day, 365 days a year. The moment a critical service stops or CPU temperatures spike, an alert triggers automated remediation scripts or alerts on-call engineers.',
+        metaTitle: 'IT Monitoring Services UK | TechSteps',
+        metaDescription: 'Get reliable IT monitoring services UK businesses need. TechSteps monitors servers, networks, endpoints and cloud systems to identify issues and reduce downtime.',
+        keywords: [
+          'IT Monitoring UK',
+          'Managed IT Monitoring Services UK',
+          '24/7 IT Monitoring Services',
+          'Network Monitoring Services UK',
+          'Server Monitoring Services UK',
+          'Remote IT Monitoring UK',
+          'Infrastructure Monitoring Services',
+          'Endpoint Monitoring Services UK',
+          'Business IT Monitoring Solutions',
+          'IT Performance Monitoring',
+          'Proactive Network Monitoring',
+          'Cloud Infrastructure Monitoring UK'
+        ],
+        shortDescription: 'Keep your business systems performing reliably with professional IT monitoring services.',
+        longDescription: 'Keep your business systems performing reliably with professional IT monitoring services. Our Network Operations Centre (NOC) monitors endpoints, servers, firewalls, networks, and cloud services around the clock. When a critical service fails, resource usage increases, or unusual activity appears.',
         benefits: [
-          'Immediate warning before minor issues escalate into outages',
-          'Monitors critical infrastructure while your staff sleeps',
-          'Granular historical metrics for compliance and audit reporting',
-          'Automated self-healing remediation scripts for rapid recovery'
+          'Early alerts before minor IT issues develop into outages',
+          'Continuous infrastructure monitoring outside business hours',
+          'Detailed historical performance data for audits and reporting',
+          'Automated alerts and remediation to support faster recovery'
         ],
         features: [
-          'CPU, memory, disk I/O, and storage threshold alerting',
-          'Windows service and daemon state monitoring with auto-restart',
-          'SSL certificate expiration countdown tracking',
-          'External ping and HTTP/HTTPS synthetic availability checks'
+          'CPU, memory, disk usage, and storage performance monitoring',
+          'Windows service, application, and server availability monitoring',
+          'SSL certificate expiry alerts and renewal status tracking',
+          'Network connectivity, website, and application availability checks'
         ],
-        sla: '24/7/365 continuous telemetry',
-                scenariosHeading: 'When 24/7 IT Monitoring Makes a Difference',
+        sla: '24/7/365 Continuous Telemetry & 15-Min Response',
+        scenariosHeading: 'When 24/7 IT Monitoring Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Web server memory spike threatening e-commerce site at 2:00 AM',
-                    description: 'Automated monitoring alerts on-call NOC engineer; service recycled and memory leak isolated before shoppers notice.'
+            number: '01',
+            title: 'Server resource usage increasing and affecting business applications',
+            description: 'Automated monitoring identifies unusual CPU and memory usage; engineers investigate the cause and restore normal performance before users experience disruption.'
           },
           {
-                    number: '02',
-                    title: 'Ransomware encryption activity detected on network share',
-                    description: 'Heuristic monitoring detects sudden burst of file renaming; immediately isolates infected endpoint from LAN within seconds.'
+            number: '02',
+            title: 'Unusual file activity creating potential network security risks',
+            description: 'Monitoring identifies unexpected file changes and suspicious endpoint activity; alerts notify engineers to investigate and apply appropriate security measures.'
           },
           {
-                    number: '03',
-                    title: 'Backup job silently failing over consecutive nights',
-                    description: 'Automated monitoring flags uncompleted Veeam snapshot; engineer investigates VSS writer error and re-runs backup before business opens.'
+            number: '03',
+            title: 'Scheduled backup jobs failing without notifying internal IT staff',
+            description: 'Automated monitoring identifies missed backup tasks; engineers investigate service errors and arrange backup recovery checks before business operations resume.'
           },
           {
-                    number: '04',
-                    title: 'Broadband line quality degrading before complete outage',
-                    description: 'SNMP latency monitoring detects escalating packet loss; ISP ticket opened proactively before office workday begins.'
+            number: '04',
+            title: 'Network connectivity deteriorating before a complete service outage',
+            description: 'Continuous network monitoring identifies rising latency, packet loss, and connection failures; engineers investigate potential faults and coordinate with the ISP when required.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Monitoring request logged through the portal, phone hotline, or service desk with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Monitoring Configuration',
+            description: 'Qualified engineers assess infrastructure requirements and configure monitoring agents, alert thresholds, and service checks through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Alert Investigation & Resolution',
+            description: 'Review of system alerts, performance issues, connectivity faults, and service failures, followed by approved configuration changes or remediation.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'Monitoring validation, alert testing, service availability checks, and post-incident documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Telemetry sensor deployment',
-                    description: 'Install lightweight monitoring probes on endpoints, servers, firewalls, and critical cloud services.'
+            title: 'Monitoring agent deployment',
+            description: 'Install approved monitoring agents across endpoints, servers, firewalls, and supported cloud services to collect system health and performance information.'
           },
           {
-                    title: 'Threshold tuning & alert filtering',
-                    description: 'Configure intelligent alerting thresholds to eliminate alert fatigue and ensure priority tickets trigger instant engineer dispatch.'
+            title: 'Alert configuration & threshold management',
+            description: 'Configure suitable monitoring thresholds, notification rules, and priority alerts to reduce unnecessary notifications and highlight critical infrastructure issues.'
           },
           {
-                    title: '24/7 automated & NOC response',
-                    description: 'Continuous monitoring by automated AI remediation and senior UK network operations center engineers.'
+            title: 'Continuous monitoring & engineer response',
+            description: 'Maintain ongoing infrastructure monitoring with automated alerts and engineer investigation to identify service interruptions and potential performance problems.'
           },
           {
-                    title: 'Monthly SLA & availability reporting',
-                    description: 'Provide transparent monthly dashboards showing server uptime, network latency, and incident resolution times.'
+            title: 'Monthly monitoring & availability reports',
+            description: 'Provide monthly reports covering server availability, network performance, system alerts, and incident resolution activity.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our IT Monitoring Services UK, monitoring processes, technical support arrangements, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'Will monitoring software slow down our staff computers?',
-            answer: 'No. Our lightweight monitoring agent uses less than 0.5% CPU and a few megabytes of RAM, executing silently in the background.'
+            answer: 'No. We use lightweight monitoring agents designed to collect essential system information with minimal impact on device performance.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for IT monitoring?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is IT monitoring delivered remotely, on-site, or through a blended model?',
+            answer: 'We deliver this service flexibly according to your business requirements. When physical equipment inspections, hardware replacements, or infrastructure checks are required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business IT monitoring requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage IT monitoring alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing infrastructure monitoring, alert management, performance reporting, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to IT monitoring? Are there long-term commitments?',
+            answer: 'We provide flexible IT monitoring agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
