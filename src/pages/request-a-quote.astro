@@ -132,7 +132,7 @@ const verifiedReviews = [
                 name="fullName"
                 required
                 placeholder="Jordan Ellis"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
 
@@ -146,7 +146,7 @@ const verifiedReviews = [
                 id="company"
                 name="company"
                 placeholder="Acme Ltd"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
 
@@ -161,7 +161,7 @@ const verifiedReviews = [
                 name="email"
                 required
                 placeholder="jordan@example.com"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
 
@@ -176,7 +176,7 @@ const verifiedReviews = [
                 name="phone"
                 required
                 placeholder="07xxx xxxxxx"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
 
@@ -191,7 +191,7 @@ const verifiedReviews = [
                 name="address"
                 required
                 placeholder="Street address, town, postcode"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
 
@@ -204,7 +204,7 @@ const verifiedReviews = [
                 <select
                   id="outcome"
                   name="outcome"
-                  class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base focus:ring-0 outline-none transition-colors appearance-none cursor-pointer pr-8 font-sans"
+                  class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base focus:ring-0 outline-none transition-colors appearance-none cursor-pointer pr-8 font-sans"
                 >
                   <option value="Recycle">Recycle</option>
                   <option value="Reuse / Remarket">Reuse / Remarket</option>
@@ -229,7 +229,7 @@ const verifiedReviews = [
                 type="date"
                 id="collectionDate"
                 name="collectionDate"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base focus:ring-0 outline-none transition-colors font-sans cursor-pointer"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base focus:ring-0 outline-none transition-colors font-sans cursor-pointer"
               />
             </div>
           </div>
@@ -249,7 +249,7 @@ const verifiedReviews = [
             <!-- 8 Device Cards in 2 columns: equal width and height -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <!-- 1. Computers -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -261,7 +261,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_computers"
                     aria-label="Decrease Computers"
                   >
@@ -277,7 +277,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_computers"
                     aria-label="Increase Computers"
                   >
@@ -287,7 +287,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 2. Laptops -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="12" rx="2" />
@@ -298,7 +298,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_laptops"
                     aria-label="Decrease Laptops"
                   >
@@ -314,7 +314,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_laptops"
                     aria-label="Increase Laptops"
                   >
@@ -324,7 +324,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 3. Mobile Phones -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="7" y="2" width="10" height="20" rx="2" />
@@ -335,7 +335,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_mobile_phones"
                     aria-label="Decrease Mobile Phones"
                   >
@@ -351,7 +351,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_mobile_phones"
                     aria-label="Increase Mobile Phones"
                   >
@@ -361,7 +361,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 4. Servers -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="8" rx="2" />
@@ -376,7 +376,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_servers"
                     aria-label="Decrease Servers"
                   >
@@ -392,7 +392,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_servers"
                     aria-label="Increase Servers"
                   >
@@ -402,7 +402,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 5. Printers -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 9V3h12v6" />
@@ -415,7 +415,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_printers"
                     aria-label="Decrease Printers"
                   >
@@ -431,7 +431,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_printers"
                     aria-label="Increase Printers"
                   >
@@ -441,7 +441,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 6. Tablets -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="2" width="16" height="20" rx="2" />
@@ -452,7 +452,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_tablets"
                     aria-label="Decrease Tablets"
                   >
@@ -468,7 +468,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_tablets"
                     aria-label="Increase Tablets"
                   >
@@ -478,7 +478,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 7. Monitors -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -490,7 +490,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_monitors"
                     aria-label="Decrease Monitors"
                   >
@@ -506,7 +506,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_monitors"
                     aria-label="Increase Monitors"
                   >
@@ -516,7 +516,7 @@ const verifiedReviews = [
               </div>
 
               <!-- 8. Chargers & Accessories -->
-              <div class="rounded-[8px] border border-slate-200 bg-white p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
+              <div class="device-card-item p-3.5 sm:p-4 flex flex-col justify-between gap-3 sm:gap-4 min-h-[110px]">
                 <div class="flex items-center gap-2.5 text-slate-800">
                   <svg class="w-5 h-5 text-slate-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 2v4M10 2v4M5 6h6a2 2 0 0 1 2 2v2a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2zM8 13v3a4 4 0 0 0 4 4h4a2 2 0 0 0 2-2v-3" />
@@ -527,7 +527,7 @@ const verifiedReviews = [
                 <div class="flex items-center justify-between pt-1">
                   <button
                     type="button"
-                    class="device-btn-dec w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-dec device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_accessories"
                     aria-label="Decrease Chargers & Accessories"
                   >
@@ -543,7 +543,7 @@ const verifiedReviews = [
                   />
                   <button
                     type="button"
-                    class="device-btn-inc w-8 h-8 rounded-full border border-slate-300 text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
+                    class="device-btn-inc device-counter-btn w-8 h-8 rounded-full text-slate-700 hover:text-slate-950 hover:border-slate-400 hover:bg-slate-100 flex items-center justify-center text-base font-bold transition-all select-none cursor-pointer"
                     data-target="device_accessories"
                     aria-label="Increase Chargers & Accessories"
                   >
@@ -563,7 +563,7 @@ const verifiedReviews = [
                 id="device_other_text"
                 name="device_other_text"
                 placeholder="e.g. Hard drives – 10, Network switches – 5, UPS – 2"
-                class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
+                class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors font-sans"
               />
             </div>
           </div>
@@ -578,7 +578,7 @@ const verifiedReviews = [
               name="notes"
               rows="3"
               placeholder="e.g. one laptop won't power on; building has a loading bay at the rear"
-              class="w-full bg-transparent border-0 border-b-2 border-slate-200 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors resize-y font-sans"
+              class="quote-underline-input w-full bg-transparent border-0 border-b-2 border-slate-300 focus:border-[#0F623A] rounded-none px-0 py-2.5 text-slate-900 text-base placeholder:text-slate-400 focus:ring-0 outline-none transition-colors resize-y font-sans"
             ></textarea>
           </div>
 
@@ -745,6 +745,42 @@ const verifiedReviews = [
   </section>
 
   <style is:global>
+    /* Form & Device Assets - Guaranteed Clean 1px Borders & Underlines */
+    #collection-booking-form {
+      --tw-border-style: solid;
+    }
+    .device-card-item {
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      background-color: #ffffff !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+      transition: border-color 0.15s ease-in-out;
+    }
+    .device-card-item:hover {
+      border-color: #94a3b8 !important;
+    }
+    .device-counter-btn {
+      border: 1px solid #cbd5e1 !important;
+      background-color: #ffffff !important;
+    }
+    .device-counter-btn:hover {
+      border-color: #64748b !important;
+      background-color: #f8fafc !important;
+    }
+    .quote-underline-input {
+      border-bottom: 2px solid #cbd5e1 !important;
+      border-top: 0 !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-radius: 0 !important;
+      background-color: transparent !important;
+    }
+    .quote-underline-input:focus {
+      border-bottom-color: #0F623A !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
     .reviews-marquee-track {
       animation: reviews-scroll-left 48s linear infinite;
       will-change: transform;
