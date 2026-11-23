@@ -983,70 +983,134 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'operating-system-support',
+        metaTitle: 'Operating System Support Services UK | TechSteps',
+        metaDescription: 'Get reliable operating system support services UK businesses need. TechSteps provides Windows migrations, macOS upgrades, Linux support and OS maintenance.',
+        keywords: [
+          'Operating System Support UK',
+          'Managed OS Support Services',
+          'Windows 11 Migration Services UK',
+          'Windows Operating System Support',
+          'macOS Support Services UK',
+          'Linux Server Support UK',
+          'OS Troubleshooting Services',
+          'Operating System Maintenance UK',
+          'Enterprise OS Management'
+        ],
         name: 'Operating System Support',
         category: 'Software Support',
         categorySlug: 'software-support',
-        shortDescription: 'Windows 11, macOS, and Linux server management, migration, and hardening.',
-        longDescription: 'Ensure your fleet runs secure, modern operating systems. TechSteps manages Windows 10 to 11 migrations, macOS enterprise upgrades, and Linux server patch baselines while safeguarding legacy application compatibility.',
+        shortDescription: 'Reliable operating system support, Windows 11 migrations, macOS upgrades, Linux support and OS maintenance.',
+        longDescription: 'Keep your business devices running secure, reliable, and up-to-date operating systems. TechSteps manages Windows 10 to 11 migrations, macOS enterprise upgrades, and Linux server maintenance while maintaining system performance, security standards, and compatibility with existing business applications.',
         benefits: [
-          'Smooth migration to Windows 11 without application breakage',
-          'Adherence to UK Cyber Essentials security baselines',
-          'Optimized boot times and minimized background bloat',
-          'BitLocker and FileVault full-disk encryption management'
+          'Seamless Windows 11 upgrades without disrupting business applications',
+          'Improved security through UK Cyber Essentials configuration standards',
+          'Faster system performance with optimized startup and resource usage',
+          'Enhanced data protection through BitLocker and FileVault encryption'
         ],
         features: [
-          'Fleet OS readiness audits (TPM 2.0, Secure Boot, CPU checks)',
-          'Group Policy & Configuration Profile hardening',
-          'User profile migration with zero data loss',
-          'Emergency OS recovery and recovery partition staging'
+          'Operating system readiness assessments (TPM 2.0, Secure Boot, CPU compatibility)',
+          'Group Policy configuration and enterprise security hardening',
+          'User profile migration with secure data preservation',
+          'OS troubleshooting, recovery, and system restoration'
         ],
-        sla: 'Zero-data-loss migration guarantee',
-                scenariosHeading: 'When Operating System Support Makes a Difference',
+        sla: 'Guaranteed 15-Minute Response SLA',
+        scenariosHeading: 'When Operating System Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Mass fleet migration from Windows 10 to Windows 11',
-                    description: 'Automated compatibility readiness checks, TPM 2.0 verification, and staged in-place migration with zero data loss.'
+            number: '01',
+            title: 'Migrating business devices from Windows 10 to Windows 11',
+            description: 'Conducting hardware compatibility assessments, TPM 2.0 checks, and phased operating system upgrades while preserving user files and application settings.'
           },
           {
-                    number: '02',
-                    title: 'Corrupted system files causing boot loops or startup repair failures',
-                    description: 'DISM/SFC system image repairs, BCD bootloader rebuilds, and offline hive restorations to recover unbootable PCs.'
+            number: '02',
+            title: 'Resolving corrupted operating systems and recurring startup failures',
+            description: 'Running DISM/SFC system repairs, rebuilding boot configurations, and restoring damaged system files to recover devices experiencing startup issues.'
           },
           {
-                    number: '03',
-                    title: 'Managing dual-OS environments with macOS and Windows 11',
-                    description: 'Standardizing security profiles, FileVault/BitLocker encryption policies, and Active Directory single-sign-on.'
+            number: '03',
+            title: 'Supporting mixed operating system environments across business devices',
+            description: 'Managing Windows and macOS environments, standardizing security configurations, enforcing encryption policies, and maintaining consistent access controls.'
           },
           {
-                    number: '04',
-                    title: 'User profile corruption or temp profile login issues',
-                    description: 'Rebuilding corrupted registry hives, restoring user appdata, and repairing SID associations without data loss.'
+            number: '04',
+            title: 'Fixing corrupted user profiles and recurring login problems',
+            description: 'Repairing damaged user profiles, restoring application settings, and resolving registry and account configuration issues while protecting existing user data.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Support request logged through the service portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'System Diagnostics',
+            description: 'Qualified engineers investigate operating system errors, compatibility issues, security vulnerabilities, and performance problems through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Technical Resolution',
+            description: 'Implementation of tested OS configurations, system repairs, security updates, driver installations, and required operating system upgrades.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'User verification, system performance testing, security configuration checks, and post-service documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'System backup & restore point',
-                    description: 'Capture full system image or verify active cloud backup before touching core OS system files.'
+            title: 'System backup & recovery assessment',
+            description: 'Verify existing data backups, recovery points, hardware compatibility, and operating system requirements before performing system changes.'
           },
           {
-                    title: 'Non-destructive OS remediation',
-                    description: 'Repair corrupted system files, registry hives, and security descriptors while keeping applications and user data intact.'
+            title: 'Secure operating system troubleshooting',
+            description: 'Resolve corrupted system files, startup errors, registry issues, and configuration problems while protecting applications and user data.'
           },
           {
-                    title: 'Security hardening & patch update',
-                    description: 'Apply latest cumulative security rollup, enforce BitLocker/FileVault encryption, and disable vulnerable legacy protocols.'
+            title: 'Security updates & OS configuration',
+            description: 'Install the latest cumulative security updates, configure BitLocker/FileVault encryption, and apply appropriate operating system security policies.'
           },
           {
-                    title: 'Performance validation',
-                    description: 'Measure boot times, background resource utilization, and event viewer error counts before sign-off.'
+            title: 'Performance testing & validation',
+            description: 'Evaluate startup times, system resource usage, device stability, and event log errors before completing the support request.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Operating System Support Services UK, Windows migration processes, technical support, and nationwide engineering coverage.',
         faqs: [
           {
-            question: 'How do you handle Windows 10 end-of-life migrations?',
-            answer: 'We audit your current fleet, flag devices requiring upgrade or replacement, and execute staged departmental migrations to Windows 11 with comprehensive roll-back safeguards.'
+            question: 'How do you handle Windows 10 end-of-support migrations?',
+            answer: 'We assess your existing device fleet, identify hardware that meets Windows 11 requirements, and recommend suitable upgrades or replacements. Our engineers carry out phased migrations with data backup and recovery planning to minimise disruption to business operations.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for operating system support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is operating system support delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible operating system support depending on your technical requirements. System diagnostics, configuration changes, troubleshooting, and software updates can be completed through encrypted remote sessions. When physical hardware inspection or component replacement is required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business operating system requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage operating system support alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist OS troubleshooting, Windows migrations, security configuration, patch management, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to operating system support? Are there long-term commitments?',
+            answer: 'We provide flexible operating system support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
