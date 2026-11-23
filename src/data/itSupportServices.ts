@@ -49,78 +49,135 @@ export const itSupportCategories: ITCategory[] = [
     services: [
       {
         slug: 'remote-it-support',
+        metaTitle: 'Remote IT Support Services UK | TechSteps',
+        metaDescription: 'Get reliable remote IT support services for your business. TechSteps provides remote technical assistance, computer troubleshooting, software support and IT maintenance.',
+        keywords: [
+          'Remote IT Support Services UK',
+          'Remote IT Support UK',
+          'Managed Remote IT Support',
+          'Business Remote IT Support',
+          'Remote Technical Assistance UK',
+          'Computer Troubleshooting Services UK',
+          'Remote Software Support UK',
+          'Remote IT Helpdesk UK',
+          'Remote Desktop Support UK',
+          'IT Maintenance Support UK'
+        ],
         name: 'Remote IT Support',
         category: 'Helpdesk Support',
         categorySlug: 'helpdesk-support',
-        shortDescription: 'Instant, secure remote troubleshooting and diagnostics with a 15-minute SLA.',
-        longDescription: 'Our UK-based remote IT helpdesk delivers rapid, certified technical assistance directly to your team’s screens. Utilizing encrypted remote management tools, our Tier 2 and Tier 3 engineers diagnose software glitches, resolve system stalls, optimize registry settings, and restore user workflows within minutes of ticket submission.',
+        shortDescription: 'Reliable remote IT support, computer troubleshooting, software support and IT maintenance.',
+        longDescription: 'Our remote IT support services help businesses resolve everyday technical issues without requiring onsite visits. From computer troubleshooting and software assistance to system updates and connectivity issues, our technical support team helps employees maintain access to essential IT systems and continue their daily operations.',
         benefits: [
-          'Guaranteed 15-minute response SLA for critical incidents',
-          'UK-based certified engineers (CompTIA, Microsoft, Cisco)',
-          'Bank-grade encrypted 256-bit remote access sessions',
-          'Eliminates downtime without waiting for technician travel'
+          'Resolve technical issues remotely with minimal disruption',
+          'Access IT assistance without waiting for onsite visits',
+          'Reduce employee downtime through timely technical support',
+          'Maintain business operations with ongoing remote assistance'
         ],
         features: [
-          'Live desktop screen sharing & diagnostics',
-          'User credential and password reset desk',
-          'Application error debugging and crash dump analysis',
-          'Silent remote patch deployment & background maintenance'
+          'Remote Technical Assistance: resolving computer problems and everyday technical issues',
+          'Desktop & Application Support: troubleshooting performance, errors, and software access',
+          'Network & Connectivity Support: resolving internet, network, and remote connection issues',
+          'System Maintenance & Updates: routine software updates, technical checks, and maintenance'
         ],
-        sla: '15-minute critical response',
+        sla: 'Guaranteed 15-Minute Response SLA',
         scenariosHeading: 'When Remote IT Support Makes a Difference',
         scenarios: [
           {
             number: '01',
-            title: 'An employee cannot access a business application',
-            description: 'Rapid remote triage to diagnose user profile errors, SSO token faults, or cloud permissions. Engineers investigate the user, device, and network path without disrupting team operations.'
+            title: 'Employees are unable to access business applications',
+            description: 'Remote technical assistance helps identify login problems, application errors and access issues, allowing employees to regain access to the tools they need for daily work.'
           },
           {
             number: '02',
-            title: 'A workstation is disrupting daily work',
-            description: 'Diagnostic investigation into system hangs, driver crashes, memory leaks, or software conflicts via secure background telemetry without waiting for on-site travel.'
+            title: 'Computer problems interrupt daily operations',
+            description: 'Remote IT support helps troubleshoot slow computers, software errors, system issues and device performance problems without requiring an onsite visit.'
           },
           {
             number: '03',
-            title: 'Several users experience the same issue',
-            description: 'Correlating simultaneous disruption across departments to isolate shared VPN bottlenecks, local DNS failures, or SaaS outages, coordinating a single unified fix.'
+            title: 'Network issues affect multiple employees',
+            description: 'Technical teams investigate internet connectivity, network access and shared system issues to identify the cause and restore access for affected employees.'
           },
           {
             number: '04',
-            title: 'Your internal IT team needs additional capacity',
-            description: 'Supplementary first-line intake and overflow triage during peak project migrations, holidays, or out-of-hours shifts with comprehensive ticket documentation.'
+            title: 'Your internal IT team needs additional support',
+            description: 'Remote IT support provides additional technical assistance for routine troubleshooting, software issues, and employee support during busy periods or increased support requirements.'
+          }
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Employee Technical Assistance',
+            description: 'Helping employees resolve everyday computer, software, and access issues to maintain smooth working operations.'
+          },
+          {
+            step: 2,
+            title: 'Computer & Software Troubleshooting',
+            description: 'Identifying and resolving system errors, application problems, and device performance issues remotely.'
+          },
+          {
+            step: 3,
+            title: 'Network & Connectivity Assistance',
+            description: 'Supporting employees with internet access, network connectivity, and remote working connection problems.'
+          },
+          {
+            step: 4,
+            title: 'IT System Maintenance',
+            description: 'Assisting with software updates, system configurations, and routine maintenance to support business IT operations.'
           }
         ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-            title: 'Scope confirmation',
+            title: 'Scope confirmation & authorization',
             description: 'Agree on affected systems, required administrative access, and the exact technical steps before any remote session begins.'
           },
           {
-            title: 'Controlled execution',
+            title: 'Controlled remote execution',
             description: 'Carry out authorized technical work using encrypted tools with appropriate operational safeguards and rollback plans.'
           },
           {
-            title: 'Clear service records',
-            description: 'Provide an immutable service record detailing actions taken, root causes identified, and post-resolution recommendations.'
+            title: 'Clear service records & testing',
+            description: 'Verify application functionality, resolve remaining errors, and provide clear documentation of all technical steps taken.'
           },
           {
-            title: 'Escalation when required',
+            title: 'Ongoing support & escalation',
             description: 'Seamless escalation to senior infrastructure specialists or regional on-site dispatch if physical hardware intervention is required.'
           }
         ],
+        faqSubtitle: 'Find answers about our Remote IT Support Services UK, technical assistance processes, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'How fast do your remote technicians respond?',
-            answer: 'For priority-1 incidents, our remote helpdesk initiates contact and begins diagnostics within 15 minutes. Routine requests are typically acknowledged within 30 minutes.'
+            answer: 'For priority-1 incidents affecting business operations, our UK remote helpdesk initiates contact and begins diagnostics within 15 minutes. Routine requests and software guidance are acknowledged within 1 to 2 business hours.'
           },
           {
             question: 'Is your remote connection secure?',
-            answer: 'Yes. Every remote session requires explicit user authorization and is protected by end-to-end AES 256-bit encryption with full audit logging in compliance with ISO 27001.'
+            answer: 'Yes. Every remote support session requires explicit end-user authorization and is protected by end-to-end AES 256-bit encryption with full audit logging in compliance with ISO 27001 and Cyber Essentials Plus.'
           },
           {
             question: 'Can you support hybrid and work-from-home staff?',
-            answer: 'Absolutely. We support remote workers across the UK regardless of physical location, whether connecting via domestic broadband or mobile hotspots.'
+            answer: 'Yes. We support remote and hybrid workers across the UK regardless of physical location, whether connecting via office networks, domestic broadband, or mobile hotspots.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for remote IT support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging.'
+          },
+          {
+            question: 'Is remote IT support delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible IT support tailored to your business needs. Most computer, application, and network issues are resolved quickly via encrypted remote sessions. If physical hardware repair or component replacement is needed, our UK field engineers can attend on-site.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK, maintaining regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland.'
+          },
+          {
+            question: 'Can you co-manage remote IT support alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing helpdesk overflow, ticket triage, specialized troubleshooting, and Tier-2/Tier-3 technical assistance.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts.'
           }
         ]
       },
