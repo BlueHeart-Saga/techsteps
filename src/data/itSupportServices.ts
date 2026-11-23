@@ -942,71 +942,136 @@ export const itSupportCategories: ITCategory[] = [
     iconName: 'hardware',
     services: [
       {
-        slug: 'desktop-laptop-support',
-        name: 'Desktop & Laptop Support',
+        slug: 'laptop-support',
+        metaTitle: 'Laptop Support Services UK | Business Laptop Repairs – TechSteps',
+        metaDescription: 'Get professional laptop support services in the UK. TechSteps provides laptop troubleshooting, hardware repairs, software updates, and performance support for businesses.',
+        keywords: [
+          'Laptop Support Services UK',
+          'Business Laptop Repairs UK',
+          'Corporate Laptop Support',
+          'Laptop Troubleshooting UK',
+          'MacBook Support Services UK',
+          'Windows Laptop Support UK',
+          'Laptop Hardware Upgrades UK',
+          'Laptop Battery Screen Replacement',
+          'Enterprise Laptop Management',
+          'Managed Laptop Support UK'
+        ],
+        name: 'Laptop Support',
         category: 'Hardware Support',
         categorySlug: 'hardware-support',
-        shortDescription: 'End-to-end lifecycle care for Windows PC, Apple Mac, and mobile workstations.',
-        longDescription: 'Keep your workforce equipped with fast, reliable computers. We handle workstation imaging, rapid provisioning, SSD storage expansions, memory upgrades, operating system tune-ups, and secure sanitisation at retirement.',
+        shortDescription: 'Professional laptop troubleshooting, software installation, system updates, hardware repairs, and performance optimisation.',
+        longDescription: 'Keep your workforce productive with dependable laptop support. TechSteps handles laptop troubleshooting, software installation, system updates, hardware upgrades and performance optimisation.',
         benefits: [
-          'Standardized OS images deployed in under 20 minutes',
-          'Extended hardware lifespan saving corporate capital budgets',
-          'Rapid turnarounds for broken keys, cracked screens, or power faults',
-          'Seamless integration with Microsoft Intune and Apple Business Manager'
+          'Faster laptop setup and configuration',
+          'Extend laptop lifespan and reduce replacement costs',
+          'Resolve screen, keyboard and power issues',
+          'Support device management and enrolment'
         ],
         features: [
-          'Automated Windows Autopilot & Mac DEP zero-touch enrollment',
-          'High-speed NVMe SSD cloning and RAM capacity upgrades',
-          'Battery health diagnostics and thermal paste replenishment',
-          'Loaner laptop provision during extended hardware services'
+          'Windows and macOS setup',
+          'SSD and RAM upgrades',
+          'Battery and overheating diagnostics',
+          'Temporary laptop support during repairs'
         ],
-        sla: 'Next business day replacement options',
-                scenariosHeading: 'When Desktop & Laptop Support Makes a Difference',
+        sla: 'Next business day replacement & 24h repair triage',
+        scenariosHeading: 'When Laptop Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Laptop screen cracked or battery swelling during active project',
-                    description: 'Expedited on-site or courier display replacement, OEM battery swap, and electrical safety inspection.'
+            number: '01',
+            title: 'Laptop screens crack or batteries fail',
+            description: 'Diagnose screen damage and battery issues, then arrange suitable repairs or replacements.'
           },
           {
-                    number: '02',
-                    title: 'Workstation overheating, thermal throttling, and fan noise',
-                    description: 'Internal heatsink de-dusting, high-performance thermal paste re-application, and chassis airflow optimization.'
+            number: '02',
+            title: 'Laptops overheat or run slowly',
+            description: 'Check cooling systems, clean internal components and improve laptop performance.'
           },
           {
-                    number: '03',
-                    title: 'Keyboard liquid spillage or chassis impact damage',
-                    description: 'Component-level diagnostic assessment, keyboard replacement, and motherboard ultrasonic cleaning to salvage device.'
+            number: '03',
+            title: 'Keyboards or laptop components become damaged',
+            description: 'Identify hardware faults and replace damaged components where possible.'
           },
           {
-                    number: '04',
-                    title: 'Mass hardware upgrade to NVMe SSDs and high-capacity RAM',
-                    description: 'Zero-data-loss drive cloning, memory module installation, and benchmark verification to extend device lifespan.'
+            number: '04',
+            title: 'Laptops need storage or memory upgrades',
+            description: 'Install SSDs and upgrade RAM to improve performance and extend device life.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Support Request',
+            description: 'Review reported laptop issues and identify the support required.'
+          },
+          {
+            step: 2,
+            title: 'Laptop Diagnostics',
+            description: 'Inspect hardware, software, battery health and system performance to locate faults.'
+          },
+          {
+            step: 3,
+            title: 'Repair & Resolution',
+            description: 'Resolve issues through software updates, configuration changes or hardware repairs.'
+          },
+          {
+            step: 4,
+            title: 'Testing & Confirmation',
+            description: 'Test laptop functionality and confirm the device is ready for use.'
+          }
+        ],
+        scopeHeading: 'What Laptop Support Includes',
         scopeItems: [
           {
-                    title: 'Diagnostic assessment & quote',
-                    description: 'Conduct hardware component testing and provide upfront approval of repair costs and OEM part availability.'
+            title: 'Laptop fault assessment',
+            description: 'Check hardware issues, identify required repairs and assess replacement component needs.'
           },
           {
-                    title: 'Cleanroom bench repair',
-                    description: 'Anti-static ESD-controlled repair using genuine manufacturer components with certified torque standards.'
+            title: 'Hardware repair & replacement',
+            description: 'Repair damaged components and replace faulty laptop parts where required.'
           },
           {
-                    title: 'Quality assurance & burn-in test',
-                    description: 'Run diagnostic stress benchmarks on CPU, memory, battery charging cycles, and display integrity.'
+            title: 'Performance & functionality checks',
+            description: 'Test laptop performance, battery operation, keyboard, screen, and system functionality.'
           },
           {
-                    title: 'Warranty & return manifest',
-                    description: 'Supply repair warranty certificate, component serial numbers, and return-to-service sign-off.'
+            title: 'Repair records & warranty details',
+            description: 'Document completed repairs, replaced components, and applicable warranty information.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our business laptop repairs, Mac and Windows coverage, loaner devices, and upgrade options.',
         faqs: [
           {
-            question: 'Can you support both Apple Mac and Windows PC environments?',
-            answer: 'Yes. Our engineers are certified across Apple MacOS/iOS ecosystems and Microsoft Windows/Windows Server environments.'
+            question: 'Do you support both Apple MacBooks and Windows laptops?',
+            answer: 'Yes. Our certified technicians support Apple MacBook Pro and MacBook Air devices as well as all enterprise Windows laptops from Dell, Lenovo, HP, Microsoft Surface, and ASUS.'
+          },
+          {
+            question: 'How quickly can a broken laptop screen or degraded battery be replaced?',
+            answer: 'Most standard screen and battery replacements are completed within 24 to 48 hours, with express same-day courier dispatch available for critical business users.'
+          },
+          {
+            question: 'Can you upgrade older company laptops instead of buying new ones?',
+            answer: 'Yes. Upgrading older mechanical hard drives or smaller SSDs to high-speed NVMe solid-state storage and expanding RAM can significantly boost performance at a fraction of replacement costs.'
+          },
+          {
+            question: 'Do you provide loan laptops while employee devices are under repair?',
+            answer: 'Yes. We can provision pre-configured temporary loaner laptops so your employees experience zero downtime while their primary device is serviced.'
+          },
+          {
+            question: 'What causes laptops to overheat and how do you resolve it?',
+            answer: 'Overheating is typically caused by clogged dust vents, failing cooling fans, or dried thermal paste. We clean internal heatsinks, service cooling fans, and reapply high-performance thermal paste.'
+          },
+          {
+            question: 'Can you handle liquid damage or damaged keyboards?',
+            answer: 'Yes. We conduct component-level inspections, ultrasonic cleaning for motherboard corrosion, and keyboard assembly replacements to restore liquid-damaged laptops.'
+          },
+          {
+            question: 'How do you enroll and manage remote laptops securely?',
+            answer: 'We configure zero-touch automated device enrollment using Microsoft Intune (Windows Autopilot) and Apple Business Manager with BitLocker/FileVault encryption.'
+          },
+          {
+            question: 'Do your laptop repairs come with a warranty?',
+            answer: 'Yes. All genuine replacement components and hardware repairs are backed by our comprehensive service warranty and documented return manifests.'
           }
         ]
       },
