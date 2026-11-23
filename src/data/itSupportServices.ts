@@ -317,70 +317,135 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'technical-support',
+        metaTitle: 'Technical Support Services UK | Business IT Support – TechSteps',
+        metaDescription: 'Get reliable technical support services in the UK. TechSteps assists businesses with computer troubleshooting, software support, network issues and system maintenance.',
+        keywords: [
+          'Technical Support Services UK',
+          'Business Technical Support UK',
+          'Managed Technical Support UK',
+          'IT Technical Support UK',
+          'Computer Technical Support UK',
+          'Software Support Services UK',
+          'Network Technical Support UK',
+          'Corporate IT Technical Support',
+          'Level 2 3 IT Support UK',
+          'Technical Helpdesk Services UK'
+        ],
         name: 'Technical Support',
         category: 'Helpdesk Support',
         categorySlug: 'helpdesk-support',
-        shortDescription: 'Escalated Level 2 and Level 3 engineering support for complex environments.',
-        longDescription: 'TechSteps Technical Support bridges the gap between basic helpdesk tickets and specialized systems engineering. Our senior technical leads troubleshoot complex directory architectures, virtual machine stalls, database locks, and hybrid cloud synchronization problems with precision.',
+        shortDescription: 'Professional technical assistance for business IT systems, covering software troubleshooting, computer faults, network connectivity, and system configuration.',
+        longDescription: 'TechSteps provides technical support services to businesses experiencing IT and system issues. Our support covers software troubleshooting, computer problems, network connectivity and system configuration to help maintain smooth business operations.',
         benefits: [
-          'Direct access to Senior Systems Engineers (L2/L3)',
-          'Deep expertise across Windows Server, Hyper-V, VMware, and Linux',
-          'Comprehensive incident root-cause documentation',
-          'Integration with third-party software vendor support'
+          'Technical assistance for business IT systems',
+          'Support for hardware, software and network issues',
+          'Faster identification of technical problems',
+          'Reliable assistance with system configuration'
         ],
         features: [
-          'Active Directory & Azure AD tenant troubleshooting',
-          'Hypervisor host resource allocation and storage pool tuning',
-          'Database connectivity and transactional lock diagnosis',
-          'Multi-factor authentication (MFA) and SSO policy enforcement'
+          'Computer and operating system support',
+          'Software installation and setup',
+          'Network connectivity troubleshooting',
+          'Email and application support'
         ],
         sla: '1-hour escalated engineering triage',
-                scenariosHeading: 'When Technical Support Makes a Difference',
+        scenariosHeading: 'When Technical Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Complex line-of-business application crash or database lock',
-                    description: 'Tier-3 technical investigation into SQL connection timeouts, runtime errors, and dependency conflicts to restore software functionality.'
+            number: '01',
+            title: 'Software errors interrupt business operations',
+            description: 'Technical support helps identify application errors, resolve software issues and restore access to essential business tools.'
           },
           {
-                    number: '02',
-                    title: 'Legacy software compatibility failure after system upgrade',
-                    description: 'Troubleshooting application virtualization, legacy API emulation, and permission requirements to preserve critical workflows.'
+            number: '02',
+            title: 'Computer problems affect employee productivity',
+            description: 'Troubleshooting system errors, performance issues and operating system problems to help employees continue their daily work.'
           },
           {
-                    number: '03',
-                    title: 'Security certificate expiration or SSL communication error',
-                    description: 'Diagnostic renewal and binding of TLS/SSL certificates across web servers, internal APIs, and mail transport layers.'
+            number: '03',
+            title: 'Network issues disrupt business connectivity',
+            description: 'Identifying connection failures, network access problems and configuration issues affecting workplace systems.'
           },
           {
-                    number: '04',
-                    title: 'Cross-platform data synchronization failures',
-                    description: 'Investigating cloud storage sync halts, API webhooks, and endpoint telemetry to resolve data discrepancies between systems.'
+            number: '04',
+            title: 'Email and application access problems occur',
+            description: 'Resolving account access, email configuration and application login issues to maintain uninterrupted employee access.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Computer Troubleshooting',
+            description: 'Identifying computer errors, system issues and device problems affecting daily business activities.'
+          },
+          {
+            step: 2,
+            title: 'Software Assistance',
+            description: 'Resolving application errors, installation issues and software configuration problems.'
+          },
+          {
+            step: 3,
+            title: 'Network Support',
+            description: 'Troubleshooting connectivity issues, network access and communication problems.'
+          },
+          {
+            step: 4,
+            title: 'System Configuration',
+            description: 'Assisting with software updates, system settings and routine technical maintenance.'
+          }
+        ],
+        scopeHeading: 'Support for Your Essential IT Requirements',
         scopeItems: [
           {
-                    title: 'Technical intake & logs analysis',
-                    description: 'Review system event logs, crash dumps, and application architecture before deploying code or configuration changes.'
+            title: 'Computer & Device Assistance',
+            description: 'Troubleshooting computer faults, hardware issues and device performance problems.'
           },
           {
-                    title: 'Controlled diagnostic environment',
-                    description: 'Isolate faults in sandbox or staging environments when necessary to prevent impact on live business operations.'
+            title: 'Software Installation & Support',
+            description: 'Installing applications, resolving software errors and configuring business tools.'
           },
           {
-                    title: 'Root-cause remediation',
-                    description: 'Implement permanent bug fixes, registry corrections, or driver updates rather than temporary workarounds.'
+            title: 'Network & Connectivity Support',
+            description: 'Identifying network problems and resolving internet connectivity issues.'
           },
           {
-                    title: 'Handover documentation',
-                    description: 'Supply technical incident report outlining failure mechanics, solution deployed, and preventive configurations.'
+            title: 'System Updates & Maintenance',
+            description: 'Supporting system updates, configuration checks and routine IT maintenance.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our UK technical support services, SLA triage times, multi-platform coverage, and vendor coordination.',
         faqs: [
           {
-            question: 'Can your team liaison directly with our software vendors?',
-            answer: 'Yes. Our senior engineers handle vendor escalations (e.g. Sage, SAP, CAD, ERP) on your behalf, speaking their technical language to accelerate resolution.'
+            question: 'What does TechSteps technical support cover?',
+            answer: 'Our technical support covers computer and operating system troubleshooting, business application support, network and Wi-Fi connectivity, email synchronization, and system configuration.'
+          },
+          {
+            question: 'How quickly can your technical engineers assist our team?',
+            answer: 'We provide rapid response times with priority triage under 15 minutes for critical system halts and guaranteed same-day resolution for everyday technical support tickets.'
+          },
+          {
+            question: 'Can technical support be provided remotely and onsite?',
+            answer: 'Yes. We operate a blended support model with immediate remote screen-sharing assistance and UK-wide onsite engineering dispatch whenever physical hardware intervention is required.'
+          },
+          {
+            question: 'Do you support both Windows and Mac environments?',
+            answer: 'Yes. Our technical specialists provide full support for Windows 10/11, macOS, and hybrid multi-platform corporate environments.'
+          },
+          {
+            question: 'Can you help liaise directly with our third-party software vendors?',
+            answer: 'Yes. When proprietary business applications (such as CRM, ERP, accounting, or industry-specific tools) fail, our senior engineers communicate directly with vendor support to expedite bug fixes.'
+          },
+          {
+            question: 'How do our employees log technical support requests?',
+            answer: 'Employees can log support tickets via our branded web portal, email our dedicated helpdesk, or call our UK support desk (+44 1784 640216).'
+          },
+          {
+            question: 'Can you support hybrid and remote staff across the UK?',
+            answer: 'Yes. Our secure remote management tools allow us to troubleshoot and configure laptops and workstations for remote and hybrid workers anywhere in the UK.'
+          },
+          {
+            question: 'What SLAs do you offer for technical support?',
+            answer: 'We offer defined Service Level Agreements covering 15-minute emergency triage, 1-hour critical response, and transparent ticket updates through resolution.'
           }
         ]
       },
