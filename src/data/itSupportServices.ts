@@ -1124,67 +1124,132 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Email Support',
         category: 'Software Support',
         categorySlug: 'software-support',
-        shortDescription: 'Corporate email delivery, spam filtering, phishing defense, and SPF/DKIM/DMARC.',
-        longDescription: 'Business email is your primary communication channel and top attack vector. We configure bulletproof email deliverability with SPF, DKIM, and DMARC records, deploy AI-driven phishing filters, and troubleshoot missing messages or synchronization lags.',
+        metaTitle: 'Business Email Support Services UK | TechSteps',
+        metaDescription: 'Get reliable business email support services UK businesses trust. TechSteps provides email security, migration, deliverability and mailbox management.',
+        keywords: [
+          'Business Email Support UK',
+          'Business Email Management Services',
+          'Email Support Services UK',
+          'Managed Email Support UK',
+          'Corporate Email Support',
+          'Email Security Services UK',
+          'Microsoft Exchange Email Support',
+          'Outlook Support Services UK',
+          'Business Email Migration Services',
+          'Email Troubleshooting Services'
+        ],
+        shortDescription: 'Keep your business email systems secure, reliable, and accessible.',
+        longDescription: 'Keep your business email systems secure, reliable, and accessible. TechSteps provides professional email support, configuring SPF, DKIM, and DMARC authentication, managing mailbox security, resolving delivery failures, and maintaining synchronization across Outlook, webmail, and mobile devices.',
         benefits: [
-          'Guaranteed email deliverability preventing emails hitting client spam',
-          'Advanced protection against CEO spoofing and invoice fraud',
-          'Seamless synchronization across desktop, web, and smartphones',
-          'Compliant immutable email archiving for legal discovery'
+          'Improved email deliverability with correctly configured domain authentication',
+          'Advanced protection against phishing, spoofing, and email-based fraud',
+          'Reliable synchronization across desktops, browsers, and mobile devices',
+          'Secure email archiving and retention to support business compliance'
         ],
         features: [
-          'DNS DKIM / SPF / DMARC record generation and strict p=reject policy',
-          'Anti-spam and advanced threat protection (ATP) link scanning',
-          'PST / legacy email migration to cloud mailboxes',
-          'Automated disclaimer footers and signature synchronization'
+          'SPF, DKIM, and DMARC configuration and DNS authentication management',
+          'Anti-spam filtering, phishing protection, and malicious link detection',
+          'PST, IMAP, and legacy mailbox migration to cloud email platforms',
+          'Automated email signatures, disclaimers, and mailbox configuration'
         ],
-        sla: '99.99% email deliverability & hygiene',
-                scenariosHeading: 'When Email Support Makes a Difference',
+        sla: '99.99% email deliverability & hygiene SLA',
+        scenariosHeading: 'When Email Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Outgoing emails bouncing or landing in customer spam folders',
-                    description: 'Auditing and correcting SPF, DKIM, and DMARC DNS records to restore 100% email deliverability and sender reputation.'
+            number: '01',
+            title: 'Business emails failing to reach customers or landing in spam folders',
+            description: 'Investigating email delivery failures, reviewing SPF, DKIM, and DMARC records, and correcting domain authentication issues to improve sender reputation and message delivery.'
           },
           {
-                    number: '02',
-                    title: 'Outlook desktop client repeatedly prompting for passwords or freezing',
-                    description: 'Clearing corrupted Windows Credential Manager tokens, fixing Modern Auth registry keys, and repairing OST data files.'
+            number: '02',
+            title: 'Outlook repeatedly requesting passwords or experiencing performance issues',
+            description: 'Troubleshooting authentication errors, repairing Outlook profiles, clearing corrupted credentials, and resolving OST synchronization and application performance issues.'
           },
           {
-                    number: '03',
-                    title: 'Suspected phishing attack or compromised user mailbox',
-                    description: 'Immediate session revocation, password reset, inbox forwarding rule inspection, and mailbox audit log extraction.'
+            number: '03',
+            title: 'Identifying phishing attempts or securing compromised business email accounts',
+            description: 'Resetting compromised credentials, revoking active sessions, reviewing suspicious forwarding rules, and investigating mailbox activity to restore account security.'
           },
           {
-                    number: '04',
-                    title: 'Migrating mailboxes from legacy IMAP/Google Workspace to Exchange',
-                    description: 'Zero-downtime mailbox staging, delta synchronization, and seamless MX switchover over a single weekend.'
+            number: '04',
+            title: 'Migrating business mailboxes from legacy platforms to Microsoft Exchange',
+            description: 'Planning mailbox transfers, synchronizing existing email data, preserving supported folder structures, and coordinating MX record updates to minimize email service disruption.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Support request logged through the service portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Email Diagnostics',
+            description: 'Qualified engineers investigate mail delivery failures, authentication errors, mailbox synchronization, and security issues through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Configuration & Resolution',
+            description: 'Implementation of tested email settings, DNS authentication records, mailbox configurations, spam filtering, and required security updates.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'Test email delivery, mailbox synchronization, authentication results, security configuration checks, and post-service documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Mailflow & DNS diagnostic triage',
-                    description: 'Trace message headers, bounce codes, and DNS records to isolate delivery failure mechanisms.'
+            title: 'Email flow & domain authentication assessment',
+            description: 'Review email headers, delivery reports, DNS records, and authentication policies to identify configuration problems and delivery failures.'
           },
           {
-                    title: 'Targeted client/server resolution',
-                    description: 'Repair mailbox profiles, update mail transport rules, or remediate anti-spam blacklist listings.'
+            title: 'Mailbox configuration & issue resolution',
+            description: 'Repair email profiles, update mail routing settings, configure security filters, and resolve mailbox access and synchronization issues.'
           },
           {
-                    title: 'Send/receive verification',
-                    description: 'Send diagnostic test messages across external mail providers to verify transport encryption and SPF/DKIM passes.'
+            title: 'Email delivery & security verification',
+            description: 'Send test messages to external email providers and verify SPF, DKIM, DMARC authentication, and secure mail transport configuration.'
           },
           {
-                    title: 'Security report & recommendations',
-                    description: 'Document remediation steps and recommend tenant-wide anti-phishing or retention policies.'
+            title: 'Security reporting & configuration documentation',
+            description: 'Document troubleshooting activities, email authentication changes, and recommendations for improving mailbox security and retention policies.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Business Email Support Services UK, email security processes, technical assistance, and nationwide engineering coverage.',
         faqs: [
           {
-            question: 'Why are our outbound company emails going into spam folders?',
-            answer: 'Usually due to missing or misconfigured SPF, DKIM, or DMARC DNS records. We audit your DNS records, align keys, and implement strict sender verification so major mail providers trust your domain.'
+            question: "Why are our business emails going into customers' spam folders?",
+            answer: 'This can happen due to missing or incorrectly configured SPF, DKIM, or DMARC records, poor sender reputation, or email content filtering. We investigate domain authentication, review delivery reports, and correct configuration issues to improve email deliverability and domain reputation.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for email support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is email support delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible email support according to your business requirements. Mailbox configuration, email troubleshooting, security settings, and synchronization issues can be handled through encrypted remote sessions. When physical device inspection or hardware assistance is required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business email and IT requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage email support alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist mailbox administration, email security configuration, delivery troubleshooting, migration assistance, and Tier-2/Tier-3 technical support while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to email support? Are there long-term commitments?',
+            answer: 'We provide flexible email support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       }
