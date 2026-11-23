@@ -1201,67 +1201,132 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Network Troubleshooting',
         category: 'Network Support',
         categorySlug: 'network-support',
-        shortDescription: 'Deep packet inspection, bottleneck resolution, latency mitigation, and packet loss fixes.',
-        longDescription: 'When internet drops, VoIP calls stutter, or local file transfers crawl, our network engineers identify the true source. We deploy packet capture tools, audit routing tables, trace switch drops, and eliminate broadcast storms.',
+        metaTitle: 'Network Troubleshooting Services UK | TechSteps',
+        metaDescription: 'Techsteps provides network troubleshooting services in the UK, identifying connection problems, fixing network faults and maintaining reliable business connectivity.',
+        keywords: [
+          'Network Troubleshooting UK',
+          'Business Network Support Services',
+          'Managed Network Support UK',
+          'Network Diagnostic Services UK',
+          'Network Connectivity Support',
+          'IT Network Troubleshooting Services',
+          'Network Performance Optimisation',
+          'Wi-Fi Troubleshooting Services UK',
+          'VPN Connectivity Support',
+          'Router and Switch Troubleshooting'
+        ],
+        shortDescription: 'Restore reliable business connectivity with professional network troubleshooting services.',
+        longDescription: 'Restore reliable business connectivity with professional network troubleshooting services. Techsteps identifies network faults, investigates connectivity failures, analyses traffic patterns, and resolves performance issues across business networks. Our engineers diagnose routers, switches, firewalls, and network infrastructure to maintain stable and efficient operations.',
         benefits: [
-          'Pinpoints the root cause of network slowdowns within hours',
-          'Eliminates VoIP dropouts and jitter during video calls',
-          'Isolates rogue devices flooding the broadcast domain',
-          'Clear topology maps and bandwidth utilisation reports'
+          'Quick identification of network faults and connectivity problems',
+          'Reduced VoIP interruptions and improved video conferencing quality',
+          'Detection of unauthorized devices and unusual network traffic',
+          'Detailed network performance reports and infrastructure assessments'
         ],
         features: [
-          'Wireshark packet capture & TCP handshake analysis',
-          'DNS latency and gateway hop tracing',
-          'Switch port duplex/speed mismatch diagnostics',
-          'VLAN tag conflict resolution and routing leak fixes'
+          'Network traffic analysis using Wireshark and packet inspection tools',
+          'DNS resolution, gateway connectivity, and routing diagnostics',
+          'Router, switch, and network interface configuration troubleshooting',
+          'VLAN configuration, subnet conflicts, and network connectivity repairs'
         ],
-        sla: 'Rapid packet-level triage',
-                scenariosHeading: 'When Network Troubleshooting Makes a Difference',
+        sla: '15-min emergency response & rapid packet-level triage',
+        scenariosHeading: 'When Network Troubleshooting Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Entire office suddenly loses internet connectivity',
-                    description: 'Emergency triage to isolate upstream ISP fiber faults, router gateway lockups, or primary WAN port failures with 4G backup failover.'
+            number: '01',
+            title: 'Office-wide internet connectivity failures disrupting business operations',
+            description: 'Investigating ISP connectivity problems, router failures, gateway configuration errors, and WAN interruptions to restore reliable internet access.'
           },
           {
-                    number: '02',
-                    title: 'Intermittent network drops causing ERP disconnects and VoIP jitter',
-                    description: 'Diagnosing duplex mismatches, spanning tree (STP) topology recalculations, or broadcast storm loops across switches.'
+            number: '02',
+            title: 'Unstable network connections affecting business applications and VoIP calls',
+            description: 'Identifying packet loss, network congestion, switch configuration issues, and routing problems causing application interruptions and communication delays.'
           },
           {
-                    number: '03',
-                    title: 'Remote employees unable to connect to corporate SSL/IPsec VPN',
-                    description: 'Debugging VPN concentrator tunnels, expired CA certificates, routing table conflicts, and split-tunneling policies.'
+            number: '03',
+            title: 'Remote employees experiencing corporate VPN connectivity failures',
+            description: 'Investigating VPN authentication errors, firewall restrictions, certificate issues, and routing configurations to restore secure remote network access.'
           },
           {
-                    number: '04',
-                    title: 'IP address conflict halting warehouse barcode printers or terminals',
-                    description: 'Auditing DHCP server scope leases, identifying rogue static IP devices, and re-allocating reserved ranges.'
+            number: '04',
+            title: 'IP address conflicts disrupting business devices and network services',
+            description: 'Examining DHCP configurations, identifying duplicate IP addresses, correcting network settings, and assigning appropriate addresses to connected devices.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Support request logged through the service portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Network Diagnostics',
+            description: 'Qualified engineers investigate connectivity failures, traffic congestion, hardware faults, and configuration issues through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Technical Resolution',
+            description: 'Implementation of tested network configurations, routing corrections, firmware updates, and required hardware or connectivity repairs.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'Connectivity testing, network performance validation, user verification, and post-incident documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Packet capture & topology tracing',
-                    description: 'Isolate fault location using SNMP telemetry, Wireshark captures, and routing table analysis.'
+            title: 'Network connectivity & infrastructure assessment',
+            description: 'Review network topology, device configurations, traffic reports, and connectivity status to identify potential fault locations.'
           },
           {
-                    title: 'Controlled network remediation',
-                    description: 'Apply configuration fixes, renegotiate interfaces, or reboot specific subnets without disrupting wider office.'
+            title: 'Targeted network fault resolution',
+            description: 'Correct routing errors, adjust switch configurations, resolve IP conflicts, and restore affected network connections while minimising business disruption.'
           },
           {
-                    title: 'Throughput & latency benchmarking',
-                    description: 'Test bandwidth saturation, ping jitter, and packet loss under full office operational load.'
+            title: 'Network performance & connectivity testing',
+            description: 'Evaluate bandwidth usage, connection stability, latency, packet loss, and network availability following troubleshooting activities.'
           },
           {
-                    title: 'Root-cause network incident report',
-                    description: 'Deliver detailed analysis of failure trigger, mitigation applied, and architectural recommendations.'
+            title: 'Network incident reporting & recommendations',
+            description: 'Document identified faults, corrective actions, and recommendations for improving network reliability, infrastructure performance, and security.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Network Troubleshooting Services UK, network fault diagnosis, technical support, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'Can you troubleshoot issues with our Internet Service Provider (ISP)?',
-            answer: 'Yes. We run line quality tests, document packet loss at upstream hops, and manage support tickets with your ISP (BT, Virgin, Vodafone, Colt) until stable service is restored.'
+            answer: 'Yes. We can coordinate with your ISP, including BT, Virgin Media, Vodafone, and Colt, to help identify external network faults and restore stable connectivity.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for network troubleshooting?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is network troubleshooting delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible network troubleshooting according to your business requirements. Network diagnostics, configuration checks, connectivity testing, and software-related resolutions can be completed through encrypted remote sessions.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage network troubleshooting alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist network diagnostics, router and switch configuration, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to network troubleshooting? Are there long-term commitments?',
+            answer: 'We provide flexible network troubleshooting and support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
