@@ -1052,70 +1052,135 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'microsoft-365-support',
+        metaTitle: 'Microsoft 365 Support Services UK | TechSteps',
+        metaDescription: 'Get expert Microsoft 365 support services UK businesses trust. TechSteps manages Exchange Online, SharePoint, Teams, OneDrive and cloud security.',
+        keywords: [
+          'Microsoft 365 Support UK',
+          'Microsoft Office 365 Support Services',
+          'Managed Microsoft 365 Services UK',
+          'Microsoft 365 Administration UK',
+          'Microsoft 365 Business Support',
+          'Exchange Online Support UK',
+          'SharePoint Support Services UK',
+          'Microsoft Teams Support UK',
+          'Microsoft 365 Cloud Management',
+          'Microsoft 365 IT Support'
+        ],
         name: 'Microsoft 365 Support',
         category: 'Software Support',
         categorySlug: 'software-support',
-        shortDescription: 'Certified M365 tenant management, SharePoint structure, Teams, and Intune MDM.',
-        longDescription: 'Maximize your investment in Microsoft 365. TechSteps provides certified tenant administration, setting up Conditional Access, data loss prevention (DLP), SharePoint document libraries, Microsoft Teams voice/collaboration, and Intune mobile device management.',
+        shortDescription: 'Expert Microsoft 365 support, administration, Exchange Online, SharePoint, Teams, and cloud security.',
+        longDescription: 'Get more from your Microsoft 365 environment with reliable administration and technical support. TechSteps manages Exchange Online, SharePoint, OneDrive, and Microsoft Teams, configuring identity protection, access permissions, email security, and Intune device management to keep your business connected and productive.',
         benefits: [
-          'UK Microsoft Certified Solutions Experts on call',
-          'Secure identity protection and Conditional Access enforcement',
-          'Optimized cloud collaboration without file duplication',
-          'Automatic device compliance and remote wipe capabilities'
+          'Experienced Microsoft 365 specialists available for technical support',
+          'Enhanced account security through Conditional Access and MFA policies',
+          'Streamlined cloud collaboration with organized document management',
+          'Centralized device management with automated compliance and remote access controls'
         ],
         features: [
-          'Exchange Online mailbox governance & shared inbox setup',
-          'SharePoint permissions, hub sites, and OneDrive sync tuning',
-          'Microsoft Teams phone system and channel architecture',
-          'Azure AD / Entra ID Identity Protection & Self-Service Password Reset'
+          'Exchange Online mailbox management, email security',
+          'SharePoint document libraries, access permissions',
+          'Microsoft Teams administration, voice configuration, and collaboration management',
+          'Microsoft Entra ID identity protection, MFA policies, and Self-Service Password Reset'
         ],
-        sla: 'Tier-3 Microsoft Certified partner support',
-                scenariosHeading: 'When Microsoft 365 Support Makes a Difference',
+        sla: 'Guaranteed 15-Minute Response SLA',
+        scenariosHeading: 'When Microsoft 365 Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'User locked out due to multi-factor authentication (MFA) reset',
-                    description: 'Securely validating user identity, clearing stale Authenticator bindings, and re-enrolling phone/FIDO2 hardware keys.'
+            number: '01',
+            title: 'Resolving Microsoft 365 account access and authentication issues',
+            description: 'Investigating MFA failures, verifying user identities, resetting authentication methods, and restoring secure account access through Microsoft Entra ID.'
           },
           {
-                    number: '02',
-                    title: 'SharePoint Online / OneDrive synchronization errors and sync loops',
-                    description: 'Resolving file locking conflicts, path length limitations, permissions inheritance, and desktop cache issues.'
+            number: '02',
+            title: 'Fixing SharePoint and OneDrive synchronization problems',
+            description: 'Resolving file conflicts, synchronization errors, sharing restrictions, permission issues, and desktop application connectivity problems.'
           },
           {
-                    number: '03',
-                    title: 'Setting up shared mailboxes, calendar delegation, and room bookings',
-                    description: 'Configuring automapping, Send As / Send on Behalf permissions, and resource scheduling policies in Exchange Admin.'
+            number: '03',
+            title: 'Configuring business email, shared calendars, and meeting rooms',
+            description: 'Setting up Exchange Online shared mailboxes, calendar delegation, Send As permissions, and Microsoft Teams meeting room scheduling.'
           },
           {
-                    number: '04',
-                    title: 'Onboarding new joiners with customized M365 security groups & apps',
-                    description: 'Automated user provisioning with Entra ID group membership, Intune device enrollment, and app licensing.'
+            number: '04',
+            title: 'Managing employee onboarding and Microsoft 365 account provisioning',
+            description: 'Creating user accounts, assigning Microsoft 365 licences, configuring security groups, enrolling devices through Intune, and providing application access.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Support request logged through the service portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Technical Diagnostics',
+            description: 'Qualified engineers investigate Microsoft 365 account issues, email delivery failures, collaboration errors, and security configurations through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Configuration & Resolution',
+            description: 'Implementation of tested tenant configurations, mailbox settings, SharePoint permissions, Teams policies, and Microsoft 365 security updates.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'End-user verification, email delivery testing, application access checks, security configuration validation, and service documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Tenant identity & permission verification',
-                    description: 'Verify change authority and audit global admin permissions before modifying tenant policies.'
+            title: 'Tenant access & permission assessment',
+            description: 'Verify administrative access, user permissions, licence assignments, and existing security policies before making Microsoft 365 tenant changes.'
           },
           {
-                    title: 'Admin center implementation',
-                    description: 'Apply targeted configurations in Entra ID, Exchange Online, SharePoint, or Intune using best practices.'
+            title: 'Microsoft 365 administration & configuration',
+            description: 'Apply required configurations across Entra ID, Exchange Online, SharePoint, Teams, and Intune using established security and administration practices.'
           },
           {
-                    title: 'End-user validation test',
-                    description: 'Verify mail delivery, Teams channel access, calendar sharing, and mobile Outlook sync with end-user.'
+            title: 'Application access & functionality testing',
+            description: 'Verify email delivery, Teams collaboration, SharePoint permissions, calendar access, and Outlook mobile synchronization with end users.'
           },
           {
-                    title: 'Audit logging & documentation',
-                    description: 'Record change details, assigned license SKUs, and security baseline compliance in ticket record.'
+            title: 'Configuration records & audit documentation',
+            description: 'Document administrative changes, assigned licence plans, security settings, and configuration updates within the corporate IT support records.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Microsoft 365 Support Services UK, cloud administration processes, technical assistance, and nationwide engineering coverage.',
         faqs: [
           {
-            question: 'Can you migrate our files from an on-premise file server to SharePoint Online?',
-            answer: 'Yes, we perform complete metadata-preserving migrations using Microsoft Migration Manager, restructuring permissions and folders for intuitive team access.'
+            question: 'Can you migrate our files from an on-premises file server to SharePoint Online?',
+            answer: 'Yes. We support business file migrations using Microsoft Migration Manager and other suitable migration tools. Our engineers help transfer documents, preserve supported metadata, organize folder structures, and configure access permissions for efficient team collaboration.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for Microsoft 365 support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is Microsoft 365 support delivered remotely, on-site, or through a blended model?',
+            answer: 'We provide flexible Microsoft 365 support according to your business requirements. Tenant administration, email configuration, application troubleshooting, and cloud security management can be completed through encrypted remote sessions. When physical device inspection or hardware assistance is required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business IT requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage Microsoft 365 support alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist Microsoft 365 administration, tenant management, email troubleshooting, security configuration, and Tier-2/Tier-3 technical assistance while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to Microsoft 365 support? Are there long-term commitments?',
+            answer: 'We provide flexible Microsoft 365 support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customised Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
