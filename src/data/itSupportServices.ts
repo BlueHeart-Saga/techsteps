@@ -1859,70 +1859,137 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'lan-wan-support',
+        metaTitle: 'LAN & WAN Support Services UK | TechSteps',
+        metaDescription: 'Improve business connectivity with LAN & WAN Support Services UK. TechSteps manages network infrastructure, VLANs, switching, routing and SD-WAN.',
+        keywords: [
+          'LAN Support Services UK',
+          'WAN Support Services UK',
+          'Managed LAN and WAN Services',
+          'Business Network Support UK',
+          'Enterprise Network Support UK',
+          'LAN Network Management Services',
+          'WAN Network Management UK',
+          'SD-WAN Support Services UK',
+          'Network Switching and Routing Support',
+          'VLAN Configuration Services UK',
+          'Multi-Site Network Support UK',
+          'Network Infrastructure Management UK'
+        ],
         name: 'LAN & WAN Support',
         category: 'Network Support',
         categorySlug: 'network-support',
-        shortDescription: 'VLAN segmentation, managed PoE switch stacking, SD-WAN failover, and dark fibre.',
-        longDescription: 'Build a bulletproof local and wide area network infrastructure. We segment your LAN into secure corporate, guest, IoT, and voice VLANs, deploy redundant switch stacks with Link Aggregation (LACP), and manage SD-WAN routes across multi-site offices.',
+        shortDescription: 'Reliable LAN & WAN support, network infrastructure management, VLANs, switching, routing and SD-WAN.',
+        longDescription: 'Build a reliable business network with professional LAN & WAN Support Services UK. TechSteps configures and maintains local and wide area networks, including secure VLAN segmentation, managed switches, resilient connections, and SD-WAN routing.',
         benefits: [
-          'Isolates vulnerable IoT hardware from sensitive financial/medical data',
-          'Zero-interruption switch failover with Spanning Tree (RSTP)',
-          'Automated secondary line failover during primary broadband cuts',
-          'Guaranteed Quality of Service (QoS) for VoIP telephony'
+          'Separates corporate, guest, IoT, and voice traffic for better network security',
+          'Improves network resilience through redundant switching configurations',
+          'Maintains connectivity with secondary WAN and broadband failover',
+          'Prioritises business applications and VoIP traffic through Quality of Service (QoS)'
         ],
         features: [
-          'Layer 2 & Layer 3 managed switch configuration',
-          'VLAN 802.1Q tagging and inter-VLAN access control lists (ACLs)',
-          'SD-WAN multi-site mesh routing and MPLS replacement',
-          'SFP+ 10Gbps optical fibre uplinks between distribution racks'
+          'Layer 2 and Layer 3 managed switch configuration and support',
+          'VLAN 802.1Q tagging, inter-VLAN routing, and access control lists (ACLs)',
+          'SD-WAN routing, multi-site connectivity, and WAN link management',
+          'SFP and SFP+ fibre uplink configuration and connectivity troubleshooting'
         ],
-        sla: 'High-availability 99.99% LAN backbone',
-                scenariosHeading: 'When LAN & WAN Support Makes a Difference',
+        sla: 'Guaranteed 15-Minute Response SLA',
+        scenariosHeading: 'When LAN & WAN Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Connecting multiple UK regional offices with private SD-WAN',
-                    description: 'Configuring application-aware SD-WAN routing to prioritize voice/ERP traffic over redundant broadband and leased lines.'
+            number: '01',
+            title: 'Connecting multiple UK offices through a centrally managed WAN',
+            description: 'Configuring SD-WAN routing to prioritize voice, ERP, and business application traffic across available broadband connections and leased lines.'
           },
           {
-                    number: '02',
-                    title: 'Core distribution switch stack failure halting floor connectivity',
-                    description: 'Replacing switch member in stacking ring, synchronizing configuration files, and verifying LACP port channels.'
+            number: '02',
+            title: 'Network switch failure disrupting connectivity across office departments',
+            description: 'Investigating switch stack issues, restoring network connectivity, checking configuration backups, and verifying link aggregation and port-channel settings.'
           },
           {
-                    number: '03',
-                    title: 'VLAN misconfiguration cutting off VoIP phones from PBX server',
-                    description: 'Reconfiguring 802.1Q trunking, voice VLAN tagging, and LLDP-MED auto-discovery on access switches.'
+            number: '03',
+            title: 'Incorrect VLAN settings interrupting business phones and network access',
+            description: 'Reviewing 802.1Q trunk configurations, voice VLAN assignments, and switch port settings to restore communication between VoIP devices and PBX systems.'
           },
           {
-                    number: '04',
-                    title: 'Fibre optic uplink link flapping between server room and floor rack',
-                    description: 'Cleaning optical LC connectors, measuring dBm attenuation with optical power meter, and swapping SFP+ transceivers.'
+            number: '04',
+            title: 'Unstable fibre uplinks affecting communication between network racks',
+            description: 'Checking optical connections, measuring signal levels, inspecting SFP+ transceivers, and resolving physical link issues affecting network performance.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Network support requests are recorded through the service portal, telephone helpdesk, or monitoring system, with priority classification based on business impact.'
+          },
+          {
+            step: 2,
+            title: 'Network Diagnostic Analysis',
+            description: 'Qualified engineers investigate connectivity faults, switch configurations, routing issues, and WAN performance through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Network Configuration & Resolution',
+            description: 'Implementation of approved VLAN changes, routing configurations, switch replacements, firmware updates, and connectivity improvements.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Documentation',
+            description: 'Engineers verify network connectivity, review routing and switching performance, confirm service restoration, and document completed work.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Physical & logical topology inspection',
-                    description: 'Audit cable plant, optical links, VLAN assignments, and routing protocols across all switches and routers.'
+            title: 'Physical & logical network assessment',
+            description: 'Review network cabling, fibre links, VLAN assignments, switch configurations, routing paths, and WAN connectivity across supported locations.'
           },
           {
-                    title: 'Switching & routing configuration',
-                    description: 'Deploy standardized VLAN, STP, and LACP port-channel configs with automated config rollback safety.'
+            title: 'Switching, routing & configuration',
+            description: 'Configure approved VLANs, routing policies, STP settings, and LACP port channels to support reliable communication between network devices.'
           },
           {
-                    title: 'Throughput & failover stress test',
-                    description: 'Verify multi-gigabit throughput, simulate link failure to test STP convergence, and measure recovery latency.'
+            title: 'Network performance & failover testing',
+            description: 'Check network throughput, link stability, routing behaviour, and secondary connection failover to verify connectivity under agreed test conditions.'
           },
           {
-                    title: 'As-built network documentation',
-                    description: 'Supply comprehensive network diagrams, VLAN schedules, and rack port mapping schedules.'
+            title: 'Network diagrams & configuration records',
+            description: 'Provide updated network diagrams, VLAN schedules, device configurations, and rack port mapping records to support future maintenance.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our LAN & WAN Support Services UK, network configuration processes, technical support arrangements, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'What is SD-WAN and how does it help multi-site businesses?',
-            answer: 'SD-WAN bonds multiple internet lines (e.g. leased line + 5G backup) dynamically, switching traffic instantly during outages and routing priority apps across the fastest path at lower cost than legacy MPLS.'
+            answer: 'SD-WAN manages network traffic across multiple internet connections, such as leased lines, broadband, and 5G links. It can prioritize business applications, select suitable network paths, and redirect traffic when a connection becomes unavailable.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for LAN & WAN Support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is LAN & WAN support delivered remotely, on-site, or through a blended model?',
+            answer: 'We deliver support according to your network requirements. Configuration reviews, routing changes, connectivity diagnostics, and software-related troubleshooting can be handled through encrypted remote sessions.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland to support on-site network engineering requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities and system access.'
+          },
+          {
+            question: 'Can you co-manage LAN & WAN support alongside our internal IT team?',
+            answer: 'Yes. Our engineers can provide network configuration assistance, connectivity troubleshooting, infrastructure reviews, and Tier-2/Tier-3 escalation while your internal team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to LAN & WAN Support? Are there long-term commitments?',
+            answer: 'We offer flexible support arrangements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with agreed service coverage and fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), or email our helpdesk.'
           }
         ]
       }
