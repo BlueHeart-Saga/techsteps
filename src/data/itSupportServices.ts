@@ -17,6 +17,7 @@ export interface ITSubService {
   metaTitle?: string;
   metaDescription?: string;
   keywords?: string[];
+  faqSubtitle?: string;
   shortDescription: string;
   longDescription: string;
   benefits: string[];
@@ -1761,71 +1762,138 @@ export const itSupportCategories: ITCategory[] = [
         name: 'IT AMC Services',
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
-        shortDescription: 'Flexible Annual Maintenance Contracts tailored to UK SMEs and enterprise fleets.',
-        longDescription: 'Gain complete peace of mind with a TechSteps Annual Maintenance Contract (AMC). Enjoy unlimited remote and on-site support, dedicated Technical Account Managers, guaranteed response times, and regular strategic IT roadmapping under one simple SLA.',
+        metaTitle: 'IT AMC Services UK | Annual IT Support Contracts',
+        metaDescription: 'Choose reliable IT AMC Services UK businesses trust. TechSteps provides managed IT support, on-site maintenance, dedicated account management and predictable costs.',
+        keywords: [
+          'Annual Maintenance Contract Services UK',
+          'IT Annual Maintenance Contracts UK',
+          'Managed IT Support Contracts UK',
+          'Business IT Support AMC',
+          'IT Maintenance Contracts UK',
+          'Annual IT Support Services UK',
+          'Outsourced IT Support Contracts',
+          'Managed IT Services Agreement',
+          'IT Support Retainer Services UK',
+          'Corporate IT Maintenance Services',
+          'IT Infrastructure Support Contracts',
+          'IT AMC Providers UK'
+        ],
+        shortDescription: 'Gain reliable, long-term IT support with TechSteps IT AMC Services UK.',
+        longDescription: 'Gain reliable, long-term IT support with TechSteps IT AMC Services UK. Our Annual Maintenance Contracts bring together remote and on-site technical support, dedicated Technical Account Managers, agreed response times, and planned IT reviews under one clear service agreement.',
         benefits: [
-          'Fixed, predictable monthly operational expenditure with no hidden fees',
-          'Dedicated UK Technical Account Manager who knows your systems',
-          'Quarterly technology business reviews (QBR) and strategic roadmaps',
-          'Discounted hardware procurement and certified ITAD collections'
+          'Predictable monthly IT expenditure with clearly agreed service costs',
+          'Dedicated UK Technical Account Manager familiar with your infrastructure',
+          'Regular technology reviews and practical IT improvement roadmaps',
+          'Access to hardware procurement and certified IT asset disposal services'
         ],
         features: [
-          'Unlimited remote helpdesk and phone support for all staff',
-          'Scheduled regular on-site preventive visits',
-          'Disaster recovery planning, cyber insurance compliance, and backup audits',
-          'Executive dashboard reporting on ticket volume and resolution speeds'
+          'Remote helpdesk and telephone support for employees',
+          'Planned on-site maintenance and infrastructure inspections',
+          'Disaster recovery planning, backup reviews, and security assessments',
+          'Management reporting on support tickets, service performance, and resolutions'
         ],
         sla: 'Comprehensive SLA with guaranteed response tiers',
-                scenariosHeading: 'When an IT AMC Agreement Makes a Difference',
+        scenariosHeading: 'When an IT AMC Agreement Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Predictable fixed monthly IT budget with zero unexpected repair bills',
-                    description: 'All remote troubleshooting, on-site engineer callouts, and regular maintenance bundled into a transparent monthly retainer.'
+            number: '01',
+            title: 'Managing IT costs through a predictable monthly support agreement',
+            description: 'Combining remote troubleshooting, on-site engineer visits, and scheduled maintenance into an agreed monthly contract to help control unexpected support expenditure.'
           },
           {
-                    number: '02',
-                    title: 'Guaranteed 15-minute SLA with dedicated named Account Manager',
-                    description: 'Priority escalation channel with a senior infrastructure specialist who knows your network topology and team inside out.'
+            number: '02',
+            title: 'Meeting critical response targets with a dedicated Account Manager',
+            description: 'Providing a clear escalation route and a named technical contact who understands your network infrastructure, business requirements, and internal IT processes.'
           },
           {
-                    number: '03',
-                    title: 'Quarterly strategic IT steering and technology roadmap meetings',
-                    description: 'Reviewing asset lifecycles, planned office changes, and cybersecurity postures to ensure IT drives business growth.'
+            number: '03',
+            title: 'Planning technology improvements through regular business reviews',
+            description: 'Reviewing hardware lifecycles, upcoming infrastructure changes, and cybersecurity requirements to align IT investment with your business objectives.'
           },
           {
-                    number: '04',
-                    title: 'Complete holiday and sickness cover for your internal IT staff',
-                    description: 'Seamless engineering cover ensuring your operations never suffer when your in-house IT manager is on leave.'
+            number: '04',
+            title: 'Maintaining IT support during employee holidays and absences',
+            description: 'Providing additional engineering support and service continuity when your internal IT staff are unavailable, helping employees continue their daily work.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Your support requirements are recorded through our service portal, telephone helpdesk, or agreed monitoring system, with appropriate priority classification.'
+          },
+          {
+            step: 2,
+            title: 'Infrastructure Review',
+            description: 'Qualified engineers assess your hardware, software, network environment, backup arrangements, and support requirements through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Planned Support & Maintenance',
+            description: 'Delivery of agreed technical support, system updates, configuration changes, preventive maintenance, and approved hardware replacements.'
+          },
+          {
+            step: 4,
+            title: 'Service Verification & Reporting',
+            description: 'Confirmation of completed work, service checks, ticket documentation, and reporting to help maintain visibility of ongoing IT support.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Onboarding & comprehensive infrastructure audit',
-                    description: 'Full non-disruptive mapping of all assets, network topologies, software licenses, and security baselines.'
+            title: 'Contract onboarding & infrastructure assessment',
+            description: 'Review of supported assets, network configurations, software requirements, existing licences, and security arrangements before the service agreement begins.'
           },
           {
-                    title: 'Service Level Agreement (SLA) contract',
-                    description: 'Clear contractual commitments covering 15-minute response times, on-site dispatch windows, and priority triage.'
+            title: 'Agreed Service Level Agreement (SLA)',
+            description: 'Clear contractual terms covering critical response targets, support availability, on-site attendance arrangements, and priority-based ticket handling.'
           },
           {
-                    title: 'Unlimited ongoing support & maintenance',
-                    description: 'Comprehensive day-to-day helpdesk, proactive patching, and periodic on-site floor audits under agreed terms.'
+            title: 'Ongoing support & preventive maintenance',
+            description: 'Delivery of day-to-day helpdesk assistance, agreed system maintenance, software patching, and scheduled on-site support throughout the contract.'
           },
           {
-                    title: 'Quarterly executive reporting & reviews',
-                    description: 'Formal executive presentations on infrastructure health, resolved ticket metrics, and forward procurement budgets.'
+            title: 'Quarterly management reporting & reviews',
+            description: 'Regular reviews of infrastructure performance, support ticket trends, completed maintenance, and recommended technology improvements and budgets.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our IT AMC Services UK, Annual Maintenance Contract options, SLA commitments, technical support processes, and nationwide engineering coverage.',
         faqs: [
           {
             question: 'What is included in an IT AMC contract?',
-            answer: 'Our AMC contracts include unlimited remote support, proactive monitoring, patch management, anti-virus/EDR protection, regular on-site engineer visits, and strategic IT planning.'
+            answer: 'Our IT AMC contracts can include remote helpdesk support, proactive monitoring, patch management, antivirus and endpoint protection support, scheduled on-site engineer visits, backup reviews, and IT planning.'
           },
           {
-            question: 'Can AMC contracts be customized for our specific company size?',
-            answer: 'Yes. We customize AMC tiers based on your exact headcount, physical server counts, and whether you require 8x5 or 24x7 emergency coverage.'
+            question: 'Can an AMC contract be customized for our specific company size?',
+            answer: 'Yes. We tailor IT AMC agreements according to your employee numbers, supported devices, server infrastructure, business locations, and required support hours.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for IT AMC Services?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Are IT AMC Services delivered remotely, on-site, or through a blended model?',
+            answer: 'We deliver support according to the nature of your requirements. Diagnostics, configuration, and software-related issues can be handled through encrypted remote sessions. When hardware replacements, equipment installations, or physical infrastructure work is required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland to support on-site IT maintenance and technical service requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities and system access.'
+          },
+          {
+            question: 'Can you co-manage IT AMC Services alongside our internal IT team?',
+            answer: 'Yes. Our engineers can provide specialist Tier-2 and Tier-3 escalation, infrastructure support, planned maintenance, and out-of-hours assistance while your internal team retains responsibility for its daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to IT AMC Services? Are there long-term commitments?',
+            answer: 'We offer flexible support arrangements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts with agreed service coverage and fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), or email our helpdesk. Tickets can be tracked through the support process, with automated monitoring alerts available where agreed.'
           }
         ]
       }

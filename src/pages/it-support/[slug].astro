@@ -332,7 +332,7 @@ const faqSchema = {
   <FAQSection
     eyebrow="COMMON QUESTIONS"
     title={`Frequently Asked Questions About ${service.name}`}
-    subtitle={`Everything you need to know about our ${service.name} SLA guarantees, engineering workflows, and UK-wide service coverage.`}
+    subtitle={service.faqSubtitle || `Everything you need to know about our ${service.name} SLA guarantees, engineering workflows, and UK-wide service coverage.`}
     faqs={serviceFaqs}
     sectionId="faqs"
   />

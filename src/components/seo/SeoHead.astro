@@ -22,7 +22,7 @@ const {
 } = Astro.props;
 
 const siteName = 'Techsteps UK';
-const formattedTitle = title.toLowerCase().includes('techsteps') ? title : `${title} | Techsteps UK`;
+const formattedTitle = title.toLowerCase().includes('techsteps') || title.includes('|') ? title : `${title} | Techsteps UK`;
 ---
 
 <!-- Primary Meta Tags -->
