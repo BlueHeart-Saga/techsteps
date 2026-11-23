@@ -1339,12 +1339,26 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Router & Firewall Support',
         category: 'Network Support',
         categorySlug: 'network-support',
-        shortDescription: 'Next-Gen firewall policies, IPSec site-to-site VPNs, and intrusion prevention.',
-        longDescription: 'Protect your enterprise perimeter against unauthorized access, ransomware probes, and data exfiltration. We configure, maintain, and audit Next-Generation Firewalls (Fortinet, Cisco Meraki, SonicWall, Sophos, and pfSense) with automated threat intelligence.',
+        metaTitle: 'Router & Firewall Support Services UK | TechSteps',
+        metaDescription: 'Get reliable router and firewall support services UK businesses need. TechSteps provides firewall management, VPN configuration, network security and troubleshooting.',
+        keywords: [
+          'Router Support Services UK',
+          'Firewall Support Services UK',
+          'Managed Firewall Services UK',
+          'Business Firewall Management',
+          'Network Security Support UK',
+          'Enterprise Firewall Support',
+          'Firewall Configuration Services',
+          'Router Configuration Support',
+          'VPN Configuration Support UK',
+          'Firewall Monitoring Services UK'
+        ],
+        shortDescription: 'Protect your enterprise perimeter against unauthorised access, ransomware probes, and data exfiltration.',
+        longDescription: 'Protect your enterprise perimeter against unauthorised access, ransomware probes, and data exfiltration. We configure, maintain, and audit Next-Generation Firewalls (Fortinet, Cisco Meraki, SonicWall, Sophos, and pfSense) with automated threat intelligence.',
         benefits: [
-          'Robust perimeter protection conforming to Cyber Essentials Plus',
+          'Strong perimeter protection conforming to Cyber Essentials Plus',
           'Secure, high-throughput encrypted VPNs for remote workers',
-          'Real-time intrusion detection and botnet command blocking',
+          'Real-time intrusion detection and botnet command stopping',
           'Regular security rule cleanups removing redundant legacy ports'
         ],
         features: [
@@ -1353,53 +1367,104 @@ export const itSupportCategories: ITCategory[] = [
           'Client-to-site WireGuard and OpenVPN configurations with MFA',
           'Content filtering, geo-blocking, and application bandwidth capping'
         ],
-        sla: 'Proactive firewall security updates',
-                scenariosHeading: 'When Router & Firewall Support Makes a Difference',
+        sla: 'Proactive firewall security updates & 15-min response SLA',
+        scenariosHeading: 'When Router & Firewall Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'New branch office needing secure site-to-site VPN tunnel',
-                    description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with BGP dynamic routing and automatic failover.'
+            number: '01',
+            title: 'New branch office seeking secure site-to-site VPN tunnel',
+            description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with BGP dynamic routing and automatic failover.'
           },
           {
-                    number: '02',
-                    title: 'Firewall blocking essential new business application or API',
-                    description: 'Inspecting deep packet inspection (DPI) logs, SSL inspection policies, and defining granular outbound rule exceptions.'
+            number: '02',
+            title: 'Firewall stopping important new business application or API',
+            description: 'Evaluating deep packet inspection (DPI) logs, SSL inspection policies, and creating granular outbound rule exceptions.'
           },
           {
-                    number: '03',
-                    title: 'Cybersecurity audit demanding lockdown of open ports and vulnerabilities',
-                    description: 'Closing insecure ports, disabling legacy TLS 1.0/1.1, enforcing IPS/IDS signatures, and setting geo-blocking.'
+            number: '03',
+            title: 'Cybersecurity audit demanding lockdown of open ports and vulnerabilities',
+            description: 'Sealing insecure ports, disabling legacy TLS 1.0/1.1, enforcing IPS/IDS signatures, and setting geo-blocking.'
           },
           {
-                    number: '04',
-                    title: 'Primary ISP fiber line severed by street roadworks',
-                    description: 'Instant automatic failover to secondary backup connection or 5G cellular gateway with zero session interruption.'
+            number: '04',
+            title: 'Primary ISP fiber line damaged by street roadworks',
+            description: 'Instant automatic failover to secondary backup connection or 5G cellular gateway with zero session interruption.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Quick Review',
+            description: 'Ticket raised via portal, phone hotline, or automated telemetry with priority SLA ranking.'
+          },
+          {
+            step: 2,
+            title: 'Diagnostic Analysis',
+            description: 'Qualified engineers perform root-level inspections via secure remote session or field dispatch.'
+          },
+          {
+            step: 3,
+            title: 'Permanent Resolution',
+            description: 'Implementation of proven configurations, component swaps, firmware updates, or patches.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Close',
+            description: 'User verification, automated telemetry audit, and post-incident documentation approval.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Policy audit & configuration backup',
-                    description: 'Export encrypted configuration archive and review existing NAT and firewall rule hierarchies.'
+            title: 'Policy audit & configuration backup',
+            description: 'Export encrypted configuration archive and review existing NAT and firewall rule hierarchies.'
           },
           {
-                    title: 'Rule implementation & security hardening',
-                    description: 'Deploy authorized firewall rules, NAT bindings, or VPN configurations using least-privilege security principles.'
+            title: 'Rule implementation & security hardening',
+            description: 'Deploy authorised firewall rules, NAT bindings, or VPN configurations using least-privilege security principles.'
           },
           {
-                    title: 'Penetration & port verification',
-                    description: 'Perform port scan validation and rule verification tests from outside network to ensure no unintended exposure.'
+            title: 'Penetration & port verification',
+            description: 'Execute port scan validation and rule verification tests from outside network to ensure no unexpected exposure.'
           },
           {
-                    title: 'Security changelog sign-off',
-                    description: 'Document rule justifications, ticket references, and configuration backups in security compliance repository.'
+            title: 'Security changelog approval',
+            description: 'Register rule justifications, ticket references, and configuration backups in security compliance repository.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our Router & Firewall Support SLA guarantees, engineering workflows, and UK-wide service coverage.',
         faqs: [
           {
             question: 'Which firewall brands do you manage?',
             answer: 'We support all major enterprise firewall platforms including Fortinet FortiGate, Cisco Meraki, Sophos XGS, SonicWall, WatchGuard, and DrayTek.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for & firewall support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is router & firewall support delivered remotely, on site or as a blended model?',
+            answer: 'We deliver this service flexibly according to the nature of the requirement. Diagnostics, configuration, and software resolutions happen instantly via encrypted remote sessions. When physical component swaps, rack installations, or cabling adjustments are needed, our UK field engineers dispatch directly to your office.'
+          },
+          {
+            question: 'Which regions across the uk are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering fleet provides nationwide coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, guaranteeing prompt on-site arrival.'
+          },
+          {
+            question: 'How does Techsteps protect company data during technical support sessions?',
+            answer: 'All remote sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under certified ISO 27001 and Cyber Essentials Plus information security management systems, maintaining tamper-evident audit logs of every system interaction.'
+          },
+          {
+            question: 'Can you co-manage router & firewall support ? are there long-term tie -ins?',
+            answer: 'Yes. We frequently work under a co-managed IT framework, acting as specialized Tier-2/Tier-3 escalations, infrastructure architects, or out-of-hours coverage for internal IT directors, while leaving day-to-day internal administration with your team.'
+          },
+          {
+            question: 'What contract terms apply to router & firewall support? Are there long-term tie-ins?',
+            answer: 'We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How do our staff log support tickets and track resolution status?',
+            answer: 'Employees can log tickets 24/7 via our branded self-service web portal, phone our dedicated UK engineer dispatch desk (+44 1784 640216), email our helpdesk, or benefit from automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
