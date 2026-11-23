@@ -2,6 +2,7 @@ export interface ITScenario {
   number: string;
   title: string;
   description: string;
+  impact?: string;
 }
 
 export interface ITScopeItem {
@@ -29,6 +30,7 @@ export interface ITSubService {
   scenarios?: ITScenario[];
   scopeHeading?: string;
   scopeItems?: ITScopeItem[];
+  workflowHeading?: string;
   workflowSteps?: { step: number; title: string; description: string }[];
   standardsHeading?: string;
   standards?: { title: string; description: string; badge?: string }[];
@@ -76,37 +78,36 @@ export const itSupportCategories: ITCategory[] = [
           'Reduce employee downtime through timely technical support',
           'Maintain business operations with ongoing remote assistance'
         ],
-        features: [
-          'Remote Technical Assistance: resolving computer problems and everyday technical issues',
-          'Desktop & Application Support: troubleshooting performance, errors, and software access',
-          'Network & Connectivity Support: resolving internet, network, and remote connection issues',
-          'System Maintenance & Updates: routine software updates, technical checks, and maintenance'
-        ],
-        sla: 'Guaranteed 15-Minute Response SLA',
+        features: [],
+        sla: '15-minute priority remote response',
         scenariosHeading: 'When Remote IT Support Makes a Difference',
         scenarios: [
           {
             number: '01',
             title: 'Employees are unable to access business applications',
-            description: 'Remote technical assistance helps identify login problems, application errors and access issues, allowing employees to regain access to the tools they need for daily work.'
+            description: 'Remote technical assistance helps identify login problems, application errors and access issues, allowing employees to regain access to the tools they need for daily work.',
+            impact: 'Direct Technical Assistance'
           },
           {
             number: '02',
             title: 'Computer problems interrupt daily operations',
-            description: 'Remote IT support helps troubleshoot slow computers, software errors, system issues and device performance problems without requiring an onsite visit.'
+            description: 'Remote IT support helps troubleshoot slow computers, software errors, system issues and device performance problems without requiring an onsite visit.',
+            impact: 'Remote Troubleshooting and Resolution'
           },
           {
             number: '03',
             title: 'Network issues affect multiple employees',
-            description: 'Technical teams investigate internet connectivity, network access and shared system issues to identify the cause and restore access for affected employees.'
+            description: 'Technical teams investigate internet connectivity, network access and shared system issues to identify the cause and restore access for affected employees.',
+            impact: 'Network Issue Resolution'
           },
           {
             number: '04',
             title: 'Your internal IT team needs additional support',
-            description: 'Remote IT support provides additional technical assistance for routine troubleshooting, software issues, and employee support during busy periods or increased support requirements.'
+            description: 'Remote IT support provides additional technical assistance for routine troubleshooting, software issues, and employee support during busy periods or increased support requirements.',
+            impact: 'Additional IT Support Capacity'
           }
         ],
-                standardsHeading: 'Remote IT Support & Service Delivery',
+        standardsHeading: 'Remote IT Support & Service Delivery',
         standards: [
           {
             title: 'Remote Technical Assistance',
@@ -129,6 +130,7 @@ export const itSupportCategories: ITCategory[] = [
             badge: 'Ongoing Remote Maintenance'
           }
         ],
+        workflowHeading: 'Remote IT Support for Everyday Business Needs',
         workflowSteps: [
           {
             step: 1,
@@ -143,62 +145,62 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Network & Connectivity Assistance',
-            description: 'Supporting employees with internet access, network connectivity, and remote working connection problems.'
+            description: 'Assisting with internet connection failures, remote access problems, and network configuration issues.'
           },
           {
             step: 4,
-            title: 'IT System Maintenance',
-            description: 'Assisting with software updates, system configurations, and routine maintenance to support business IT operations.'
+            title: 'System Updates & Maintenance',
+            description: 'Supporting software updates, system configuration, and routine technical maintenance across business devices.'
           }
         ],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        scopeHeading: 'Remote IT Support for Business Systems',
         scopeItems: [
           {
-            title: 'Scope confirmation & authorization',
-            description: 'Agree on affected systems, required administrative access, and the exact technical steps before any remote session begins.'
+            title: 'User Access Support',
+            description: 'Help employees resolve login issues, password problems, and application access errors.'
           },
           {
-            title: 'Controlled remote execution',
-            description: 'Carry out authorized technical work using encrypted tools with appropriate operational safeguards and rollback plans.'
+            title: 'Device Troubleshooting',
+            description: 'Diagnose computer performance problems, software errors, and system configuration issues.'
           },
           {
-            title: 'Clear service records & testing',
-            description: 'Verify application functionality, resolve remaining errors, and provide clear documentation of all technical steps taken.'
+            title: 'Connectivity Assistance',
+            description: 'Support internet access, VPN connections, and shared system access.'
           },
           {
-            title: 'Ongoing support & escalation',
-            description: 'Seamless escalation to senior infrastructure specialists or regional on-site dispatch if physical hardware intervention is required.'
+            title: 'System Maintenance',
+            description: 'Assist with routine software updates, system checks, and general IT maintenance.'
           }
         ],
-        faqSubtitle: 'Find answers about our Remote IT Support Services UK, technical assistance processes, and nationwide engineering coverage.',
+        faqSubtitle: 'Everything you need to know about our remote IT helpdesk, SLA guarantees, connection security, and escalation paths.',
         faqs: [
           {
             question: 'How fast do your remote technicians respond?',
-            answer: 'For priority-1 incidents affecting business operations, our UK remote helpdesk initiates contact and begins diagnostics within 15 minutes. Routine requests and software guidance are acknowledged within 1 to 2 business hours.'
+            answer: 'We provide immediate Tier-2 intake with an average response time of under 15 minutes for critical workplace issues.'
           },
           {
             question: 'Is your remote connection secure?',
-            answer: 'Yes. Every remote support session requires explicit end-user authorization and is protected by end-to-end AES 256-bit encryption with full audit logging in compliance with ISO 27001 and Cyber Essentials Plus.'
+            answer: 'Yes. All remote support sessions utilize end-to-end 256-bit AES encryption, multi-factor authentication, and explicit end-user permission prompts.'
           },
           {
             question: 'Can you support hybrid and work-from-home staff?',
-            answer: 'Yes. We support remote and hybrid workers across the UK regardless of physical location, whether connecting via office networks, domestic broadband, or mobile hotspots.'
+            answer: 'Yes. Our remote support infrastructure operates seamlessly across remote staff laptops, home Wi-Fi setups, and mobile devices anywhere in the UK.'
           },
           {
             question: 'What SLA response times do you guarantee for remote IT support?',
-            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging.'
+            answer: 'We offer a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations, with same-day resolution for standard service desk tickets.'
           },
           {
             question: 'Is remote IT support delivered remotely, on-site, or through a blended model?',
-            answer: 'We provide flexible IT support tailored to your business needs. Most computer, application, and network issues are resolved quickly via encrypted remote sessions. If physical hardware repair or component replacement is needed, our UK field engineers can attend on-site.'
+            answer: 'We provide an efficient blended model: 95%+ of everyday software and account tickets are resolved instantly via remote access, with nationwide on-site engineers dispatched whenever physical hardware fails.'
           },
           {
             question: 'Which regions across the UK are covered for on-site engineering dispatch?',
-            answer: 'Our certified field engineering team provides nationwide coverage across mainland UK, maintaining regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland.'
+            answer: 'Our field engineers cover all major UK metropolitan hubs, business parks, and enterprise corridors across England, Scotland, and Wales.'
           },
           {
             question: 'Can you co-manage remote IT support alongside our internal IT team?',
-            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing helpdesk overflow, ticket triage, specialized troubleshooting, and Tier-2/Tier-3 technical assistance.'
+            answer: 'Yes. We frequently act as an escalation partner or provide overflow helpdesk capacity for internal IT departments, managing routine desktop snags so your team can focus on core projects.'
           },
           {
             question: 'How can our staff log support tickets and track resolution status?',

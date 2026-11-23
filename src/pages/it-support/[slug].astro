@@ -138,43 +138,59 @@ const faqSchema = {
   ====================================================== -->
   <section class="py-14 sm:py-20 bg-white">
     <Container>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
-        
-        <!-- Key Benefits -->
-        <div class="rounded-[20px] bg-[#FAFDFB] border border-slate-200/80 p-6 sm:p-8">
+      {service.features && service.features.length > 0 ? (
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+          <!-- Key Benefits -->
+          <div class="rounded-[20px] bg-[#FAFDFB] border border-slate-200/80 p-6 sm:p-8">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="w-7 h-7 rounded-full bg-[#EAF5F1] text-[#07572F] flex items-center justify-center text-sm font-bold">✓</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Key Business Benefits</h2>
+            </div>
+
+            <ul class="space-y-4">
+              {service.benefits.map((benefit) => (
+                <li class="flex items-start gap-3">
+                  <span class="w-5 h-5 rounded-full bg-[#07572F] text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
+                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium">{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Technical Capabilities -->
+          <div class="rounded-[20px] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+            <div class="flex items-center gap-2 mb-6">
+              <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center text-sm font-bold">⚙</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Core Capabilities</h2>
+            </div>
+
+            <ul class="space-y-4">
+              {service.features.map((feature) => (
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-[#07572F] shrink-0 mt-2"></span>
+                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <div class="max-w-4xl mx-auto rounded-[20px] bg-[#FAFDFB] border border-slate-200/80 p-6 sm:p-8">
           <div class="flex items-center gap-2 mb-6">
             <span class="w-7 h-7 rounded-full bg-[#EAF5F1] text-[#07572F] flex items-center justify-center text-sm font-bold">✓</span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Key Business Benefits</h2>
           </div>
 
-          <ul class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
             {service.benefits.map((benefit) => (
-              <li class="flex items-start gap-3">
+              <div class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-[#07572F] text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
                 <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium">{benefit}</span>
-              </li>
+              </div>
             ))}
-          </ul>
-        </div>
-
-        <!-- Technical Capabilities -->
-        <div class="rounded-[20px] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs">
-          <div class="flex items-center gap-2 mb-6">
-            <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center text-sm font-bold">⚙</span>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Core Capabilities</h2>
           </div>
-
-          <ul class="space-y-4">
-            {service.features.map((feature) => (
-              <li class="flex items-start gap-3">
-                <span class="w-2 h-2 rounded-full bg-[#07572F] shrink-0 mt-2"></span>
-                <span class="text-sm sm:text-[15px] text-slate-700 leading-snug">{feature}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-
-      </div>
+      )}
     </Container>
   </section>
 
@@ -280,7 +296,7 @@ const faqSchema = {
           OPERATIONAL WORKFLOW
         </span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
-          How TechSteps Delivers {service.name}
+          {service.workflowHeading || `How TechSteps Delivers ${service.name}`}
         </h2>
       </div>
 
