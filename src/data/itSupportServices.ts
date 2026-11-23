@@ -1270,67 +1270,134 @@ export const itSupportCategories: ITCategory[] = [
         name: 'Wi-Fi Support',
         category: 'Network Support',
         categorySlug: 'network-support',
-        shortDescription: 'High-density enterprise Wi-Fi 6 coverage, heatmapping, and secure guest portals.',
-        longDescription: 'Dead zones, dropped connections, and sluggish roaming have no place in a modern office. TechSteps conducts predictive and active RF heat-mapping, tunes radio channel power to prevent co-channel interference, and builds isolated guest networks.',
+        metaTitle: 'Wi-Fi Support Services UK | TechSteps',
+        metaDescription: 'Get reliable Wi-Fi support services UK businesses trust. TechSteps improves wireless coverage, resolves connectivity issues and secures business networks.',
+        keywords: [
+          'Business Wi-Fi Support UK',
+          'Managed Wi-Fi Services UK',
+          'Wireless Network Support UK',
+          'Wi-Fi Troubleshooting Services',
+          'Enterprise Wi-Fi Solutions UK',
+          'Corporate Wireless Network Support',
+          'Office Wi-Fi Installation Services',
+          'Wi-Fi Network Configuration UK',
+          'Wireless Connectivity Support',
+          'Wi-Fi Security Services UK',
+          'Wi-Fi Performance Optimisation',
+          'Wireless Access Point Management'
+        ],
+        shortDescription: 'Maintain reliable wireless connectivity with professional Wi-Fi support services.',
+        longDescription: 'Maintain reliable wireless connectivity with professional Wi-Fi support services. TechSteps identifies wireless coverage gaps, investigates dropped connections, and resolves network performance issues across business premises. Our engineers configure access points, optimise wireless settings, and secure business networks to support consistent connectivity.',
         benefits: [
-          'Seamless 802.11k/v/r roaming without dropped video calls',
-          'High device density support for boardrooms and all-hands areas',
-          'Isolated, branded captive portal for office visitors',
-          'WPA3 Enterprise authentication with radius verification'
+          'Improved wireless coverage across offices and business premises',
+          'Reduced connection drops during video calls and daily operations',
+          'Secure guest Wi-Fi access separated from corporate networks',
+          'Enhanced wireless security through WPA3 and enterprise authentication'
         ],
         features: [
-          'Ekahau RF heat-map site surveys (predictive & on-site)',
-          'Band steering (5GHz / 6GHz prioritization) and minimum RSSI tuning',
-          'Rogue AP detection and wireless intrusion prevention (WIPS)',
-          'PoE+ switch budget calculation for access point fleets'
+          'Wireless site surveys and RF heat-map coverage assessments',
+          'Wi-Fi channel optimisation, band steering, and access point configuration',
+          'Rogue access point detection and wireless security monitoring',
+          'Wireless access point installation and PoE switch compatibility checks'
         ],
-        sla: 'Complete signal coverage guarantee',
-                scenariosHeading: 'When Wi-Fi Support Makes a Difference',
+        sla: '15-min emergency response & enterprise Wi-Fi uptime SLA',
+        scenariosHeading: 'When Wi-Fi Support Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Wi-Fi dead zones in executive boardrooms or warehouse aisles',
-                    description: 'RF spectrum analysis, channel plan recalibration, and strategic access point (AP) power adjustments to eliminate coverage gaps.'
+            number: '01',
+            title: 'Poor wireless coverage in office meeting rooms or warehouse areas',
+            description: 'Conducting wireless signal assessments, identifying interference sources, and adjusting access point placement and settings to improve coverage across business premises.'
           },
           {
-                    number: '02',
-                    title: 'Laptops dropping connection when walking between office meeting rooms',
-                    description: 'Configuring 802.11k/v/r fast BSS transition and client roaming thresholds for seamless handoffs.'
+            number: '02',
+            title: 'Employees experiencing dropped Wi-Fi connections while moving around the office',
+            description: 'Configuring wireless roaming settings, access point coordination, and signal thresholds to support smoother connections between different office areas.'
           },
           {
-                    number: '03',
-                    title: 'High-density staff meetings causing Wi-Fi bandwidth saturation',
-                    description: 'Implementing 5GHz band steering, Wi-Fi 6 OFDMA scheduling, and per-client bandwidth throttling on non-essential traffic.'
+            number: '03',
+            title: 'Busy workplaces experiencing slow Wi-Fi during meetings and peak hours',
+            description: 'Optimising wireless channels, prioritising business applications, and managing connected devices to improve network performance in high-density environments.'
           },
           {
-                    number: '04',
-                    title: 'Guest Wi-Fi network leaking into internal corporate subnet',
-                    description: 'Re-architecting dynamic VLAN segmentation, client isolation, and captive portal authentication compliant with Cyber Essentials.'
+            number: '04',
+            title: 'Guest wireless access creating security risks for internal business networks',
+            description: 'Configuring separate guest networks, VLAN segmentation, client isolation, and secure access controls to protect corporate systems and connected devices.'
           }
-],
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Assessment',
+            description: 'Support request logged through the service portal, phone hotline, or automated monitoring with priority-based SLA classification.'
+          },
+          {
+            step: 2,
+            title: 'Wireless Diagnostics',
+            description: 'Qualified engineers investigate signal coverage, wireless interference, access point performance, and configuration issues through secure remote sessions or on-site visits.'
+          },
+          {
+            step: 3,
+            title: 'Configuration & Resolution',
+            description: 'Implementation of tested wireless settings, access point adjustments, firmware updates, and required hardware replacements to improve connectivity.'
+          },
+          {
+            step: 4,
+            title: 'Verification & Completion',
+            description: 'Wireless coverage testing, connection stability checks, user verification, and post-service documentation sign-off.'
+          }
+        ],
         scopeHeading: "Know What's Covered Before Work Begins",
         scopeItems: [
           {
-                    title: 'Wireless RF site survey',
-                    description: 'Measure signal-to-noise ratio (SNR), channel interference (CCI), and wall attenuation across premises.'
+            title: 'Wireless coverage & signal assessment',
+            description: 'Review access point locations, signal strength, channel usage, and interference levels to identify wireless coverage gaps across your premises.'
           },
           {
-                    title: 'Controller & AP optimization',
-                    description: 'Adjust channel widths, transmit powers, and 802.1X WPA3 enterprise encryption keys on central controller.'
+            title: 'Wi-Fi configuration & optimization',
+            description: 'Adjust wireless channels, access point settings, network security policies, and device connectivity configurations to improve performance and protection.'
           },
           {
-                    title: 'Coverage & roaming walkthrough',
-                    description: 'Conduct physical laptop walk-test with packet monitoring to verify smooth roaming between all access points.'
+            title: 'Wireless connectivity & roaming tests',
+            description: 'Test signal coverage, connection stability, device access, and roaming performance across supported business areas following configuration changes.'
           },
           {
-                    title: 'Heatmap report & documentation',
-                    description: 'Deliver professional visual RF coverage heatmap and SSID security documentation.'
+            title: 'Wi-Fi assessment reports & documentation',
+            description: 'Document wireless coverage findings, access point configurations, security settings, and recommendations for maintaining reliable business connectivity.'
           }
-],
+        ],
+        faqSubtitle: 'Find answers about our Wi-Fi Support Services UK, wireless network management, technical support processes, and nationwide engineering coverage.',
         faqs: [
           {
-            question: 'Why does our Wi-Fi disconnect when walking between conference rooms?',
-            answer: 'This is commonly due to poor roaming threshold configuration and overlapping channel power. We calibrate AP transmit power and enable fast BSS transition protocols for seamless handoffs.'
+            question: 'Why does our Wi-Fi disconnect when moving between office rooms?',
+            answer: 'We investigate wireless coverage, adjust access point configurations, and optimize supported roaming features to help maintain stable connections when employees move around the workplace.'
+          },
+          {
+            question: 'What SLA response times do you guarantee for Wi-Fi support?',
+            answer: 'We provide a guaranteed 15-minute response SLA for critical Priority-1 incidents affecting business operations. Qualified Tier-2 and Tier-3 engineers begin active troubleshooting immediately upon ticket logging. Routine requests and user guidance are acknowledged within 1 to 2 business hours.'
+          },
+          {
+            question: 'Is Wi-Fi support delivered remotely, on-site, or through a blended model?',
+            answer: 'Wireless configuration checks, access point administration, and software-related troubleshooting can be completed through encrypted remote sessions. When physical equipment inspections, access point installations, or cabling adjustments are required, our UK field engineers can attend your workplace.'
+          },
+          {
+            question: 'Which regions across the UK are covered for on-site engineering dispatch?',
+            answer: 'Our certified field engineering team provides coverage across mainland UK. We maintain regional dispatch hubs across Greater London, the South East, Midlands, North West, Yorkshire, the South West, Wales, and Scotland, supporting business wireless network requirements.'
+          },
+          {
+            question: 'How does TechSteps protect company data during technical support sessions?',
+            answer: 'All remote support sessions require explicit end-user authorization and use end-to-end AES 256-bit encryption. TechSteps operates under ISO 27001 and Cyber Essentials Plus information security standards, maintaining secure audit logs of technical activities.'
+          },
+          {
+            question: 'Can you co-manage Wi-Fi support alongside our internal IT team?',
+            answer: 'Yes. We work alongside internal IT departments through co-managed IT support, providing specialist wireless diagnostics, access point configuration, network security assistance, and Tier-2/Tier-3 technical support while your team retains control of daily IT operations.'
+          },
+          {
+            question: 'What contract terms apply to Wi-Fi support? Are there long-term commitments?',
+            answer: 'We provide flexible Wi-Fi support agreements without restrictive long-term commitments. Businesses can engage us through rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.'
+          },
+          {
+            question: 'How can our staff log support tickets and track resolution status?',
+            answer: 'Employees can submit support requests 24/7 through our branded self-service web portal, contact our dedicated UK engineering support desk (+44 1784 640216), email our helpdesk, or use automated telemetry alerts generated by our remote monitoring agents.'
           }
         ]
       },
