@@ -528,70 +528,135 @@ export const itSupportCategories: ITCategory[] = [
     services: [
       {
         slug: 'office-it-setup',
+        metaTitle: 'Office IT Setup Services UK | Business IT Installation – TechSteps',
+        metaDescription: 'Set up your workplace with professional office IT setup services in the UK. TechSteps provides workstation installation, network setup, Wi-Fi configuration and office equipment installation.',
+        keywords: [
+          'Office IT Setup Services UK',
+          'Office IT Installation UK',
+          'Workplace IT Setup UK',
+          'Office Workstation Setup UK',
+          'Office Network Setup UK',
+          'Office Wi-Fi Setup UK',
+          'Meeting Room AV Setup UK',
+          'New Office IT Setup Services',
+          'Commercial IT Fit Out UK',
+          'Business Computer Setup UK'
+        ],
         name: 'Office IT Setup',
         category: 'Office IT Support',
         categorySlug: 'office-it-support',
-        shortDescription: 'Complete workplace technology setup for new offices, expansions, and refits.',
-        longDescription: 'Opening a new office or expanding your premises? TechSteps handles complete technological fit-outs: from structured Cat6a data cabling and comms rack installations to desk workstation builds, dual-monitor ergonomics, Wi-Fi 6 access points, and boardroom video conferencing systems.',
+        shortDescription: 'Complete office IT setup services including workstation installation, network cabling, Wi-Fi configuration, and meeting room technology.',
+        longDescription: 'Setting up a new office or upgrading your workplace? TechSteps provides office IT setup services, including workstation installation, computer configuration, network connections, Wi-Fi setup and essential equipment installation to prepare your business for daily operations.',
         benefits: [
-          'Turnkey workplace technology installation delivered on schedule',
-          'Clean, hidden under-desk cable management and power distribution',
-          'Future-proof high-speed copper and optical fibre comms lines',
-          'Tested and validated prior to employee move-in day'
+          'Complete office IT equipment installation',
+          'Organised workstation and cable setup',
+          'Reliable office network connectivity',
+          'Ready-to-use workplace technology'
         ],
         features: [
-          'Server room & comms rack patching and PDU installation',
-          'Dual-screen ergonomic desk mounting & docking stations',
-          'Microsoft Teams / Zoom Room conference hardware integration',
-          'Secure high-density employee Wi-Fi coverage'
+          'Office network and cabling installation',
+          'Computer, monitor and docking station setup',
+          'Meeting room technology installation',
+          'Office Wi-Fi setup and configuration'
         ],
         sla: 'Turnkey project milestones with 0-downtime go-live',
-                scenariosHeading: 'When Office IT Setup Makes a Difference',
+        scenariosHeading: 'When Office IT Setup Makes a Difference',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Moving into a new commercial office or expanding floors',
-                    description: 'End-to-end IT commissioning: structured Cat6 cabling, comms rack mounting, Wi-Fi heatmapping, and workstation docking readiness.'
+            number: '01',
+            title: 'Setting up a new office location',
+            description: 'Installing office computers, network connections, Wi-Fi equipment and workstations to prepare the workplace.'
           },
           {
-                    number: '02',
-                    title: 'Rapid team expansion requiring standardized desk IT',
-                    description: 'Bulk deployment of pre-imaged dual-screen workstations, cable management spines, ergonomic monitor arms, and VoIP phones.'
+            number: '02',
+            title: 'Expanding teams and employee workspaces',
+            description: 'Setting up additional computers, monitors, docking stations and essential office IT equipment.'
           },
           {
-                    number: '03',
-                    title: 'Modernising hybrid meeting rooms and boardrooms',
-                    description: 'Installation of Microsoft Teams / Zoom certified meeting room systems, ceiling mic arrays, and 4K displays with one-touch join.'
+            number: '03',
+            title: 'Upgrading meeting rooms and conference facilities',
+            description: 'Installing meeting room displays, video conferencing equipment and audio systems for business communication.'
           },
           {
-                    number: '04',
-                    title: 'Segregating secure corporate and guest network infrastructure',
-                    description: 'Configuring VLAN segmentation, PoE switch provisioning, and secure guest Wi-Fi portals compliant with ISO 27001.'
+            number: '04',
+            title: 'Establishing office network infrastructure',
+            description: 'Setting up network connections, Wi-Fi access and separate business and guest network access.'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Workplace Assessment',
+            description: 'Reviewing office layouts, employee requirements and equipment needs before installation.'
+          },
+          {
+            step: 2,
+            title: 'Equipment Installation',
+            description: 'Installing computers, monitors, network devices and essential workplace technology.'
+          },
+          {
+            step: 3,
+            title: 'Network Configuration',
+            description: 'Connecting office devices, configuring Wi-Fi and setting up network infrastructure.'
+          },
+          {
+            step: 4,
+            title: 'Setup Verification',
+            description: 'Checking installed equipment, testing connections and confirming systems are ready for use.'
+          }
+        ],
+        scopeHeading: 'Essential Office IT Setup Requirements',
         scopeItems: [
           {
-                    title: 'Site survey & floor plan mapping',
-                    description: 'Audit power outlets, patch panel capacities, ISP demarcation points, and desk layout specifications.'
+            title: 'Workplace Setup Planning',
+            description: 'Review office layouts, desk positions and equipment requirements.'
           },
           {
-                    title: 'Scheduled staging & deployment',
-                    description: 'Structured physical assembly, neat Velcro cable loom management, and firmware provisioning outside core business hours.'
+            title: 'IT Equipment Installation',
+            description: 'Install computers, monitors and essential office devices.'
           },
           {
-                    title: 'Connectivity & acceptance testing',
-                    description: 'Full throughput certification on every wall port, Wi-Fi signal verification, and multi-user login stress tests.'
+            title: 'Network & Device Configuration',
+            description: 'Connect devices and configure office Wi-Fi and network access.'
           },
           {
-                    title: 'Handover documentation & floor plan',
-                    description: 'Deliver complete as-built network rack diagrams, port patch registers, and equipment asset inventories.'
+            title: 'Final Setup Checks',
+            description: 'Test equipment, verify connections and check system functionality.'
           }
-],
+        ],
+        faqSubtitle: 'Everything you need to know about our turnkey UK office IT installations, workstation setups, network fit-outs, and Day-One floor support.',
         faqs: [
           {
-            question: 'Can you work outside normal office hours during an office setup?',
-            answer: 'Yes. We frequently carry out rack installation, cabling, and workstation setups over weekends or evenings to avoid disrupting other trades or staff.'
+            question: 'How early should we plan our office IT setup before moving in?',
+            answer: 'We recommend engaging our IT setup team 3 to 6 weeks in advance of your move-in or expansion date to allow for site surveys, ISP line coordination, and equipment procurement.'
+          },
+          {
+            question: 'Can you carry out office IT setups outside of business hours or on weekends?',
+            answer: 'Yes. We frequently deliver full office workstation fit-outs, cabling, and comms installations over weekends and evenings to ensure zero disruption to your daily operations.'
+          },
+          {
+            question: 'What equipment is covered in an office workstation setup?',
+            answer: 'Our workstation setups include unboxing and assembling PC/Mac desktops and laptops, mounting dual monitors on ergonomic arms, connecting docking stations, clean under-desk cable trunking, and peripheral testing.'
+          },
+          {
+            question: 'Do you install and configure meeting room and boardroom technology?',
+            answer: 'Yes. We install commercial 4K conference displays, video conferencing bars (Microsoft Teams Rooms, Zoom Rooms), ceiling microphones, and wireless screen-sharing systems.'
+          },
+          {
+            question: 'How do you handle office network and Wi-Fi setup?',
+            answer: 'We deploy structured data cabling (Cat6/Cat6a), install comms racks and PoE switches, and configure high-density enterprise Wi-Fi 6 access points with segregated corporate and guest networks.'
+          },
+          {
+            question: 'Can you install printers, copiers, and network storage during setup?',
+            answer: 'Yes. We connect network printers, configure centralized print drivers, and set up local NAS or secure cloud storage access across all user accounts.'
+          },
+          {
+            question: 'What happens if an employee experiences an issue on day one?',
+            answer: 'We provide dedicated Day-One Floor Walking engineering support, where our technicians remain on-site throughout your team’s first working day to assist employees directly.'
+          },
+          {
+            question: 'How do you charge for office IT setup projects?',
+            answer: 'We provide transparent, fixed-price project proposals tailored to your desk count, layout specifications, and technology requirements with guaranteed delivery milestones.'
           }
         ]
       },
