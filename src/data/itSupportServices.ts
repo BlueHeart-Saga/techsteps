@@ -680,6 +680,7 @@ export const itSupportCategories: ITCategory[] = [
             badge: 'Business Equipment Setup'
           }
         ],
+        workflowEyebrow: 'OFFICE SETUP PROCESS',
         workflowHeading: 'Preparing Your Office for Business Operations',
         workflowSteps: [
           {
