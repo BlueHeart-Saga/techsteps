@@ -67,7 +67,7 @@ const displayItems: ITScopeItem[] = (scopeItems && scopeItems.length > 0)
                 0{idx + 1}
               </span>
               <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400">
-                {idx === 0 ? 'Pre-Work' : idx === 1 ? 'Active' : idx === 2 ? 'Post-Work' : 'Support'}
+                {item.stage || (idx === 0 ? 'Pre-Work' : idx === 1 ? 'Active' : idx === 2 ? 'Post-Work' : 'Support')}
               </span>
             </div>
 

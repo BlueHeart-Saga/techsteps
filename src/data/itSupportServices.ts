@@ -6,6 +6,7 @@ export interface ITScenario {
 }
 
 export interface ITScopeItem {
+  stage?: string;
   title: string;
   description: string;
 }
@@ -707,18 +708,22 @@ export const itSupportCategories: ITCategory[] = [
         scopeHeading: 'Essential Office IT Setup Requirements',
         scopeItems: [
           {
+            stage: 'Planning',
             title: 'Workplace Setup Planning',
             description: 'Review office layouts, desk positions and equipment requirements.'
           },
           {
+            stage: 'Installation',
             title: 'IT Equipment Installation',
             description: 'Install computers, monitors and essential office devices.'
           },
           {
+            stage: 'Configuration',
             title: 'Network & Device Configuration',
             description: 'Connect devices and configure office Wi-Fi and network access.'
           },
           {
+            stage: 'Completion',
             title: 'Final Setup Checks',
             description: 'Test equipment, verify connections and check system functionality.'
           }
