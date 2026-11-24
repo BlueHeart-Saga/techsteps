@@ -28,8 +28,10 @@ export interface ITSubService {
   faqs: { question: string; answer: string }[];
   scenariosHeading?: string;
   scenarios?: ITScenario[];
+  scopeEyebrow?: string;
   scopeHeading?: string;
   scopeItems?: ITScopeItem[];
+  workflowEyebrow?: string;
   workflowHeading?: string;
   workflowSteps?: { step: number; title: string; description: string }[];
   standardsHeading?: string;
@@ -462,6 +464,7 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Assisting with software updates, system settings and routine technical maintenance.'
           }
         ],
+        scopeEyebrow: 'TECHNICAL SUPPORT COVERAGE',
         scopeHeading: 'Support for Your Essential IT Requirements',
         scopeItems: [
           {

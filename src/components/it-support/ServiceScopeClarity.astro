@@ -9,12 +9,14 @@ import type { ITScopeItem } from '../../data/itSupportServices';
 
 interface Props {
   serviceName: string;
+  eyebrow?: string;
   heading?: string;
   scopeItems?: ITScopeItem[];
 }
 
 const {
   serviceName,
+  eyebrow = "CLEAR SERVICE EXPECTATIONS",
   heading = "Know What's Covered Before Work Begins",
   scopeItems = [],
 } = Astro.props;
@@ -47,7 +49,7 @@ const displayItems: ITScopeItem[] = (scopeItems && scopeItems.length > 0)
     <!-- Centered Section Header Matching Page Standard -->
     <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
       <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
-        CLEAR SERVICE EXPECTATIONS
+        {eyebrow}
       </span>
       <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight font-display">
         {heading}

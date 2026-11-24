@@ -293,7 +293,7 @@ const faqSchema = {
     <Container>
       <div class="max-w-3xl mx-auto text-center mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
-          OPERATIONAL WORKFLOW
+          {service.workflowEyebrow || "OPERATIONAL WORKFLOW"}
         </span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-display">
           {service.workflowHeading || `How TechSteps Delivers ${service.name}`}
@@ -325,6 +325,7 @@ const faqSchema = {
   {service.scopeItems && service.scopeItems.length > 0 && (
     <ServiceScopeClarity
       serviceName={service.name}
+      eyebrow={service.scopeEyebrow}
       heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
       scopeItems={service.scopeItems}
     />
