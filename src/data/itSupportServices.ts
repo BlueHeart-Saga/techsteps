@@ -78,7 +78,12 @@ export const itSupportCategories: ITCategory[] = [
           'Reduce employee downtime through timely technical support',
           'Maintain business operations with ongoing remote assistance'
         ],
-        features: [],
+        features: [
+          'Remote desktop access and technical troubleshooting',
+          'User account access and password reset assistance',
+          'Software installation, configuration and troubleshooting',
+          'Remote system updates and routine maintenance'
+        ],
         sla: '15-minute priority remote response',
         scenariosHeading: 'When Remote IT Support Makes a Difference',
         scenarios: [
