@@ -51,7 +51,7 @@ export const itSupportCategories: ITCategory[] = [
     description: 'Rapid remote and on-site technical resolution to keep UK workforces productive.',
     iconName: 'helpdesk',
     services: [
-      {
+            {
         slug: 'remote-it-support',
         metaTitle: 'Remote IT Support Services UK | TechSteps',
         metaDescription: 'Get reliable remote IT support services for your business. TechSteps provides remote technical assistance, computer troubleshooting, software support and IT maintenance.',
@@ -145,34 +145,15 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Network & Connectivity Assistance',
-            description: 'Assisting with internet connection failures, remote access problems, and network configuration issues.'
+            description: 'Supporting employees with internet access, network connectivity, and remote working connection problems.'
           },
           {
             step: 4,
-            title: 'System Updates & Maintenance',
-            description: 'Supporting software updates, system configuration, and routine technical maintenance across business devices.'
+            title: 'IT System Maintenance',
+            description: 'Assisting with software updates, system configurations, and routine maintenance to support business IT operations.'
           }
         ],
-        scopeHeading: 'Remote IT Support for Business Systems',
-        scopeItems: [
-          {
-            title: 'User Access Support',
-            description: 'Help employees resolve login issues, password problems, and application access errors.'
-          },
-          {
-            title: 'Device Troubleshooting',
-            description: 'Diagnose computer performance problems, software errors, and system configuration issues.'
-          },
-          {
-            title: 'Connectivity Assistance',
-            description: 'Support internet access, VPN connections, and shared system access.'
-          },
-          {
-            title: 'System Maintenance',
-            description: 'Assist with routine software updates, system checks, and general IT maintenance.'
-          }
-        ],
-        faqSubtitle: 'Everything you need to know about our remote IT helpdesk, SLA guarantees, connection security, and escalation paths.',
+        scopeItems: [],
         faqs: [
           {
             question: 'How fast do your remote technicians respond?',
@@ -208,7 +189,7 @@ export const itSupportCategories: ITCategory[] = [
           }
         ]
       },
-      {
+            {
         slug: 'onsite-it-support',
         metaTitle: 'Onsite IT Support Services UK | Business IT Support – TechSteps',
         metaDescription: 'Get professional onsite IT support services across the UK. TechSteps provides hands-on technical assistance, computer troubleshooting, hardware support and IT maintenance for businesses.',
@@ -224,7 +205,7 @@ export const itSupportCategories: ITCategory[] = [
           'Field Engineering Support UK',
           'Workplace IT Support'
         ],
-        name: 'Onsite IT Support',
+        name: 'Onsite IT Support Services',
         category: 'Helpdesk Support',
         categorySlug: 'helpdesk-support',
         shortDescription: 'Hands-on technical assistance, computer troubleshooting, workstation setup and hardware maintenance at business premises.',
@@ -247,29 +228,33 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Computer hardware problems interrupt business operations',
-            description: 'Onsite technicians inspect computers, identify hardware faults and provide hands-on troubleshooting to restore normal system functionality.'
+            description: 'Onsite technicians inspect computers, identify hardware faults and provide hands-on troubleshooting to restore normal system functionality.',
+            impact: 'Direct Hardware Assistance'
           },
           {
             number: '02',
             title: 'Office workstations require installation or setup',
-            description: 'Onsite IT support covers workstation installation, device configuration and equipment setup to prepare systems for employee use.'
+            description: 'Onsite IT support covers workstation installation, device configuration and equipment setup to prepare systems for employee use.',
+            impact: 'Workstation Setup Support'
           },
           {
             number: '03',
             title: 'Network connectivity affects workplace productivity',
-            description: 'Technicians investigate physical network connections, cabling issues, and connectivity problems to help restore access across office systems.'
+            description: 'Technicians investigate physical network connections, cabling issues, and connectivity problems to help restore access across office systems.',
+            impact: 'Onsite Network Troubleshooting'
           },
           {
             number: '04',
             title: 'Business IT equipment needs regular maintenance',
-            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address maintenance requirements before they disrupt daily operations.'
+            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address maintenance requirements before they disrupt daily operations.',
+            impact: 'Onsite IT Support'
           }
         ],
-                standardsHeading: 'Onsite IT Support & Technical Services',
+        standardsHeading: 'Onsite IT Support & Technical Services',
         standards: [
           {
             title: 'Hardware Installation & Setup',
-            description: 'Professional assistance with installing computers, configuring workstations and setting up business systems.',
+            description: 'Professional assistance with installing computers, configuring workstations and setting up business equipment.',
             badge: 'Workstation Installation'
           },
           {
@@ -288,6 +273,7 @@ export const itSupportCategories: ITCategory[] = [
             badge: 'Preventive IT Maintenance'
           }
         ],
+        workflowHeading: 'Onsite IT Support for Workplace Infrastructure',
         workflowSteps: [
           {
             step: 1,
@@ -314,22 +300,21 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Workplace Equipment Setup',
-            description: 'Install computers, connect peripherals and configure workstations to prepare systems for staff use.'
+            description: 'Install computers, connect peripherals and configure workstations.'
           },
           {
             title: 'Hardware Inspection',
-            description: 'Inspect devices, examine physical components, and identify hardware problems accurately.'
+            description: 'Inspect devices and identify hardware problems.'
           },
           {
             title: 'Network Support',
-            description: 'Check network connections, test cabling, and resolve connectivity issues at business locations.'
+            description: 'Check network connections and resolve connectivity issues.'
           },
           {
             title: 'Maintenance Support',
-            description: 'Check equipment functionality, review performance, and identify ongoing maintenance needs.'
+            description: 'Check equipment functionality and identify maintenance needs.'
           }
         ],
-        faqSubtitle: 'Everything you need to know about our nationwide onsite IT engineering, emergency callouts, workstation rollouts, and physical infrastructure maintenance.',
         faqs: [
           {
             question: 'How fast can an onsite engineer arrive at our business premises?',
@@ -365,7 +350,7 @@ export const itSupportCategories: ITCategory[] = [
           }
         ]
       },
-      {
+            {
         slug: 'technical-support',
         metaTitle: 'Technical Support Services UK | Business IT Support – TechSteps',
         metaDescription: 'Get reliable technical support services in the UK. TechSteps assists businesses with computer troubleshooting, software support, network issues and system maintenance.',
@@ -381,7 +366,7 @@ export const itSupportCategories: ITCategory[] = [
           'Level 2 3 IT Support UK',
           'Technical Helpdesk Services UK'
         ],
-        name: 'Technical Support',
+        name: 'Technical Support Services UK',
         category: 'Helpdesk Support',
         categorySlug: 'helpdesk-support',
         shortDescription: 'Professional technical assistance for business IT systems, covering software troubleshooting, computer faults, network connectivity, and system configuration.',
@@ -404,25 +389,29 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Software errors interrupt business operations',
-            description: 'Technical support helps identify application errors, resolve software issues and restore access to essential business tools.'
+            description: 'Technical support helps identify application errors, resolve software issues and restore access to essential business tools.',
+            impact: 'Technical Software Support'
           },
           {
             number: '02',
             title: 'Computer problems affect employee productivity',
-            description: 'Troubleshooting system errors, performance issues and operating system problems to help employees continue their daily work.'
+            description: 'Troubleshooting system errors, performance issues and operating system problems to help employees continue their daily work.',
+            impact: 'Computer Troubleshooting Support'
           },
           {
             number: '03',
             title: 'Network issues disrupt business connectivity',
-            description: 'Identifying connection failures, network access problems and configuration issues affecting workplace systems.'
+            description: 'Identifying connection failures, network access problems and configuration issues affecting workplace systems.',
+            impact: 'Network Connectivity Assistance'
           },
           {
             number: '04',
             title: 'Email and application access problems occur',
-            description: 'Resolving account access, email configuration and application login issues to maintain uninterrupted employee access.'
+            description: 'Resolving account access, email configuration and application login issues to maintain uninterrupted employee access.',
+            impact: 'Application & Email Support'
           }
         ],
-                standardsHeading: 'Technical Support for Essential Business Systems',
+        standardsHeading: 'Technical Support for Essential Business Systems',
         standards: [
           {
             title: 'Computer & Hardware Support',
@@ -442,9 +431,10 @@ export const itSupportCategories: ITCategory[] = [
           {
             title: 'System Maintenance & Configuration',
             description: 'Assistance with system updates, software configuration and routine technical checks to maintain IT performance.',
-            badge: 'System Maintenance'
+            badge: 'System Configuration'
           }
         ],
+        workflowHeading: 'Technical Support for Everyday IT Requirements',
         workflowSteps: [
           {
             step: 1,
@@ -486,7 +476,6 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Supporting system updates, configuration checks and routine IT maintenance.'
           }
         ],
-        faqSubtitle: 'Everything you need to know about our UK technical support services, SLA triage times, multi-platform coverage, and vendor coordination.',
         faqs: [
           {
             question: 'What does TechSteps technical support cover?',
@@ -599,7 +588,7 @@ export const itSupportCategories: ITCategory[] = [
     description: 'Workplace technology provisioning, office moves, structured cabling, and daily equipment readiness.',
     iconName: 'office',
     services: [
-      {
+            {
         slug: 'office-it-setup',
         metaTitle: 'Office IT Setup Services UK | Business IT Installation – TechSteps',
         metaDescription: 'Set up your workplace with professional office IT setup services in the UK. TechSteps provides workstation installation, network setup, Wi-Fi configuration and office equipment installation.',
@@ -615,10 +604,10 @@ export const itSupportCategories: ITCategory[] = [
           'Commercial IT Fit Out UK',
           'Business Computer Setup UK'
         ],
-        name: 'Office IT Setup',
+        name: 'Office IT Setup Services UK',
         category: 'Office IT Support',
         categorySlug: 'office-it-support',
-        shortDescription: 'Complete office IT setup services including workstation installation, network cabling, Wi-Fi configuration, and meeting room technology.',
+        shortDescription: 'Workstation installation, computer configuration, network cabling, Wi-Fi setup, and essential office equipment installation.',
         longDescription: 'Setting up a new office or upgrading your workplace? TechSteps provides office IT setup services, including workstation installation, computer configuration, network connections, Wi-Fi setup and essential equipment installation to prepare your business for daily operations.',
         benefits: [
           'Complete office IT equipment installation',
@@ -638,25 +627,29 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Setting up a new office location',
-            description: 'Installing office computers, network connections, Wi-Fi equipment and workstations to prepare the workplace.'
+            description: 'Installing office computers, network connections, Wi-Fi equipment and workstations to prepare the workplace.',
+            impact: 'Office Setup Assistance'
           },
           {
             number: '02',
             title: 'Expanding teams and employee workspaces',
-            description: 'Setting up additional computers, monitors, docking stations and essential office IT equipment.'
+            description: 'Setting up additional computers, monitors, docking stations and essential office IT equipment.',
+            impact: 'Workspace Expansion Support'
           },
           {
             number: '03',
             title: 'Upgrading meeting rooms and conference facilities',
-            description: 'Installing meeting room displays, video conferencing equipment and audio systems for business communication.'
+            description: 'Installing meeting room displays, video conferencing equipment and audio systems for business communication.',
+            impact: 'Meeting Room Setup Support'
           },
           {
             number: '04',
             title: 'Establishing office network infrastructure',
-            description: 'Setting up network connections, Wi-Fi access and separate business and guest network access.'
+            description: 'Setting up network connections, Wi-Fi access and separate business and guest network access.',
+            impact: 'Network Infrastructure Setup'
           }
         ],
-                standardsHeading: 'Essential Technology for Modern Workplaces',
+        standardsHeading: 'Essential Technology for Modern Workplaces',
         standards: [
           {
             title: 'Employee Workstation Setup',
@@ -679,6 +672,7 @@ export const itSupportCategories: ITCategory[] = [
             badge: 'Business Equipment Setup'
           }
         ],
+        workflowHeading: 'Preparing Your Office for Business Operations',
         workflowSteps: [
           {
             step: 1,
@@ -720,7 +714,6 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Test equipment, verify connections and check system functionality.'
           }
         ],
-        faqSubtitle: 'Everything you need to know about our turnkey UK office IT installations, workstation setups, network fit-outs, and Day-One floor support.',
         faqs: [
           {
             question: 'How early should we plan our office IT setup before moving in?',
@@ -895,7 +888,7 @@ export const itSupportCategories: ITCategory[] = [
           }
         ]
       },
-      {
+            {
         slug: 'printer-scanner-support',
         metaTitle: 'Printer Support Services UK | Business Printer Support – TechSteps',
         metaDescription: 'Get reliable printer support services in the UK. TechSteps provides printer troubleshooting, driver installation, network configuration and maintenance for businesses.',
@@ -911,10 +904,10 @@ export const itSupportCategories: ITCategory[] = [
           'Print Queue Troubleshooting',
           'Printer Maintenance Services UK'
         ],
-        name: 'Printer Support',
+        name: 'Printer Support Services UK',
         category: 'Office IT Support',
         categorySlug: 'office-it-support',
-        shortDescription: 'Professional printer installation, driver configuration, network connectivity, and print queue troubleshooting for businesses.',
+        shortDescription: 'Printer driver installation, network connectivity setup, print queue troubleshooting, and wireless printer configuration.',
         longDescription: 'Reduce printing disruptions with professional printer support services. TechSteps assists businesses with printer installation, configuration, network connectivity, print queue management and troubleshooting to keep printing operations running smoothly.',
         benefits: [
           'Resolve printer errors and driver issues',
@@ -934,25 +927,29 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Office printers are unavailable across the network',
-            description: 'Troubleshooting network connections, printer settings and queue errors to restore printing access.'
+            description: 'Troubleshooting network connections, printer settings and queue errors to restore printing access.',
+            impact: 'Network Printer Support'
           },
           {
             number: '02',
             title: 'Printer drivers cause installation or compatibility issues',
-            description: 'Identifying driver conflicts, updating software and configuring printers for employee devices.'
+            description: 'Identifying driver conflicts, updating software and configuring printers for employee devices.',
+            impact: 'Printer Configuration Support'
           },
           {
             number: '03',
             title: 'Printing delays affect daily business activities',
-            description: 'Resolving stuck print jobs, queue errors and connectivity problems to restore normal printing.'
+            description: 'Resolving stuck print jobs, queue errors and connectivity problems to restore normal printing.',
+            impact: 'Print Queue Resolution'
           },
           {
             number: '04',
             title: 'Printers develop paper jams or hardware faults',
-            description: 'Inspecting printer components, identifying mechanical issues and providing maintenance support.'
+            description: 'Inspecting printer components, identifying mechanical issues and providing maintenance support.',
+            impact: 'Printer Maintenance Support'
           }
         ],
-                standardsHeading: 'Printer Support Standards & Service Approach',
+        standardsHeading: 'Printer Support Standards & Service Approach',
         standards: [
           {
             title: 'Printer Issue Assessment',
@@ -975,6 +972,7 @@ export const itSupportCategories: ITCategory[] = [
             badge: 'Reliable Printer Performance'
           }
         ],
+        workflowHeading: 'How TechSteps Delivers Printer Support',
         workflowSteps: [
           {
             step: 1,
@@ -997,7 +995,7 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Test printer operations, confirm successful output and verify that users can print as expected.'
           }
         ],
-        scopeHeading: "Know What's Covered in Printer Support",
+        scopeHeading: 'Know What\'s Covered in Printer Support',
         scopeItems: [
           {
             title: 'Printer connectivity checks',
@@ -1016,7 +1014,6 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Document printer issues, maintenance activities and device details to support ongoing maintenance.'
           }
         ],
-        faqSubtitle: 'Everything you need to know about our business printer support, driver deployment, queue troubleshooting, and multi-brand coverage.',
         faqs: [
           {
             question: 'What printer brands and models do you support?',
@@ -1060,7 +1057,7 @@ export const itSupportCategories: ITCategory[] = [
     description: 'Fleet-wide computer maintenance, certified component repairs, installations, and procurement.',
     iconName: 'hardware',
     services: [
-      {
+            {
         slug: 'laptop-support',
         metaTitle: 'Laptop Support Services UK | Business Laptop Repairs – TechSteps',
         metaDescription: 'Get professional laptop support services in the UK. TechSteps provides laptop troubleshooting, hardware repairs, software updates, and performance support for businesses.',
@@ -1076,7 +1073,7 @@ export const itSupportCategories: ITCategory[] = [
           'Enterprise Laptop Management',
           'Managed Laptop Support UK'
         ],
-        name: 'Laptop Support',
+        name: 'Laptop Support Services UK',
         category: 'Hardware Support',
         categorySlug: 'hardware-support',
         shortDescription: 'Professional laptop troubleshooting, software installation, system updates, hardware repairs, and performance optimisation.',
@@ -1099,47 +1096,52 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Laptop screens crack or batteries fail',
-            description: 'Diagnose screen damage and battery issues, then arrange suitable repairs or replacements.'
+            description: 'Diagnose screen damage and battery issues, then arrange suitable repairs or replacements.',
+            impact: 'Hardware Repair Support'
           },
           {
             number: '02',
             title: 'Laptops overheat or run slowly',
-            description: 'Check cooling systems, clean internal components and improve laptop performance.'
+            description: 'Check cooling systems, clean internal components and improve laptop performance.',
+            impact: 'Laptop Performance Optimisation'
           },
           {
             number: '03',
             title: 'Keyboards or laptop components become damaged',
-            description: 'Identify hardware faults and replace damaged components where possible.'
+            description: 'Identify hardware faults and replace damaged components where possible.',
+            impact: 'Component Replacement Support'
           },
           {
             number: '04',
             title: 'Laptops need storage or memory upgrades',
-            description: 'Install SSDs and upgrade RAM to improve performance and extend device life.'
+            description: 'Install SSDs and upgrade RAM to improve performance and extend device life.',
+            impact: 'Storage & Memory Upgrades'
           }
         ],
-                standardsHeading: 'Laptop Care & Performance Standards',
+        standardsHeading: 'Laptop Care & Performance Standards',
         standards: [
           {
             title: 'Hardware Health Checks',
             description: 'Identify battery, screen, keyboard and internal component issues through laptop inspections.',
-            badge: 'Hardware Health'
+            badge: 'Hardware Health Checks'
           },
           {
             title: 'Software & System Updates',
             description: 'Keep laptop operating systems, drivers and essential applications updated.',
-            badge: 'System Updates'
+            badge: 'Software & System Updates'
           },
           {
             title: 'Hardware Upgrade Support',
             description: 'Improve laptop performance with suitable SSD, RAM and component upgrades.',
-            badge: 'Hardware Upgrades'
+            badge: 'Hardware Upgrade Support'
           },
           {
             title: 'Repair & Maintenance Support',
             description: 'Address common laptop faults and maintain device functionality through timely repairs.',
-            badge: 'Repair & Maintenance'
+            badge: 'Repair & Maintenance Support'
           }
         ],
+        workflowHeading: 'How TechSteps Delivers Laptop Support',
         workflowSteps: [
           {
             step: 1,
@@ -1181,7 +1183,6 @@ export const itSupportCategories: ITCategory[] = [
             description: 'Document completed repairs, replaced components, and applicable warranty information.'
           }
         ],
-        faqSubtitle: 'Everything you need to know about our business laptop repairs, Mac and Windows coverage, loaner devices, and upgrade options.',
         faqs: [
           {
             question: 'Do you support both Apple MacBooks and Windows laptops?',

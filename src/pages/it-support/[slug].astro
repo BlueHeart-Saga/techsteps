@@ -322,11 +322,13 @@ const faqSchema = {
        6. SCOPE, HANDOVER & ACCOUNTABILITY (SERVICE CLARITY)
        (Section 2: Reusable Scope & Governance Framework)
   ====================================================== -->
-  <ServiceScopeClarity
-    serviceName={service.name}
-    heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
-    scopeItems={service.scopeItems}
-  />
+  {service.scopeItems && service.scopeItems.length > 0 && (
+    <ServiceScopeClarity
+      serviceName={service.name}
+      heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
+      scopeItems={service.scopeItems}
+    />
+  )}
 
   <!-- =====================================================
        7. FREQUENTLY ASKED QUESTIONS (8 TO 10 Q&As)
