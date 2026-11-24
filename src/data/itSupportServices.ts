@@ -903,7 +903,7 @@ export const itSupportCategories: ITCategory[] = [
         ]
       },
             {
-        slug: 'printer-scanner-support',
+        slug: 'printer-support-services',
         metaTitle: 'Printer Support Services UK | Business Printer Support – TechSteps',
         metaDescription: 'Get reliable printer support services in the UK. TechSteps provides printer troubleshooting, driver installation, network configuration and maintenance for businesses.',
         keywords: [

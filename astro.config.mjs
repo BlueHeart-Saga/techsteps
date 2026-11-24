@@ -44,7 +44,7 @@ export default defineConfig({
     '/services/it-asset-management-uk': '/services/it-asset-tracking-services',
     '/services/it-asset-tracking-services-uk': '/services/it-asset-tracking-services',
     '/services/it-asset-tracking-uk': '/services/it-asset-tracking-services',
-    '/it-support/printer-support-services': '/it-support/printer-scanner-support',
+    '/it-support/printer-scanner-support': '/it-support/printer-support-services',
     '/it-support/desktop-laptop-support': '/it-support/laptop-support',
     '/it-support/laptop-support-services': '/it-support/laptop-support',
   },
