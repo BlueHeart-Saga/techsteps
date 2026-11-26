@@ -145,8 +145,11 @@ class InsightsApiService {
     return `${this.baseUrl}${API_PREFIX}/images/${fileId}`;
   }
 
-  getDocumentUrl(fileId?: string, fallbackUrl?: string): string {
-    if (fileId) return `${this.baseUrl}${API_PREFIX}/documents/${fileId}`;
+  getDocumentUrl(fileId?: string, fallbackUrl?: string, isDownload = true, filename = 'document.pdf'): string {
+    if (fileId) {
+      const cleanName = filename.toLowerCase().endsWith('.pdf') ? filename : `${filename}.pdf`;
+      return `/api/documents/${encodeURIComponent(cleanName)}?file=${encodeURIComponent(fileId)}&download=${isDownload}`;
+    }
     return fallbackUrl || "";
   }
 
@@ -630,8 +633,10 @@ class InsightsApiService {
           case "embed":
             return data.url || "";
           case "document": {
-            const docUrl = this.getDocumentUrl(data.file_id, data.url);
-            return docUrl ? `[📁 Download ${data.title || "Document"}](${docUrl})` : "";
+            const docName = data.title || data.filename || "Technical Document.pdf";
+            const docFile = data.file_id || data.url;
+            const docUrl = this.getDocumentUrl(docFile, data.url, true, docName);
+            return docUrl ? `[📁 Download ${docName}](${docUrl})` : "";
           }
           default:
             return val;

@@ -5,6 +5,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HeroHeader from '../../../components/global/HeroHeader.astro';
 import CTA from '../../../components/global/cta.astro';
 import InteractiveLikeButton from '../../../components/insights/InteractiveLikeButton';
+import DocumentReaderCard from '../../../components/insights/DocumentReaderCard';
 import { insightsApi, isPublishedPost, extractPostId, type Post } from '../../../lib/insightsApi';
 import { getSiteSettings } from '../../../lib/sanity/client';
 import { generatePostSchema, generateBreadcrumbSchema } from '../../../lib/seo/jsonld';
@@ -120,8 +121,22 @@ const relatedPosts = (allPosts || [])
   })
   .slice(0, 3);
 
-// Document attachments
-const documents = (post as any).documents || [];
+// Document attachments from post.documents and rawBlocks
+const rawDocBlocks = (post.rawBlocks || [])
+  .filter((b: any) => b && (b.type === 'document' || b.type === 'file' || b.type === 'pdf') && (b.data?.file_id || b.data?.url))
+  .map((b: any) => ({
+    id: b.data?.file_id || b.data?.url,
+    file_id: b.data?.file_id || b.data?.url,
+    name: b.data?.title || b.data?.filename || 'Official Technical Document.pdf',
+    url: b.data?.url,
+  }));
+
+const existingDocs = (post as any).documents || [];
+const allPostDocuments = [...existingDocs, ...rawDocBlocks];
+// Deduplicate by file_id or url
+const documents = Array.from(
+  new Map(allPostDocuments.map((doc: any) => [doc.id || doc.file_id || doc.url, doc])).values()
+);
 
 // Fallback illustration artwork if post does not have a custom cover image
 const categoryArtwork = getCategoryHeroImage(categorySlug);
@@ -327,7 +342,7 @@ const renderedHtml = formatMarkdown(post.content || post.excerpt || '');
               <Fragment set:html={renderedHtml} />
             </div>
 
-            <!-- Downloadable Attachments -->
+            <!-- Downloadable Attachments (Interactive In-Page Reader & Direct Download) -->
             {documents && documents.length > 0 && (
               <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
                 <div class="flex items-center gap-3 mb-4">
@@ -342,22 +357,14 @@ const renderedHtml = formatMarkdown(post.content || post.excerpt || '');
                   </div>
                 </div>
 
-                <div class="space-y-2.5">
+                <div class="space-y-4">
                   {documents.map((doc: any) => (
-                    <div class="flex items-center justify-between p-3.5 bg-white rounded-xl border border-slate-200">
-                      <div class="truncate mr-3">
-                        <p class="text-sm font-bold text-slate-900 truncate">{doc.name || 'Technical Document.pdf'}</p>
-                        <p class="text-[11px] text-slate-400 font-mono">Official PDF Document &bull; Verified Safe</p>
-                      </div>
-                      <a
-                        href={insightsApi.getDocumentUrl(doc.id || doc.file_id, doc.url)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="px-4 py-2 rounded-xl bg-[#0F623A] hover:bg-[#0c4e2e] text-white text-xs font-bold uppercase tracking-wider shrink-0 transition-colors"
-                      >
-                        Download &darr;
-                      </a>
-                    </div>
+                    <DocumentReaderCard
+                      client:load
+                      title={doc.name || doc.title || 'Official Technical Document.pdf'}
+                      fileId={doc.id || doc.file_id || doc.url}
+                      downloadName={doc.name || doc.title || 'Technical Document.pdf'}
+                    />
                   ))}
                 </div>
               </div>

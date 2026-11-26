@@ -512,6 +512,129 @@ const server = http.createServer((req, res) => {
   }
 
   // =========================================================================
+  // API: /api/documents/* (Document Proxy: In-Page Reader & Direct Download)
+  // =========================================================================
+  if (pathname.startsWith('/api/documents/') || pathname === '/api/documents') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, CORS_HEADERS);
+      res.end();
+      return;
+    }
+
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      (async () => {
+        try {
+          const rawParam = pathname.replace(/^\/api\/documents\/?/, '');
+          const searchParams = parsedUrl ? parsedUrl.searchParams : new URLSearchParams();
+          const fileParam = searchParams.get('file') || searchParams.get('file_id') || searchParams.get('url') || rawParam;
+          const isDownload = searchParams.get('download') === 'true';
+          const nameParam = searchParams.get('name') || rawParam || 'Document.pdf';
+
+          if (!fileParam) {
+            res.writeHead(400, {
+              ...CORS_HEADERS,
+              'Content-Type': 'application/json; charset=utf-8',
+            });
+            res.end(JSON.stringify({ error: 'Missing document file parameter' }));
+            return;
+          }
+
+          // Clean display name for the downloaded file
+          let cleanDisplayName = nameParam.replace(/[^\w\.\-\s]/gi, '_').trim();
+          if (!cleanDisplayName.toLowerCase().endsWith('.pdf')) {
+            cleanDisplayName += '.pdf';
+          }
+
+          // Upstream Target URL
+          const mediaHubBase = process.env.PUBLIC_MEDIAHUB_API_URL || 'https://mediahub-backend-docker-hgh6hzgacraqbhb2.southindia-01.azurewebsites.net';
+          let targetUrl;
+          if (fileParam.startsWith('http://') || fileParam.startsWith('https://')) {
+            targetUrl = fileParam;
+          } else {
+            targetUrl = `${mediaHubBase}/api/documents/${encodeURIComponent(fileParam)}`;
+          }
+
+          // Forward Range header if present for smooth PDF paging in iframe
+          const upstreamHeaders = {
+            'User-Agent': 'TechSteps-Doc-Proxy/1.0',
+          };
+          if (req.headers['range']) {
+            upstreamHeaders['Range'] = req.headers['range'];
+          }
+
+          // Fetch from upstream server-to-server (auto-follows redirects to Azure Blob Storage)
+          const upstreamRes = await fetch(targetUrl, {
+            headers: upstreamHeaders,
+            redirect: 'follow',
+          });
+
+          if (!upstreamRes.ok && upstreamRes.status !== 206) {
+            res.writeHead(upstreamRes.status || 404, {
+              ...CORS_HEADERS,
+              'Content-Type': 'application/json; charset=utf-8',
+            });
+            res.end(JSON.stringify({
+              error: `Document not accessible from upstream (${upstreamRes.status})`,
+            }));
+            return;
+          }
+
+          const responseHeaders = {
+            ...CORS_HEADERS,
+            'Content-Type': upstreamRes.headers.get('content-type') || 'application/pdf',
+            'Accept-Ranges': 'bytes',
+            'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+            // "attachment" = Forces direct file download dialog
+            // "inline"     = Streams directly into modal reader iframe
+            'Content-Disposition': `${isDownload ? 'attachment' : 'inline'}; filename="${cleanDisplayName}"`,
+          };
+
+          const contentLength = upstreamRes.headers.get('content-length');
+          if (contentLength) {
+            responseHeaders['Content-Length'] = contentLength;
+          }
+          const contentRange = upstreamRes.headers.get('content-range');
+          if (contentRange) {
+            responseHeaders['Content-Range'] = contentRange;
+          }
+
+          res.writeHead(upstreamRes.status, responseHeaders);
+
+          if (req.method === 'HEAD') {
+            res.end();
+            return;
+          }
+
+          if (upstreamRes.body) {
+            const { Readable } = require('stream');
+            Readable.fromWeb(upstreamRes.body).pipe(res);
+          } else {
+            const arrayBuffer = await upstreamRes.arrayBuffer();
+            res.end(Buffer.from(arrayBuffer));
+          }
+        } catch (error) {
+          console.error('[DocumentProxy] Error:', error);
+          if (!res.headersSent) {
+            res.writeHead(500, {
+              ...CORS_HEADERS,
+              'Content-Type': 'application/json; charset=utf-8',
+            });
+            res.end(JSON.stringify({ error: error.message || 'Failed to proxy document' }));
+          }
+        }
+      })();
+      return;
+    }
+
+    res.writeHead(405, {
+      ...CORS_HEADERS,
+      'Content-Type': 'application/json; charset=utf-8',
+    });
+    res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+    return;
+  }
+
+  // =========================================================================
   // STATIC FILE SERVING
   // =========================================================================
   // Only allow GET and HEAD for static assets
