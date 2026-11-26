@@ -48,6 +48,7 @@ export default defineConfig({
     '/it-support/desktop-laptop-support': '/it-support/laptop-support',
     '/it-support/laptop-support-services': '/it-support/laptop-support',
     '/it-support/hardware-repair': '/it-support/hardware-repair-services',
+    '/it-support/hardware-installation': '/it-support/hardware-installation-services',
   },
 
   prefetch: {

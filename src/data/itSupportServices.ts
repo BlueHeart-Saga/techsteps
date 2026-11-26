@@ -1382,67 +1382,141 @@ export const itSupportCategories: ITCategory[] = [
         ]
       },
       {
-        slug: 'hardware-installation',
-        name: 'Hardware Installation',
+        slug: 'hardware-installation-services',
+        metaTitle: 'Hardware Installation Services UK | TechSteps',
+        metaDescription: 'TechSteps provides hardware installation services in the UK for business servers, networks and workstations. Request your quote today.',
+        keywords: [
+          'hardware installation services UK',
+          'Hardware Installation Services UK',
+          'Business Hardware Installation UK',
+          'Server Installation Services UK',
+          'Network Hardware Installation UK',
+          'Workstation Setup UK',
+          'Rack Server Installation UK',
+          'IT Equipment Installation UK'
+        ],
+        name: 'Hardware Installation Services UK',
         category: 'Hardware Support',
         categorySlug: 'hardware-support',
         shortDescription: 'Professional on-site mounting, rack cabling, and peripheral commissioning.',
-        longDescription: 'Ensure new IT assets are installed correctly, safely, and cleanly. Our technicians install server rails, PDU power drops, NAS arrays, monitor arm arrays, dock setups, and network appliances adhering to strict health and safety standards.',
+        longDescription: 'Before new equipment goes live, our technicians plan, fit and test it properly. From server racking and network switch setup to workstation deployment and cabling, we install business hardware step by step.',
+        ctaButtonText: 'Get a Hardware Installation Quote',
         benefits: [
-          'Clean, color-coded cabling conforming to BICSI standards',
-          'Correct thermal spacing and power phase balance in racks',
-          'Immediate firmware updates and baseline benchmark testing',
-          'Full asset tagging and serial registration in your ITAM system'
+          'Installation planned around your working hours',
+          'On-site engineers for UK business locations',
+          'Equipment configured to match your setup',
+          'Tidy, labelled cabling makes future maintenance easier'
         ],
+        featuresHeading: 'Core Installation Capabilities',
         features: [
-          '19-inch rack mounting for 1U-4U servers and storage arrays',
-          'Multi-monitor dynamic desk arm installation',
-          'UPS battery backup rack mounting and power testing',
-          'Asset tag barcode application and serial inventory logging'
+          'Server, rack and power unit installation',
+          'Switch, router and firewall setup',
+          'Desktop, laptop and peripheral deployment',
+          'Structured cabling, port labelling and connectivity testing'
         ],
         sla: 'Certified installation sign-off report',
-                scenariosHeading: 'When Hardware Installation Makes a Difference',
+        scenariosEyebrow: 'Real Business Scenarios',
+        scenariosHeading: 'When UK Hardware Installation Helps',
+        scenariosFooterLabel: 'Our Approach',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Mounting new enterprise rack servers and SAN enclosures',
-                    description: 'Precision rack elevation mounting, redundant PDU power cabling, and dual-redundant 10GbE SFP+ optical fiber uplinks.'
+            number: '01',
+            title: 'New server and rack deployment for growing teams',
+            description: 'We mount servers, connect power supplies, configure basic settings and test system startup.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '02',
-                    title: 'Deploying multi-monitor trading or CAD design workstations',
-                    description: 'Installing ergonomic multi-arm desk mounts, high-refresh DisplayPort cables, and calibrated color profiles.'
+            number: '02',
+            title: 'Office relocation requiring network equipment setup',
+            description: 'We reconnect switches, routers and access points, then test connectivity across your workspace.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '03',
-                    title: 'Installing uninterruptible power supply (UPS) systems in comms rooms',
-                    description: 'Rack-mounting smart UPS units, wiring automatic bypass switches, and setting up graceful server shutdown telemetry.'
+            number: '03',
+            title: 'Workstation rollout for new starters or refreshes',
+            description: 'Our technicians unpack devices, connect peripherals, apply your settings and check user access.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '04',
-                    title: 'Replacing legacy core network switches with managed PoE+ units',
-                    description: '1-to-1 port migration mapping, labeled patch cord replacement, and trunk link verification with zero configuration loss.'
+            number: '04',
+            title: 'Storage upgrades for servers running low on capacity',
+            description: 'We check compatibility, fit new drives, configure storage and verify the system recognises them.',
+            impact: 'Hands-On Engineering'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        standardsEyebrow: 'Our Service Approach',
+        standardsHeading: 'How We Support Your Installation',
+        standards: [
+          {
+            title: 'Planning and Consultation',
+            description: 'Our engineers discuss your requirements, review existing equipment and agree an installation plan with your team.',
+            badge: 'Engineer-Led Planning'
+          },
+          {
+            title: 'On-Site Engineering',
+            description: 'Field engineers visit your premises with suitable tools, fitting accessories and testing equipment for the work.',
+            badge: 'Field Support'
+          },
+          {
+            title: 'Secure Configuration',
+            description: 'We change default passwords, apply agreed access settings and record configurations to help protect your equipment.',
+            badge: 'Access Controls'
+          },
+          {
+            title: 'Clear Communication',
+            description: 'We share progress updates, explain any site issues and coordinate the next steps with your contact.',
+            badge: 'Regular Updates'
+          }
+        ],
+        workflowEyebrow: 'Installation Workflow',
+        workflowHeading: 'Our Hardware Installation Process',
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Initial Enquiry',
+            description: 'You share your equipment list, site details and preferred dates with us.'
+          },
+          {
+            step: 2,
+            title: 'Site Assessment',
+            description: 'Engineers review space, power, cabling and network needs before fitting.'
+          },
+          {
+            step: 3,
+            title: 'Installation Work',
+            description: 'We mount, connect and configure equipment to the agreed plan.'
+          },
+          {
+            step: 4,
+            title: 'Testing and Handover',
+            description: 'We test performance with users and document the completed setup.'
+          }
+        ],
+        scopeEyebrow: 'Our Installation Stages',
+        scopeHeading: 'How Your Installation Progresses',
+        scopeFooterText: 'How We Work',
         scopeItems: [
           {
-                    title: 'Pre-installation engineering check',
-                    description: 'Verify rack RU clearance, thermal headroom, PDU power loads, and switch port availability.'
+            stage: 'Pre-work',
+            title: 'Scope review and equipment checks',
+            description: 'We confirm the equipment list, check compatibility and agree the work with you first.'
           },
           {
-                    title: 'Structured mechanical mounting',
-                    description: 'Secure rail-kit mounting, cable management arm fitting, and color-coded labeled cabling.'
+            stage: 'Active',
+            title: 'Hardware fitting and configuration',
+            description: 'Our technicians follow ESD procedures while mounting, cabling and configuring your new hardware.'
           },
           {
-                    title: 'Power-on sequencing & firmware update',
-                    description: 'Controlled initial boot, management controller (iDRAC/iLO) configuration, and latest firmware flashing.'
+            stage: 'Post-work',
+            title: 'Connectivity and performance testing',
+            description: 'We check power, network connections and device behaviour to identify issues needing attention.'
           },
           {
-                    title: 'Commissioning sign-off',
-                    description: 'Provide updated rack layout diagrams, port mappings, and asset management tagging records.'
+            stage: 'Support',
+            title: 'Handover and support',
+            description: 'We walk you through the setup, share documentation and answer follow-up questions.'
           }
-],
+        ],
         faqs: [
           {
             question: 'Will you document installed assets in our asset database?',
