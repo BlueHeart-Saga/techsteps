@@ -117,7 +117,7 @@ const faqSchema = {
             href={`/request-a-quote?service=${service.slug}`}
             class="inline-flex items-center justify-center h-12 px-7 rounded-[12px] bg-[#07572F] hover:bg-[#054324] text-white font-sans text-[15px] font-semibold tracking-tight transition-all duration-150 shadow-md hover:shadow-lg"
           >
-            Request a Quote for {service.name} &rarr;
+            {service.ctaButtonText || `Request a Quote for ${service.name}`} &rarr;
           </a>
           <a
             href="tel:+441784640216"
@@ -161,7 +161,7 @@ const faqSchema = {
           <div class="rounded-[20px] bg-white border border-slate-200/80 p-6 sm:p-8 shadow-xs">
             <div class="flex items-center gap-2 mb-6">
               <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-800 flex items-center justify-center text-sm font-bold">⚙</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Core Capabilities</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">{service.featuresHeading || 'Core Capabilities'}</h2>
             </div>
 
             <ul class="space-y-4">
@@ -201,7 +201,9 @@ const faqSchema = {
   <ServiceScenarios
     serviceName={service.name}
     categoryName={service.category}
+    eyebrow={service.scenariosEyebrow}
     heading={service.scenariosHeading || `When ${service.name} Makes a Difference`}
+    footerLabel={service.scenariosFooterLabel}
     scenarios={service.scenarios}
   />
 
@@ -213,7 +215,7 @@ const faqSchema = {
     <Container>
       <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
         <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-2 font-mono">
-          ACCREDITED UK INFRASTRUCTURE
+          {service.standardsEyebrow || "ACCREDITED UK INFRASTRUCTURE"}
         </span>
         <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight font-display">
           {service.standardsHeading || "Enterprise SLA Guarantees & Operational Standards"}
@@ -327,6 +329,7 @@ const faqSchema = {
       serviceName={service.name}
       eyebrow={service.scopeEyebrow}
       heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
+      footerText={service.scopeFooterText}
       scopeItems={service.scopeItems}
     />
   )}

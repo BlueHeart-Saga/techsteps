@@ -22,19 +22,25 @@ export interface ITSubService {
   faqSubtitle?: string;
   shortDescription: string;
   longDescription: string;
+  ctaButtonText?: string;
   benefits: string[];
+  featuresHeading?: string;
   features: string[];
   sla: string;
   customRoute?: string; // If reusing an existing page
   faqs: { question: string; answer: string }[];
+  scenariosEyebrow?: string;
   scenariosHeading?: string;
+  scenariosFooterLabel?: string;
   scenarios?: ITScenario[];
   scopeEyebrow?: string;
   scopeHeading?: string;
+  scopeFooterText?: string;
   scopeItems?: ITScopeItem[];
   workflowEyebrow?: string;
   workflowHeading?: string;
   workflowSteps?: { step: number; title: string; description: string }[];
+  standardsEyebrow?: string;
   standardsHeading?: string;
   standards?: { title: string; description: string; badge?: string }[];
 }
@@ -1233,67 +1239,141 @@ export const itSupportCategories: ITCategory[] = [
         ]
       },
       {
-        slug: 'hardware-repair',
-        name: 'Hardware Repair',
+        slug: 'hardware-repair-services',
+        metaTitle: 'Hardware Repair Services UK | TechSteps',
+        metaDescription: 'TechSteps offers hardware repair services in the UK for business laptops, servers and ports. Request your repair quote today.',
+        keywords: [
+          'hardware repair services UK',
+          'Hardware Repair Services UK',
+          'Business Hardware Repair UK',
+          'Laptop Repair Services UK',
+          'Server Hardware Repair UK',
+          'Motherboard Repair UK',
+          'Component Level Repair UK',
+          'IT Equipment Repair UK'
+        ],
+        name: 'Hardware Repair Services UK',
         category: 'Hardware Support',
         categorySlug: 'hardware-support',
-        shortDescription: 'Component-level repairs, motherboard fixes, screen swaps, and power circuit remediation.',
-        longDescription: 'Before writing off expensive equipment, let our certified bench technicians diagnose and repair the fault. From liquid damage ultrasonic cleaning and surface-mount capacitor replacements to hinge repairs and keyboard swaps, we restore business hardware cost-effectively.',
+        shortDescription: 'Professional component-level repairs, motherboard fixes, screen swaps, and power circuit remediation for UK businesses.',
+        longDescription: 'Before you replace costly equipment, our bench technicians examine it and trace the fault. From ultrasonic liquid damage cleaning and capacitor replacement to hinge and keyboard repairs, we repair business devices step by step.',
+        ctaButtonText: 'Get a Hardware Repair Quote',
         benefits: [
-          'Up to 70% cheaper than buying brand-new replacements',
-          'Certified ESD-safe electronics workshop in the UK',
-          'Genuine OEM replacement components with 12-month warranty',
-          'Aligned with circular economy and Scope 3 carbon reduction goals'
+          'We assess repair options before replacement',
+          'Repairs handled in our UK electronics workshop',
+          'We fit genuine OEM replacement parts',
+          'Repairing devices extends their life and reduces waste'
         ],
+        featuresHeading: 'Core Repair Capabilities',
         features: [
-          'Component-level board diagnostics and power rail repair',
-          'Precision cracked screen and digitizer replacements',
-          'Keyboard, trackpad, and chassis hinge rebuilding',
-          'Internal fan cleaning, bearing re-lubrication, and thermal pad repasting'
+          'Component-level motherboard and power rail repair',
+          'Precision screen and digitiser replacement',
+          'Keyboard, trackpad and hinge rebuilding',
+          'Internal fan cleaning, bearing lubrication and thermal repasting'
         ],
         sla: '24-to-48 hour workshop turnaround',
-                scenariosHeading: 'When Hardware Repair Makes a Difference',
+        scenariosEyebrow: 'Real Business Scenarios',
+        scenariosHeading: 'When UK Hardware Repair Matters',
+        scenariosFooterLabel: 'Our Approach',
         scenarios: [
           {
-                    number: '01',
-                    title: 'Mission-critical server power supply unit (PSU) redundancy failure',
-                    description: 'Hot-swapping redundant power supplies, verifying circuit loads, and testing voltage rails without taking server offline.'
+            number: '01',
+            title: 'Critical server power supply (PSU) redundancy failure',
+            description: 'We hot-swap the redundant power supply, check circuit loads and test each voltage rail.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '02',
-                    title: 'RAID array degraded with failed enterprise SAS hard drives',
-                    description: 'Hot-swapping failed drives, monitoring RAID rebuild progress, and validating volume parity without data loss.'
+            number: '02',
+            title: 'Degraded RAID array with failed enterprise SAS drives',
+            description: 'We hot-swap failed drives, monitor the RAID rebuild and then check volume parity.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '03',
-                    title: 'Laptop motherboard power rail short circuit or blown capacitor',
-                    description: 'Board-level micro-soldering, SMD component replacement, and power IC testing to avoid costly full motherboard replacement.'
+            number: '03',
+            title: 'Laptop motherboard short circuit or blown capacitor',
+            description: 'We trace the short, micro-solder the board, replace SMD components and test power ICs.',
+            impact: 'Hands-On Engineering'
           },
           {
-                    number: '04',
-                    title: 'Damaged USB-C charging ports or ethernet socket pins',
-                    description: 'Surface-mount connector re-soldering, track repair, and structural anchoring to restore robust physical connectivity.'
+            number: '04',
+            title: 'Damaged USB-C charging ports or Ethernet sockets',
+            description: 'We re-solder surface-mount connectors, repair damaged tracks, anchor each port and test connectivity.',
+            impact: 'Hands-On Engineering'
           }
-],
-        scopeHeading: "Know What's Covered Before Work Begins",
+        ],
+        standardsEyebrow: 'Our Service Approach',
+        standardsHeading: 'How We Support Your Repairs',
+        standards: [
+          {
+            title: 'Support and Escalation',
+            description: 'Our Tier-2 engineers take in your issue, review the details and pass complex faults to senior infrastructure specialists.',
+            badge: 'Engineer-Led Intake'
+          },
+          {
+            title: 'On-Site Engineering',
+            description: 'Our field engineers travel from regional UK hubs, bringing diagnostic tools, loan devices and replacement parts.',
+            badge: 'Field Support'
+          },
+          {
+            title: 'Secure Data Handling',
+            description: 'We work through AES 256-bit encrypted connections and record activity in audit logs to handle your information carefully.',
+            badge: 'Encrypted Access'
+          },
+          {
+            title: 'Transparent Governance',
+            description: 'We share ticket updates as work moves forward, with Technical Account Managers coordinating your support and communication.',
+            badge: 'Regular Updates'
+          }
+        ],
+        workflowEyebrow: 'Repair Workflow',
+        workflowHeading: 'Our Hardware Repair Process',
+        workflowSteps: [
+          {
+            step: 1,
+            title: 'Rapid Triage',
+            description: 'You log a ticket by portal, phone or automated alert for review.'
+          },
+          {
+            step: 2,
+            title: 'Fault Diagnosis',
+            description: 'Our engineers investigate root causes through secure remote sessions or site visits.'
+          },
+          {
+            step: 3,
+            title: 'Repair Work',
+            description: 'We apply tested settings, replacement parts, firmware updates or patches.'
+          },
+          {
+            step: 4,
+            title: 'Testing and Sign-Off',
+            description: 'We check results with users, review telemetry and document the work.'
+          }
+        ],
+        scopeEyebrow: 'Our Repair Stages',
+        scopeHeading: 'How Your Repair Progresses',
+        scopeFooterText: 'How We Work',
         scopeItems: [
           {
-                    title: 'Diagnostic triage & component sourcing',
-                    description: 'Identify fault down to component level and obtain client approval before proceeding with hardware work.'
+            stage: 'Pre-work',
+            title: 'Fault diagnosis and parts sourcing',
+            description: 'We trace the fault to component level, source parts and ask for your approval first.'
           },
           {
-                    title: 'Certified static-safe repair',
-                    description: 'Execute repair under strict ESD protocols using precision soldering stations and genuine replacement parts.'
+            stage: 'Active',
+            title: 'ESD-safe repair',
+            description: 'Our technicians follow ESD procedures, using precision soldering stations and genuine replacement parts.'
           },
           {
-                    title: 'Extended load & temperature testing',
-                    description: 'Subject repaired hardware to full thermal load tests to verify stability under demanding operational conditions.'
+            stage: 'Post-work',
+            title: 'Load and temperature testing',
+            description: 'We run thermal load tests on repaired hardware to check how it behaves under demand.'
           },
           {
-                    title: 'Repair certification & warranty',
-                    description: 'Issue detailed repair certificate specifying parts replaced with 90-day comprehensive repair warranty.'
+            stage: 'Support',
+            title: 'Handover and support',
+            description: 'We return your device, explain the parts replaced and answer your follow-up questions.'
           }
-],
+        ],
         faqs: [
           {
             question: 'Do repairs come with a warranty?',

@@ -47,6 +47,7 @@ export default defineConfig({
     '/it-support/printer-scanner-support': '/it-support/printer-support-services',
     '/it-support/desktop-laptop-support': '/it-support/laptop-support',
     '/it-support/laptop-support-services': '/it-support/laptop-support',
+    '/it-support/hardware-repair': '/it-support/hardware-repair-services',
   },
 
   prefetch: {
