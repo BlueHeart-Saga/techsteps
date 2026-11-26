@@ -633,10 +633,8 @@ class InsightsApiService {
           case "embed":
             return data.url || "";
           case "document": {
-            const docName = data.title || data.filename || "Technical Document.pdf";
-            const docFile = data.file_id || data.url;
-            const docUrl = this.getDocumentUrl(docFile, data.url, true, docName);
-            return docUrl ? `[📁 Download ${docName}](${docUrl})` : "";
+            // Suppress duplicate raw text link in article body since the official DocumentReaderCard is rendered in the attachments section
+            return "";
           }
           default:
             return val;

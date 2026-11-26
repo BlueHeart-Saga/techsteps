@@ -557,6 +557,7 @@ const server = http.createServer((req, res) => {
           // Forward Range header if present for smooth PDF paging in iframe
           const upstreamHeaders = {
             'User-Agent': 'TechSteps-Doc-Proxy/1.0',
+            'Accept-Encoding': 'identity',
           };
           if (req.headers['range']) {
             upstreamHeaders['Range'] = req.headers['range'];
@@ -579,24 +580,19 @@ const server = http.createServer((req, res) => {
             return;
           }
 
+          const arrayBuffer = await upstreamRes.arrayBuffer();
+          const buffer = Buffer.from(arrayBuffer);
+
           const responseHeaders = {
             ...CORS_HEADERS,
             'Content-Type': upstreamRes.headers.get('content-type') || 'application/pdf',
+            'Content-Length': buffer.length,
             'Accept-Ranges': 'bytes',
             'Cache-Control': 'public, max-age=86400, s-maxage=86400',
             // "attachment" = Forces direct file download dialog
             // "inline"     = Streams directly into modal reader iframe
             'Content-Disposition': `${isDownload ? 'attachment' : 'inline'}; filename="${cleanDisplayName}"`,
           };
-
-          const contentLength = upstreamRes.headers.get('content-length');
-          if (contentLength) {
-            responseHeaders['Content-Length'] = contentLength;
-          }
-          const contentRange = upstreamRes.headers.get('content-range');
-          if (contentRange) {
-            responseHeaders['Content-Range'] = contentRange;
-          }
 
           res.writeHead(upstreamRes.status, responseHeaders);
 
@@ -605,13 +601,7 @@ const server = http.createServer((req, res) => {
             return;
           }
 
-          if (upstreamRes.body) {
-            const { Readable } = require('stream');
-            Readable.fromWeb(upstreamRes.body).pipe(res);
-          } else {
-            const arrayBuffer = await upstreamRes.arrayBuffer();
-            res.end(Buffer.from(arrayBuffer));
-          }
+          res.end(buffer);
         } catch (error) {
           console.error('[DocumentProxy] Error:', error);
           if (!res.headersSent) {
