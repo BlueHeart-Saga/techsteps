@@ -16,7 +16,7 @@ let siteStructure: any[] = [];
 
 try {
   const [postsRes, structureRes] = await Promise.all([
-    insightsApi.getAllPosts(100),
+    insightsApi.getAllPosts(),
     insightsApi.getFullSiteStructure(),
   ]);
   apiPosts = (postsRes || []).filter(isPublishedPost);

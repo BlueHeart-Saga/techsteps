@@ -69,6 +69,8 @@ export const CATEGORY_HERO_IMAGES: Record<string, string> = {
   'resources': '/images/about/inshits/10_Research_Resources.png',
   'posters': '/images/about/inshits/10_Research_Resources.png',
   'whitepapers': '/images/about/inshits/10_Research_Resources.png',
+  'brochure': '/images/about/inshits/10_Research_Resources.png',
+  'brochures': '/images/about/inshits/10_Research_Resources.png',
   'general': '/images/about/inshits/general.png', // <-- Puthu image
   'uncategorized': '/images/about/inshits/general.png', // <-- Puthu image
 };
@@ -129,6 +131,8 @@ export const CATEGORY_ARCHIVE_HERO_IMAGES: Record<string, string> = {
   'resources': '/images/about/inshits/blog hero.png',
   'posters': '/images/about/inshits/Posters.webp',
   'whitepapers': '/images/about/inshits/blog hero.png',
+  'brochure': '/images/about/inshits/blog hero.png',
+  'brochures': '/images/about/inshits/blog hero.png',
   'general': '/images/about/inshits/general (1).webp',
   'uncategorized': '/images/about/inshits/general (1).webp',
 };
@@ -151,6 +155,9 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   'community': 'Social value contributions, community recycling partnerships, and digital inclusion initiatives.',
   'company-announcements': 'Official statements, partnership declarations, service launches, and facility expansion updates.',
   'posters': 'Visual reference frameworks, security hygiene checklists, and IT disposal compliance posters.',
+  'brochure': 'Service overviews, certified ITAD brochures, and technical capability briefs across sectors.',
+  'brochures': 'Service overviews, certified ITAD brochures, and technical capability briefs across sectors.',
+  'whitepapers': 'In-depth whitepapers covering compliance frameworks, circular IT lifecycle, and data sanitisation.',
   'general': 'Foundational perspectives and operational guidance across the secure technology lifecycle.',
 };
 

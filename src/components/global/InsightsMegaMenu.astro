@@ -5,7 +5,7 @@ import { getCategoryDescription, formatCategoryTitle } from '../../lib/insightsC
 let allPosts: Post[] = [];
 
 try {
-  const postsRes = await insightsApi.getAllPosts(100);
+  const postsRes = await insightsApi.getAllPosts();
   allPosts = (postsRes || []).filter(isPublishedPost);
 } catch (e) {
   console.error('Failed to load insights for megamenu:', e);

@@ -350,34 +350,84 @@ class InsightsApiService {
     }
   }
 
-  async getAllPosts(limit = 100, options: { includeDetails?: boolean } = {}): Promise<TransformedPost[]> {
-    try {
-      const pageSize = 50; // Azure backend strictly enforces limit <= 50
-      let allItems: any[] = [];
+  /**
+   * Fetches published content across pages of size <= 50 (MediaHub API cap).
+   * When limit is omitted, null, <= 0, or Infinity, fetches all available posts.
+   */
+  private async fetchPaginatedContent(
+    params: { section_slug?: string; category_slug?: string; limit?: number | null } = {}
+  ): Promise<any[]> {
+    const pageSize = 50; // Azure backend strictly enforces limit <= 50
+    const { limit, section_slug, category_slug } = params;
+    const hasExplicitLimit = typeof limit === "number" && Number.isFinite(limit) && limit > 0;
+    const firstPageLimit = hasExplicitLimit ? Math.min(limit, pageSize) : pageSize;
 
-      if (limit <= pageSize) {
-        const res = await this.getContent({ skip: 0, limit });
-        allItems = (res?.items || []).filter(isPublishedPost);
-      } else {
-        // Parallel page fetch for ultra-fast performance (300ms total)
-        const pagesToFetch = Math.ceil(limit / pageSize);
-        const pagePromises = [];
-        for (let i = 0; i < pagesToFetch; i++) {
-          pagePromises.push(this.getContent({ skip: i * pageSize, limit: pageSize }));
-        }
-        const results = await Promise.all(pagePromises);
-        for (const res of results) {
-          if (res?.items) {
-            allItems.push(...res.items.filter(isPublishedPost));
-          }
+    const firstRes = await this.getContent({
+      skip: 0,
+      limit: firstPageLimit,
+      ...(section_slug && { section_slug }),
+      ...(category_slug && { category_slug }),
+    });
+    if (!firstRes) return [];
+
+    const firstItems = Array.isArray(firstRes.items) ? firstRes.items : [];
+    const totalFromApi =
+      typeof firstRes.total === "number" && firstRes.total >= firstItems.length
+        ? firstRes.total
+        : firstItems.length;
+    const targetTotal = hasExplicitLimit ? Math.min(limit, totalFromApi) : totalFromApi;
+
+    const rawItems: any[] = [...firstItems];
+
+    if (targetTotal > firstPageLimit) {
+      const pagesToFetch = Math.ceil(targetTotal / pageSize);
+      const pagePromises = [];
+      for (let i = 1; i < pagesToFetch; i++) {
+        pagePromises.push(
+          this.getContent({
+            skip: i * pageSize,
+            limit: pageSize,
+            ...(section_slug && { section_slug }),
+            ...(category_slug && { category_slug }),
+          })
+        );
+      }
+      const results = await Promise.all(pagePromises);
+      for (const res of results) {
+        if (Array.isArray(res?.items)) {
+          rawItems.push(...res.items);
         }
       }
+    }
 
-      const allPosts = allItems.map((item: any) => this.transformContent(item));
+    const seenIds = new Set<string>();
+    const uniquePublished: any[] = [];
+    for (const item of rawItems) {
+      if (!isPublishedPost(item)) continue;
+      const itemId = item.id ? String(item.id) : "";
+      if (itemId) {
+        if (seenIds.has(itemId)) continue;
+        seenIds.add(itemId);
+      }
+      uniquePublished.push(item);
+    }
 
-      const sortedPosts = allPosts
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+    uniquePublished.sort((a, b) => {
+      const timeA = new Date(a.published_at || a.created_at || 0).getTime() || 0;
+      const timeB = new Date(b.published_at || b.created_at || 0).getTime() || 0;
+      return timeB - timeA;
+    });
+
+    return hasExplicitLimit ? uniquePublished.slice(0, limit) : uniquePublished;
+  }
+
+  async getAllPosts(
+    limit?: number | null,
+    options: { includeDetails?: boolean } = {}
+  ): Promise<TransformedPost[]> {
+    try {
+      const allItems = await this.fetchPaginatedContent({ limit });
+      const sortedPosts = allItems.map((item: any) => this.transformContent(item));
 
       if (options.includeDetails) {
         // Concurrency-controlled details fetch (batches of 10)
@@ -403,18 +453,10 @@ class InsightsApiService {
     }
   }
 
-  async getSectionPosts(sectionSlug: string, limit = 100): Promise<TransformedPost[]> {
+  async getSectionPosts(sectionSlug: string, limit?: number | null): Promise<TransformedPost[]> {
     try {
-      const response = await this.getContent({ section_slug: sectionSlug, limit });
-      if (!response || !response.items) return [];
-
-      const validItems = response.items.filter(isPublishedPost);
-      const posts: TransformedPost[] = validItems.map((item: any) =>
-        this.transformContent(item, { slug: sectionSlug })
-      );
-      return posts
-        .sort((a: TransformedPost, b: TransformedPost) => new Date(b.date).getTime() - new Date(a.date).getTime())
-        .slice(0, limit);
+      const validItems = await this.fetchPaginatedContent({ section_slug: sectionSlug, limit });
+      return validItems.map((item: any) => this.transformContent(item, { slug: sectionSlug }));
     } catch (err) {
       console.error(`Error fetching section posts for ${sectionSlug}:`, err);
       return [];

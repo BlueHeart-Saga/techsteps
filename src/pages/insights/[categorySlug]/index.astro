@@ -21,7 +21,7 @@ export async function getStaticPaths() {
   try {
     const [structureRes, postsRes] = await Promise.all([
       insightsApi.getFullSiteStructure(),
-      insightsApi.getAllPosts(100),
+      insightsApi.getAllPosts(),
     ]);
     siteStructure = structureRes || [];
     allPosts = (postsRes || []).filter(isPublishedPost);

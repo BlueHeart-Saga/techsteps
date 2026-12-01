@@ -182,6 +182,8 @@ export default defineConfig({
 
           const validInsightCategories = new Set([
             'blogs',
+            'brochure',
+            'whitepapers',
             'community',
             'awards-milestones',
             'company-announcements',

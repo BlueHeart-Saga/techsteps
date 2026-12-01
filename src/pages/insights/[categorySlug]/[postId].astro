@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 
   try {
     // Fetch all posts with full block content for static generation
-    const res = await insightsApi.getAllPosts(100, { includeDetails: true });
+    const res = await insightsApi.getAllPosts(undefined, { includeDetails: true });
     allPosts = (res || []).filter(isPublishedPost);
   } catch (err) {
     console.error('Error fetching posts for getStaticPaths:', err);
