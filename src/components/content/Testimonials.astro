@@ -25,7 +25,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't1',
     quote: 'Pulled substantial value while ensuring secure data destruction. A professional and reliable service from start to finish.',
-    author: 'Rachel Adams',
+    author: 'Grace Mitchell',
     role: 'Operations Director',
     company: 'Enterprise Technology Corp',
     industry: 'Technology',
@@ -35,7 +35,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't2',
     quote: 'Impressed by the security rigor, speed, and attention to detail. Techsteps transformed our IT lifecycle process.',
-    author: 'David Miller',
+    author: 'Oliver Harrison',
     role: 'Head of IT',
     company: 'Defence Prime Contractor',
     industry: 'Defence',
@@ -45,7 +45,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't3',
     quote: 'A seamless experience from start to finish. Flexible, reliable and great value. Highly recommended.',
-    author: 'Sarah Jenkins',
+    author: 'Victoria Collins',
     role: 'Facilities Manager',
     company: 'NHS Foundation Trust',
     industry: 'Healthcare',
@@ -55,7 +55,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't4',
     quote: 'Reliable and trustworthy. Handled our weekend trading floor relocation and server migration with complete security and zero downtime.',
-    author: 'James Roberts',
+    author: 'George Richardson',
     role: 'Chief Technology Officer',
     company: 'Tier 1 Investment Bank',
     industry: 'Financial Services',
@@ -65,7 +65,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't5',
     quote: 'Exceeded all GGC zero-landfill mandates while delivering defensible Scope 3 carbon compliance and certified destruction.',
-    author: 'Eleanor Vance',
+    author: 'Benjamin Clarke',
     role: 'Governance & Information Director',
     company: 'Central Government Agency',
     industry: 'Central Government',
@@ -75,7 +75,7 @@ const fallbackTestimonials: TestimonialItem[] = [
   {
     id: 't6',
     quote: 'Digitized 80 years of irreplaceable historical research archives with 100% precision, full indexation, and legal admissibility.',
-    author: 'Prof. Marcus Thorne',
+    author: 'Daniel Whitaker',
     role: 'Dean of Research Operations',
     company: 'Russell Group University',
     industry: 'Education & Research',
@@ -85,12 +85,12 @@ const fallbackTestimonials: TestimonialItem[] = [
 ];
 
 const distinctAvatars: Record<string, string> = {
-  'Rachel Adams': '/images/testimonials/avatar-6.jpg',
-  'David Miller': '/images/testimonials/avatar-1.jpg',
-  'Sarah Jenkins': '/images/testimonials/avatar-2.jpg',
-  'James Roberts': '/images/testimonials/avatar-3.jpg',
-  'Eleanor Vance': '/images/testimonials/avatar-4.jpg',
-  'Prof. Marcus Thorne': '/images/testimonials/avatar-5.jpg',
+  'Grace Mitchell': '/images/testimonials/avatar-6.jpg',
+  'Oliver Harrison': '/images/testimonials/avatar-1.jpg',
+  'Victoria Collins': '/images/testimonials/avatar-2.jpg',
+  'George Richardson': '/images/testimonials/avatar-3.jpg',
+  'Benjamin Clarke': '/images/testimonials/avatar-4.jpg',
+  'Daniel Whitaker': '/images/testimonials/avatar-5.jpg',
 };
 
 const rawSourceList: TestimonialItem[] = (customTestimonials && customTestimonials.length > 0)
@@ -99,18 +99,18 @@ const rawSourceList: TestimonialItem[] = (customTestimonials && customTestimonia
     ? sanityTestimonials
     : fallbackTestimonials;
 
-// Prioritize the exact 3 cards shown in the user's reference mockup: Rachel Adams, David Miller, Sarah Jenkins
-const priorityAuthors = ['Rachel Adams', 'David Miller', 'Sarah Jenkins'];
+// Prioritize the exact 3 cards shown in the user's reference mockup: Grace Mitchell, Oliver Harrison, Victoria Collins
+const priorityAuthors = ['Grace Mitchell', 'Oliver Harrison', 'Victoria Collins'];
 const mockOverrides: Record<string, Partial<TestimonialItem>> = {
-  'Rachel Adams': {
+  'Grace Mitchell': {
     role: 'Operations Director',
     quote: 'Pulled substantial value while ensuring secure data destruction. A professional and reliable service from start to finish.',
   },
-  'David Miller': {
+  'Oliver Harrison': {
     role: 'Head of IT',
     quote: 'Impressed by the security rigor, speed, and attention to detail. Techsteps transformed our IT lifecycle process.',
   },
-  'Sarah Jenkins': {
+  'Victoria Collins': {
     role: 'Facilities Manager',
     quote: 'A seamless experience from start to finish. Flexible, reliable and great value. Highly recommended.',
   },

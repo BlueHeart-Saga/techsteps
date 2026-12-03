@@ -211,7 +211,40 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                       ))}
                     </div>
                   )}
-                  {sec.listItems && sec.listItems.length > 0 && (
+                  {activeSlug === 'privacy-policy' && sec.heading.includes('Your Statutory Rights Under UK GDPR') ? (
+                    <ul class="list-disc pl-5 space-y-2 text-black">
+                      <li>
+                        <strong>Right of Access:</strong> You can ask us to confirm whether we hold personal data about you and to provide a copy, along with details of why we use it, who we share it with and how long we keep it. This includes records linked to your collections and recycling services.
+                      </li>
+                      <li>
+                        <strong>Right to Rectification:</strong> If any of your details are inaccurate or incomplete, such as a wrong collection address or contact number, you can ask us to correct them promptly.
+                      </li>
+                      <li>
+                        <strong>Right to Erasure:</strong> You can ask us to delete your personal data where it is no longer needed, where you withdraw consent, or where we have no overriding reason to keep it. We may need to retain certain records, such as waste transfer notes and data erasure certificates, where the law requires it.
+                      </li>
+                      <li>
+                        <strong>Right to Restrict Processing:</strong> In certain situations, for example while we check the accuracy of your data or review an objection, you can ask us to pause the way we use your information while still keeping it safely stored.
+                      </li>
+                      <li>
+                        <strong>Right to Data Portability:</strong> Where we process your data by consent or contract using automated means, you can ask for it in a structured, commonly used and machine-readable format, or ask us to pass it to another provider where this is technically feasible.
+                      </li>
+                      <li>
+                        <strong>Right to Object:</strong> You can object to processing based on our legitimate interests, or to direct marketing at any time. We will stop unless we can demonstrate compelling grounds that override your interests, or the processing is needed for legal claims.
+                      </li>
+                    </ul>
+                  ) : activeSlug === 'privacy-policy' && sec.heading.includes('Lawful Bases for Processing Under UK GDPR') ? (
+                    <ul class="list-disc pl-5 space-y-2 text-black">
+                      <li>
+                        <strong>Contract:</strong> When you book a collection, request secure data destruction or arrange an IT asset recovery service, we process the details needed to deliver it, such as your contact information, collection address and a record of the equipment you hand over.
+                      </li>
+                      <li>
+                        <strong>Legal Obligation:</strong> We keep records required by waste, environmental and financial regulations, including waste transfer notes and certificates of data erasure, and share them with regulators when the law requires it.
+                      </li>
+                      <li>
+                        <strong>Legitimate Interests:</strong> We process limited information where it is necessary for genuine business needs, such as securing our facilities, preventing fraud, improving our services and answering enquiries, always balanced against your rights and freedoms.
+                      </li>
+                    </ul>
+                  ) : sec.listItems && sec.listItems.length > 0 && (
                     <ul class="list-disc pl-5 space-y-2 text-black">
                       {sec.listItems.map((li) => (
                         <li>{li}</li>

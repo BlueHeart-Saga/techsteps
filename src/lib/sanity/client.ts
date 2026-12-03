@@ -1776,12 +1776,21 @@ export async function getRequestCollectionPage(): Promise<RequestCollectionPageD
 }
 
 const DEFAULT_TESTIMONIAL_AVATARS: Record<string, string> = {
-  'David Miller': '/images/testimonials/avatar-1.jpg',
-  'Sarah Jenkins': '/images/testimonials/avatar-2.jpg',
-  'James Roberts': '/images/testimonials/avatar-3.jpg',
-  'Eleanor Vance': '/images/testimonials/avatar-4.jpg',
-  'Prof. Marcus Thorne': '/images/testimonials/avatar-5.jpg',
-  'Rachel Adams': '/images/testimonials/avatar-6.jpg',
+  'Oliver Harrison': '/images/testimonials/avatar-1.jpg',
+  'Victoria Collins': '/images/testimonials/avatar-2.jpg',
+  'George Richardson': '/images/testimonials/avatar-3.jpg',
+  'Benjamin Clarke': '/images/testimonials/avatar-4.jpg',
+  'Daniel Whitaker': '/images/testimonials/avatar-5.jpg',
+  'Grace Mitchell': '/images/testimonials/avatar-6.jpg',
+};
+
+const TESTIMONIAL_AUTHOR_RENAMES: Record<string, string> = {
+  'Rachel Adams': 'Grace Mitchell',
+  'David Miller': 'Oliver Harrison',
+  'Sarah Jenkins': 'Victoria Collins',
+  'James Roberts': 'George Richardson',
+  'Eleanor Vance': 'Benjamin Clarke',
+  'Prof. Marcus Thorne': 'Daniel Whitaker',
 };
 
 export async function getTestimonials(): Promise<TestimonialItem[]> {
@@ -1803,7 +1812,8 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
       if (data && data.length > 0) {
         const seenAvatars = new Set<string>();
         return data.map((item: any, index: number) => {
-          const fallback = DEFAULT_TESTIMONIAL_AVATARS[item.author] || `/images/testimonials/avatar-${(index % 6) + 1}.jpg`;
+          const author = TESTIMONIAL_AUTHOR_RENAMES[item.author] || item.author;
+          const fallback = DEFAULT_TESTIMONIAL_AVATARS[author] || `/images/testimonials/avatar-${(index % 6) + 1}.jpg`;
           let avatar = item.avatar || fallback;
           // Guard against duplicated avatar values so all 6 testimonials have distinct images
           if (seenAvatars.has(avatar)) {
@@ -1812,6 +1822,7 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
           seenAvatars.add(avatar);
           return {
             ...item,
+            author,
             avatar,
           };
         });

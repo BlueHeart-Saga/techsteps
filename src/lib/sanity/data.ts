@@ -3178,24 +3178,24 @@ export const defaultInvestorsPage: InvestorsPageData = {
   strategicPillars: [
     {
       number: '01',
-      title: 'Market Leader',
+      title: 'Secure Data Destruction',
       headline: 'Defensible Market Moats & Trusted Brand Positioning',
-      desc: 'Techsteps plc leads its markets, serving public & private sectors with essential services.',
-      detail: 'From high-density document archival to ADISA-accredited IT asset disposition, our compliance credentials (ISO 27001, BS EN 15713, DIN 66399) create deep operational barriers against low-end freight commoditisation.',
+      desc: 'Every device is wiped or destroyed so your information never leaves your control.',
+      detail: 'From laptops and servers to hard drives and mobile devices, each asset is tracked from collection to final processing. Certified data erasure and physical shredding, backed by a documented chain of custody and audit certificates, give you full confidence that sensitive data stays protected.',
     },
     {
       number: '02',
-      title: 'Predictable Income',
+      title: 'Value Recovery',
       headline: 'Contracted Recurring Revenues & Robust Free Cash Flow',
-      desc: 'Our income is predictable, recurring, and generates strong cashflows.',
-      detail: 'Long-term enterprise contracts spanning scheduled office shredding consoles, rotational archive vaults, and continuous IT hardware refresh programs deliver high client retention rates and resilient operating cash generation.',
+      desc: 'Working equipment gets a second life, turning old assets into returns.',
+      detail: 'Devices that still perform well are tested, refurbished and resold or redeployed, recovering value that would otherwise be lost. This extends product lifespans, reduces the cost of IT refresh cycles and makes quality technology accessible to more users.',
     },
     {
       number: '03',
-      title: 'Sustainable Growth',
+      title: 'Responsible Recycling',
       headline: 'Margin Enhancement, Circular Economics & ESG Leadership',
-      desc: 'Our strategy focuses on margin enhancement, organic growth, and sustainability.',
-      detail: 'Disciplined organic scaling paired with secondary hardware remarketing delivers high-margin value recovery. Decommissioned assets are restored to productive enterprise cycles or refined into certified clean raw materials.',
+      desc: 'Nothing goes to landfill, and every material is handled with care.',
+      detail: 'Equipment that cannot be reused is dismantled and separated into metals, plastics and circuit boards, then sent for certified processing. Hazardous components are managed safely, valuable materials re-enter the supply chain, and the environmental impact of electronic waste is significantly reduced.',
     },
   ],
   investmentCase: {
@@ -3274,7 +3274,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't1',
     quote: 'Impressed by the security rigor, speed, and attention to detail from day one. TechSteps transformed our lifecycle compliance.',
-    author: 'David Miller',
+    author: 'Oliver Harrison',
     role: 'Head of Infrastructure Security',
     company: 'Defence Prime Contractor',
     industry: 'Defence',
@@ -3285,7 +3285,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't2',
     quote: 'A seamless experience from start to finish. Freed 4,000 sq ft of hospital ward space with zero data risk!',
-    author: 'Sarah Jenkins',
+    author: 'Victoria Collins',
     role: 'Director of Health Records',
     company: 'NHS Foundation Trust',
     industry: 'Healthcare',
@@ -3296,7 +3296,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't3',
     quote: 'Reliable and trustworthy. Handled our weekend trading floor migration with complete security and zero downtime!',
-    author: 'James Roberts',
+    author: 'George Richardson',
     role: 'Chief Technology Officer',
     company: 'Tier 1 Investment Bank',
     industry: 'Financial Services',
@@ -3307,7 +3307,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't4',
     quote: 'Exceeded all GGC zero-landfill mandates while delivering defensible Scope 3 carbon compliance reporting.',
-    author: 'Eleanor Vance',
+    author: 'Benjamin Clarke',
     role: 'Governance & Information Director',
     company: 'Central Government Agency',
     industry: 'Central Government',
@@ -3318,7 +3318,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't5',
     quote: 'Digitized 80 years of irreplaceable historical research archives with 100% precision and legal compliance.',
-    author: 'Prof. Marcus Thorne',
+    author: 'Daniel Whitaker',
     role: 'Dean of Research Operations',
     company: 'Russell Group University',
     industry: 'Education & Research',
@@ -3329,7 +3329,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: 't6',
     quote: 'Unlocked substantial rebate value from our retired enterprise server fleet with certified NIST 800-88 erasure.',
-    author: 'Rachel Adams',
+    author: 'Grace Mitchell',
     role: 'Global Head of ESG & Sustainability',
     company: 'Enterprise Technology Corp',
     industry: 'Technology',
