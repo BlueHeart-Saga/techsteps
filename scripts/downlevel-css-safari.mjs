@@ -58,25 +58,74 @@ export function unwrapLayers(css) {
 }
 
 /**
+ * Unwraps Tailwind v4's legacy `@supports (((-webkit-hyphens:none))...)` property
+ * fallback block so universal `--tw-*` defaults (such as `--tw-gradient-from-position: 0%`)
+ * apply in ALL browsers (Chrome, Edge, Firefox, and Safari) once `@property` is stripped.
+ */
+export function unwrapTailwindPropertyFallback(css) {
+  let result = '';
+  let i = 0;
+  while (i < css.length) {
+    const idx = css.indexOf('@supports', i);
+    if (idx === -1) {
+      result += css.slice(i);
+      break;
+    }
+
+    const openBrace = css.indexOf('{', idx);
+    if (openBrace === -1) {
+      result += css.slice(i);
+      break;
+    }
+
+    const condition = css.slice(idx, openBrace);
+    if (condition.includes('-webkit-hyphens') && condition.includes('-moz-orient')) {
+      result += css.slice(i, idx);
+      let depth = 1;
+      let j = openBrace + 1;
+      while (j < css.length && depth > 0) {
+        if (css[j] === '{') depth++;
+        else if (css[j] === '}') depth--;
+        j++;
+      }
+      result += css.slice(openBrace + 1, j - 1);
+      i = j;
+    } else {
+      result += css.slice(i, openBrace + 1);
+      i = openBrace + 1;
+    }
+  }
+  return result;
+}
+
+/**
  * Transforms CSS for comprehensive legacy Safari (Safari 14, 15, 16.0-16.3) compatibility:
- * 1. Strips @property declarations (fatal syntax errors in Safari < 16.4)
- * 2. Unwraps all @layer blocks (fatal syntax errors in Safari < 15.4)
- * 3. Provides vh fallbacks for dvh units (unsupported in Safari < 15.4)
- * 4. Transpiles oklch() colors to universal rgb()/rgba()/hex via LightningCSS
- * 5. Flattens CSS nesting (Safari < 17.2 bugs) and adds -webkit- vendor prefixes
+ * 1. Unwraps Tailwind's @property fallback @supports wrapper so Chrome/Edge/Safari all keep --tw-* defaults
+ * 2. Strips @property declarations (fatal syntax errors in Safari < 16.4)
+ * 3. Unwraps all @layer blocks (fatal syntax errors in Safari < 15.4)
+ * 4. Strips `in oklab` / `in oklch` from gradient interpolation directions for cross-browser compatibility
+ * 5. Provides vh fallbacks for dvh units (unsupported in Safari < 15.4)
+ * 6. Transpiles oklch() colors to universal rgb()/rgba()/hex via LightningCSS
+ * 7. Flattens CSS nesting (Safari < 17.2 bugs) and adds -webkit- vendor prefixes
  */
 export function downlevelCssForSafari(css, filename = 'bundle.css') {
   if (!css || typeof css !== 'string') return css;
 
   let processed = css;
 
-  // 1. Remove @property declarations
+  // 1. Preserve universal --tw-* defaults by unwrapping Tailwind's legacy @supports guard
+  processed = unwrapTailwindPropertyFallback(processed);
+
+  // 2. Remove @property declarations
   processed = processed.replace(/@property\s+[^{]+{[^}]*}/g, '');
 
-  // 2. Unwrap all @layer blocks
+  // 3. Unwrap all @layer blocks
   processed = unwrapLayers(processed);
 
-  // 3. Add vh fallbacks for dvh viewport units (including inside min(), max(), calc())
+  // 4. Remove `in oklab` / `in oklch` gradient color-space modifiers so linear-gradient works in all browsers
+  processed = processed.replace(/(--tw-gradient-position\s*:[^;}]*?)\s+in\s+(?:oklab|oklch)/g, '$1');
+
+  // 5. Add vh fallbacks for dvh viewport units (including inside min(), max(), calc())
   processed = processed.replace(
     /([a-zA-Z\-]+)\s*:\s*([^;}{]*?\b\d+dvh[^;}{]*)/g,
     (match, prop, val) => {
