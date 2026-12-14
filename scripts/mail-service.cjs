@@ -941,7 +941,7 @@ function generateCollectionHtml(data) {
 // =========================================================================
 // EMAIL DISPATCH ORCHESTRATION
 // =========================================================================
-async function sendContactEmail(data) {
+async function sendContactEmail(data, { sendCustomerConfirmation = true } = {}) {
   const config = getSmtpConfig();
   const transporter = createTransporter(config);
 
@@ -1055,7 +1055,7 @@ Techsteps UK
 
   // 2. Dispatch Customer Auto-Thanks Confirmation (if customer provided a valid email address)
   let customerResult = null;
-  if (data.email && data.email.includes('@') && !data.email.endsWith('@example.com')) {
+  if (sendCustomerConfirmation && data.email && data.email.includes('@') && !data.email.endsWith('@example.com')) {
     console.log('[Techsteps Mail] Sending auto-thanks confirmation to customer...');
     try {
       customerResult = await transporter.sendMail({
@@ -1071,7 +1071,7 @@ Techsteps UK
       console.error(`[Techsteps Mail] Customer confirmation email warning (internal email was delivered):`, custErr.message);
     }
   } else {
-    console.log('[Techsteps Mail] Customer confirmation skipped (test or omitted email).');
+    console.log('[Techsteps Mail] Customer confirmation skipped (test or omitted email, or hourly auto-reply limit reached).');
   }
 
   return {

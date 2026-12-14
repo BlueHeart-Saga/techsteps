@@ -43,12 +43,6 @@ const COMPRESSIBLE = new Set([
   'text/plain; charset=utf-8',
 ]);
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-};
-
 function escapeHtml(str) {
   if (str === null || str === undefined) return '';
   return String(str)
@@ -57,6 +51,182 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
+}
+
+// =========================================================================
+// SECURITY HELPERS
+// =========================================================================
+
+// dist/ holds both the website and this server's own files (server.js,
+// mail-service.cjs, package.json, node_modules...). Only the website may be
+// served over HTTP.
+const PRIVATE_ROOT_FILES = new Set([
+  'server.js',
+  'index.js',
+  'mail-service.cjs',
+  'package.json',
+  'package-lock.json',
+  'web.config',
+  '_redirects',
+]);
+const PRIVATE_ROOT_EXTENSIONS = new Set(['.js', '.cjs', '.mjs', '.json', '.config', '.lock', '.log', '.md', '.yml', '.yaml']);
+
+function isPrivateFile(filePath) {
+  const rel = path.relative(DIST_DIR, filePath);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) return true;
+
+  const segments = rel.split(path.sep).map((s) => s.toLowerCase());
+  // Dotfiles/dotfolders (.env, .git ...) and dependencies are never public.
+  if (segments.some((s) => (s.startsWith('.') && s !== '.well-known') || s === 'node_modules')) {
+    return true;
+  }
+  // Root-level server/config files. Site scripts live under /_astro/.
+  if (segments.length === 1) {
+    const name = segments[0];
+    if (PRIVATE_ROOT_FILES.has(name) || PRIVATE_ROOT_EXTENSIONS.has(path.extname(name))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Browser requests to the form APIs must come from the site itself.
+// Extra origins (e.g. a QA hostname) can be added as a comma-separated
+// ALLOWED_ORIGINS app setting; the request's own host is always allowed.
+const ALLOWED_ORIGINS = new Set([
+  'https://techsteps.co.uk',
+  'https://www.techsteps.co.uk',
+  ...String(process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim().toLowerCase().replace(/\/+$/, ''))
+    .filter(Boolean),
+]);
+
+function isAllowedOrigin(req) {
+  const origin = String(req.headers.origin || '').toLowerCase();
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  try {
+    return Boolean(host) && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+function corsHeadersFor(req) {
+  if (!isAllowedOrigin(req)) return { Vary: 'Origin' };
+  return {
+    'Access-Control-Allow-Origin': req.headers.origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    Vary: 'Origin',
+  };
+}
+
+// Azure App Service appends the real client address as the LAST entry of
+// X-Forwarded-For (earlier entries are client-controlled), sometimes with a port.
+function getClientIp(req) {
+  const forwarded = String(req.headers['x-forwarded-for'] || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const raw = forwarded.length > 0 ? forwarded[forwarded.length - 1] : (req.socket.remoteAddress || 'unknown');
+  return /^\d{1,3}(\.\d{1,3}){3}:\d+$/.test(raw) ? raw.replace(/:\d+$/, '') : raw;
+}
+
+// Fixed-window in-memory rate limiter (single instance is enough for this app).
+function createRateLimiter({ windowMs, max }) {
+  const hits = new Map();
+  const sweep = setInterval(() => {
+    const now = Date.now();
+    for (const [key, entry] of hits) {
+      if (entry.resetAt <= now) hits.delete(key);
+    }
+  }, windowMs);
+  sweep.unref();
+
+  return function consume(key) {
+    const now = Date.now();
+    let entry = hits.get(key);
+    if (!entry || entry.resetAt <= now) {
+      entry = { count: 0, resetAt: now + windowMs };
+      hits.set(key, entry);
+    }
+    entry.count += 1;
+    return {
+      allowed: entry.count <= max,
+      retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+    };
+  };
+}
+
+const contactLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 5 });
+const newsletterLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10 });
+// Site-wide cap on auto-reply emails sent to submitted addresses, so the form
+// cannot be used to mass-mail third parties even from many IPs.
+const confirmationBudget = createRateLimiter({ windowMs: 60 * 60 * 1000, max: 100 });
+
+// One plain address only: no lists (commas/semicolons), display names or spaces.
+const EMAIL_PATTERN = /^[^\s@,;<>"'()\\]+@[^\s@,;<>"'()\\]+\.[a-z]{2,}$/i;
+const FIELD_LIMITS = {
+  name: 200,
+  company: 200,
+  email: 254,
+  phone: 40,
+  subject: 300,
+  address: 500,
+  message: 5000,
+  notes: 5000,
+  details: 5000,
+};
+const DEFAULT_FIELD_LIMIT = 2000;
+
+// MediaHub document ids (24-char hex today); never a URL or path.
+const DOCUMENT_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
+function validateContactPayload(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 'Invalid request.';
+  for (const [key, value] of Object.entries(data)) {
+    if (value !== null && typeof value === 'object') return 'Invalid request.';
+    if (typeof value === 'string' && value.length > (FIELD_LIMITS[key] || DEFAULT_FIELD_LIMIT)) {
+      return 'One or more fields are too long.';
+    }
+  }
+  if (typeof data.email !== 'string' || !EMAIL_PATTERN.test(data.email.trim())) {
+    return 'Please provide a valid email address.';
+  }
+  return null;
+}
+
+function sendJson(res, statusCode, headers, body) {
+  res.writeHead(statusCode, {
+    ...headers,
+    'Content-Type': 'application/json; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(JSON.stringify(body));
+}
+
+// Rejects cross-site browser requests and requests over the rate limit.
+// Returns true if the request was rejected (and answered).
+function rejectFormRequest(req, res, cors, limiter) {
+  if (!isAllowedOrigin(req)) {
+    sendJson(res, 403, cors, { success: false, message: 'Forbidden.' });
+    return true;
+  }
+  const limit = limiter(getClientIp(req));
+  if (!limit.allowed) {
+    sendJson(res, 429, { ...cors, 'Retry-After': String(limit.retryAfterSec) }, {
+      success: false,
+      message: 'Too many requests. Please try again later or call us.',
+    });
+    return true;
+  }
+  return false;
 }
 
 // Canonical sub-service slugs (all 27 end with -services)
@@ -331,16 +501,20 @@ const server = http.createServer((req, res) => {
   // =========================================================================
   // API: /api/contact (Supports both Contact Enquiry & Collection Request)
   // =========================================================================
-  if (pathname === '/api/contact' || pathname === '/api/contact/' || req.url === '/api/contact') {
+  if (pathname === '/api/contact' || pathname === '/api/contact/') {
+    const cors = corsHeadersFor(req);
+
     // 1. Handle CORS preflight OPTIONS request
     if (req.method === 'OPTIONS') {
-      res.writeHead(204, CORS_HEADERS);
+      res.writeHead(204, cors);
       res.end();
       return;
     }
 
     // 2. Handle POST request
     if (req.method === 'POST') {
+      if (rejectFormRequest(req, res, cors, contactLimiter)) return;
+
       (async () => {
         try {
           const body = await readRequestBody(req);
@@ -348,60 +522,43 @@ const server = http.createServer((req, res) => {
           try {
             data = JSON.parse(body);
           } catch {
-            res.writeHead(400, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
-            });
-            res.end(JSON.stringify({
-              success: false,
-              message: 'Invalid JSON body.',
-            }));
+            sendJson(res, 400, cors, { success: false, message: 'Invalid JSON body.' });
             return;
           }
 
+          const validationError = validateContactPayload(data);
+          if (validationError) {
+            sendJson(res, 400, cors, { success: false, message: validationError });
+            return;
+          }
+          data.email = data.email.trim();
+
           const isCollection = data.formType === 'collection';
 
-          // Validation
-          if (isCollection) {
-            if (!data.name || !data.email || !data.phone || !data.address) {
-              res.writeHead(400, {
-                ...CORS_HEADERS,
-                'Content-Type': 'application/json; charset=utf-8',
-              });
-              res.end(JSON.stringify({
-                success: false,
-                message: 'Please complete all required fields (Name, Email, Phone, Collection Address).',
-              }));
-              return;
-            }
-          } else {
-            if (!data.name || !data.email || !data.phone || (!data.subject && !data.message)) {
-              res.writeHead(400, {
-                ...CORS_HEADERS,
-                'Content-Type': 'application/json; charset=utf-8',
-              });
-              res.end(JSON.stringify({
-                success: false,
-                message: 'Please complete all required fields.',
-              }));
-              return;
-            }
+          // Required fields
+          const missingRequired = isCollection
+            ? (!data.name || !data.phone || !data.address)
+            : (!data.name || !data.phone || (!data.subject && !data.message));
+          if (missingRequired) {
+            sendJson(res, 400, cors, {
+              success: false,
+              message: isCollection
+                ? 'Please complete all required fields (Name, Email, Phone, Collection Address).'
+                : 'Please complete all required fields.',
+            });
+            return;
           }
 
-          const result = await sendContactEmail(data);
+          const sendCustomerConfirmation = confirmationBudget('global').allowed;
+          const result = await sendContactEmail(data, { sendCustomerConfirmation });
 
-          res.writeHead(200, {
-            ...CORS_HEADERS,
-            'Content-Type': 'application/json; charset=utf-8',
-          });
-
-          res.end(JSON.stringify({
+          sendJson(res, 200, cors, {
             success: true,
             message: isCollection
               ? 'Your collection request has been sent successfully.'
               : 'Your enquiry has been sent successfully.',
             reference: result.reference || data.reference || undefined,
-          }));
+          });
         } catch (error) {
           if (!['SMTP_CONFIG_MISSING', 'SMTP_CONFIG_INVALID'].includes(error?.code)) {
             console.error('Contact API error:', {
@@ -410,47 +567,39 @@ const server = http.createServer((req, res) => {
             });
           }
 
-          res.writeHead(500, {
-            ...CORS_HEADERS,
-            'Content-Type': 'application/json; charset=utf-8',
-          });
-
-          res.end(JSON.stringify({
+          // Never return internal error details to the browser.
+          sendJson(res, 500, cors, {
             success: false,
-            message: error?.message || 'Unable to send your request right now.',
-          }));
+            message: 'Unable to send your request right now. Please try again later or call us.',
+          });
         }
       })();
       return;
     }
 
     // Reject other HTTP methods on /api/contact with JSON error
-    res.writeHead(405, {
-      ...CORS_HEADERS,
-      'Content-Type': 'application/json; charset=utf-8',
-    });
-    res.end(JSON.stringify({
+    sendJson(res, 405, { ...cors, Allow: 'POST, OPTIONS' }, {
       success: false,
       message: 'Method Not Allowed. Please use POST.',
-    }));
+    });
     return;
   }
 
   // =========================================================================
   // API: /api/newsletter/subscribe
   // =========================================================================
-  if (
-    pathname === '/api/newsletter/subscribe' ||
-    pathname === '/api/newsletter/subscribe/' ||
-    req.url === '/api/newsletter/subscribe'
-  ) {
+  if (pathname === '/api/newsletter/subscribe' || pathname === '/api/newsletter/subscribe/') {
+    const cors = corsHeadersFor(req);
+
     if (req.method === 'OPTIONS') {
-      res.writeHead(204, CORS_HEADERS);
+      res.writeHead(204, cors);
       res.end();
       return;
     }
 
     if (req.method === 'POST') {
+      if (rejectFormRequest(req, res, cors, newsletterLimiter)) return;
+
       (async () => {
         try {
           const body = await readRequestBody(req);
@@ -458,107 +607,71 @@ const server = http.createServer((req, res) => {
           try {
             data = JSON.parse(body);
           } catch {
-            res.writeHead(400, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
-            });
-            res.end(JSON.stringify({
-              success: false,
-              message: 'Invalid JSON body.',
-            }));
+            sendJson(res, 400, cors, { success: false, message: 'Invalid JSON body.' });
             return;
           }
 
-          if (!data.email || !data.email.includes('@')) {
-            res.writeHead(400, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
-            });
-            res.end(JSON.stringify({
-              success: false,
-              message: 'Please provide a valid email address.',
-            }));
+          const validationError = validateContactPayload(data);
+          if (validationError) {
+            sendJson(res, 400, cors, { success: false, message: validationError });
             return;
           }
 
-          console.log(`[Newsletter] Subscribed: ${data.email} (${data.categorySlug || 'general'})`);
+          const category = String(data.categorySlug || 'general').replace(/[^\w-]/g, '').slice(0, 60) || 'general';
+          console.log(`[Newsletter] Subscribed: ${data.email.trim()} (${category})`);
 
-          res.writeHead(200, {
-            ...CORS_HEADERS,
-            'Content-Type': 'application/json; charset=utf-8',
-          });
-          res.end(JSON.stringify({
+          sendJson(res, 200, cors, {
             success: true,
             message: 'Successfully subscribed to the newsletter!',
-          }));
-        } catch (error) {
-          console.error('Newsletter API error:', error);
-          res.writeHead(500, {
-            ...CORS_HEADERS,
-            'Content-Type': 'application/json; charset=utf-8',
           });
-          res.end(JSON.stringify({
+        } catch (error) {
+          console.error('Newsletter API error:', error?.message);
+          sendJson(res, 500, cors, {
             success: false,
-            message: error?.message || 'Unable to subscribe right now.',
-          }));
+            message: 'Unable to subscribe right now. Please try again later.',
+          });
         }
       })();
       return;
     }
 
-    res.writeHead(405, {
-      ...CORS_HEADERS,
-      'Content-Type': 'application/json; charset=utf-8',
-    });
-    res.end(JSON.stringify({
+    sendJson(res, 405, { ...cors, Allow: 'POST, OPTIONS' }, {
       success: false,
       message: 'Method Not Allowed. Please use POST.',
-    }));
+    });
     return;
   }
 
   // =========================================================================
   // API: /api/documents/* (Document Proxy: In-Page Reader & Direct Download)
   // =========================================================================
+  // Only MediaHub document IDs are accepted, and the response is always served
+  // as a PDF. Arbitrary URLs are refused so this cannot be used as an open proxy
+  // or to serve other content from the techsteps.co.uk origin. Same-origin only.
   if (pathname.startsWith('/api/documents/') || pathname === '/api/documents') {
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204, CORS_HEADERS);
-      res.end();
-      return;
-    }
-
     if (req.method === 'GET' || req.method === 'HEAD') {
       (async () => {
         try {
           const rawParam = pathname.replace(/^\/api\/documents\/?/, '');
           const searchParams = parsedUrl ? parsedUrl.searchParams : new URLSearchParams();
-          const fileParam = searchParams.get('file') || searchParams.get('file_id') || searchParams.get('url') || rawParam;
+          const fileParam = String(searchParams.get('file') || searchParams.get('file_id') || '').trim();
           const isDownload = searchParams.get('download') === 'true';
           const nameParam = searchParams.get('name') || rawParam || 'Document.pdf';
 
-          if (!fileParam) {
-            res.writeHead(400, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
-            });
-            res.end(JSON.stringify({ error: 'Missing document file parameter' }));
+          if (!DOCUMENT_ID_PATTERN.test(fileParam)) {
+            sendJson(res, 400, {}, { error: 'Invalid or missing document id' });
             return;
           }
 
           // Clean display name for the downloaded file
-          let cleanDisplayName = nameParam.replace(/[^\w\.\-\s]/gi, '_').trim();
+          let cleanDisplayName = nameParam.replace(/[^\w\.\-\s]/gi, '_').trim().slice(0, 150) || 'Document';
           if (!cleanDisplayName.toLowerCase().endsWith('.pdf')) {
             cleanDisplayName += '.pdf';
           }
 
-          // Upstream Target URL
-          const mediaHubBase = process.env.PUBLIC_MEDIAHUB_API_URL || 'https://mediahub-backend-docker-hgh6hzgacraqbhb2.southindia-01.azurewebsites.net';
-          let targetUrl;
-          if (fileParam.startsWith('http://') || fileParam.startsWith('https://')) {
-            targetUrl = fileParam;
-          } else {
-            targetUrl = `${mediaHubBase}/api/documents/${encodeURIComponent(fileParam)}`;
-          }
+          // Upstream Target URL (fixed host; only the document id varies)
+          const mediaHubBase = (process.env.PUBLIC_MEDIAHUB_API_URL || 'https://mediahub-backend-docker-hgh6hzgacraqbhb2.southindia-01.azurewebsites.net').replace(/\/+$/, '');
+          const targetUrl = `${mediaHubBase}/api/documents/${encodeURIComponent(fileParam)}`;
 
           // Forward Range header if present for smooth PDF paging in iframe
           const upstreamHeaders = {
@@ -573,16 +686,13 @@ const server = http.createServer((req, res) => {
           const upstreamRes = await fetch(targetUrl, {
             headers: upstreamHeaders,
             redirect: 'follow',
+            signal: AbortSignal.timeout(30000),
           });
 
           if (!upstreamRes.ok && upstreamRes.status !== 206) {
-            res.writeHead(upstreamRes.status || 404, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
+            sendJson(res, upstreamRes.status === 404 ? 404 : 502, {}, {
+              error: 'Document not available',
             });
-            res.end(JSON.stringify({
-              error: `Document not accessible from upstream (${upstreamRes.status})`,
-            }));
             return;
           }
 
@@ -590,8 +700,9 @@ const server = http.createServer((req, res) => {
           const buffer = Buffer.from(arrayBuffer);
 
           const responseHeaders = {
-            ...CORS_HEADERS,
-            'Content-Type': upstreamRes.headers.get('content-type') || 'application/pdf',
+            // Always a PDF, whatever the upstream claims, and never sniffed as HTML.
+            'Content-Type': 'application/pdf',
+            'X-Content-Type-Options': 'nosniff',
             'Content-Length': buffer.length,
             'Accept-Ranges': 'bytes',
             'Cache-Control': 'public, max-age=86400, s-maxage=86400',
@@ -599,6 +710,10 @@ const server = http.createServer((req, res) => {
             // "inline"     = Streams directly into modal reader iframe
             'Content-Disposition': `${isDownload ? 'attachment' : 'inline'}; filename="${cleanDisplayName}"`,
           };
+          const contentRange = upstreamRes.headers.get('content-range');
+          if (upstreamRes.status === 206 && contentRange) {
+            responseHeaders['Content-Range'] = contentRange;
+          }
 
           res.writeHead(upstreamRes.status, responseHeaders);
 
@@ -609,24 +724,16 @@ const server = http.createServer((req, res) => {
 
           res.end(buffer);
         } catch (error) {
-          console.error('[DocumentProxy] Error:', error);
+          console.error('[DocumentProxy] Error:', error?.message);
           if (!res.headersSent) {
-            res.writeHead(500, {
-              ...CORS_HEADERS,
-              'Content-Type': 'application/json; charset=utf-8',
-            });
-            res.end(JSON.stringify({ error: error.message || 'Failed to proxy document' }));
+            sendJson(res, 502, {}, { error: 'Failed to load document' });
           }
         }
       })();
       return;
     }
 
-    res.writeHead(405, {
-      ...CORS_HEADERS,
-      'Content-Type': 'application/json; charset=utf-8',
-    });
-    res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+    sendJson(res, 405, { Allow: 'GET, HEAD' }, { error: 'Method Not Allowed' });
     return;
   }
 
@@ -642,6 +749,11 @@ const server = http.createServer((req, res) => {
 
   let filePath = resolveFilePath(req.url);
   let statusCode = 200;
+
+  // Never expose server code, config, dotfiles or node_modules; answer as a normal 404.
+  if (filePath && isPrivateFile(filePath)) {
+    filePath = null;
+  }
 
   if (!filePath) {
     const notFoundPath = path.join(DIST_DIR, '404.html');
