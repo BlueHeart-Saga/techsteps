@@ -10,7 +10,7 @@ interface ServiceLinkDefinition {
 
 const serviceLinks: ServiceLinkDefinition[] = [
   { href: '/services', phrases: ['IT services'] },
-  { href: '/information-management', phrases: ['information management'] },
+  { href: '/services/information-management', phrases: ['information management'] },
   { href: '/services/digital-mailroom-services', phrases: ['digital mailroom services', 'digital mailroom'] },
   { href: '/services/document-management-services', phrases: ['document management services', 'document management'] },
   { href: '/services/document-scanning-services', phrases: ['document scanning services', 'document scanning'] },
@@ -38,7 +38,7 @@ const serviceLinks: ServiceLinkDefinition[] = [
   { href: '/services/product-shredding-services', phrases: ['product shredding'] },
   { href: '/services/simpler-recycling-services', phrases: ['simpler recycling services'] },
   {
-    href: '/moving-relocation-services',
+    href: '/services/relocation',
     phrases: ['moving and relocation services', 'moving & relocation services'],
   },
   { href: '/services/business-relocations-services', phrases: ['business relocations', 'business relocation'] },
@@ -66,10 +66,11 @@ const phrasePattern = new RegExp(
 );
 
 const routeAliases = new Map([
-  ['/services/information-management', '/information-management'],
+  ['/information-management', '/services/information-management'],
   ['/services/it-lifecycle', '/it-lifecycle-services-destruction'],
   ['/services/secure-destruction', '/secure-shredding-document-integrity'],
-  ['/services/relocation', '/moving-relocation-services'],
+  ['/moving-relocation-services', '/services/relocation'],
+  ['/services/moving-relocation-services', '/services/relocation'],
 ]);
 
 function normalizePath(path: string): string {

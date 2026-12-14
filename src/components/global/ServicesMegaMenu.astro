@@ -28,6 +28,7 @@ const defaultPillars = [
     id: 'information-management',
     title: 'Information Management',
     slug: 'information-management',
+    href: '/services/information-management',
     icon: '/icons/Information%20Management.svg',
     subLinks: [
       { name: 'Digital Mailroom', slug: 'digital-mailroom-services' },
@@ -73,6 +74,7 @@ const defaultPillars = [
     id: 'moving-relocation',
     title: 'Moving & Relocation Services',
     slug: 'moving-relocation-services',
+    href: '/services/relocation',
     icon: '/icons/Moving%20&%20Relocation%20Services.svg',
     subLinks: [
       { name: 'Business Relocations', slug: 'business-relocations-services' },
@@ -196,7 +198,7 @@ const activePillar = servicePillars.find(p => p.id === activePillarId) || servic
               const isActive = pillar.id === activePillarId;
               return (
                 <a
-                  href={`/${pillar.slug}`}
+                  href={(pillar as { href?: string }).href || `/${pillar.slug}`}
                   data-service-tab={pillar.id}
                   data-pillar-title={pillar.title}
                   class={`service-tab-btn group w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-[10px] transition-all duration-150 cursor-pointer min-h-[40px] ${

@@ -72,7 +72,7 @@ export const siteSettings: SiteSettings = {
     { label: 'Contact', url: '/contact', linkType: 'internal' },
   ],
   footerServices: [
-    { label: 'Information Management', url: '/information-management', linkType: 'internal' },
+    { label: 'Information Management', url: '/services/information-management', linkType: 'internal' },
     { label: 'IT Lifecycle Services & Destruction', url: '/it-lifecycle-services-destruction', linkType: 'internal' },
     { label: 'Secure Shredding & Document Integrity', url: '/secure-shredding-document-integrity', linkType: 'internal' },
     { label: 'Moving & Relocation Services', url: '/services/relocation', linkType: 'internal' },
@@ -3411,7 +3411,7 @@ export const defaultHomePageData: HomePageData = {
         image: { asset: { url: '/images/services/1.jpg' } },
         imageAlt: 'Information Management Facility',
         buttonText: 'Explore',
-        link: '/information-management',
+        link: '/services/information-management',
       },
       {
         divisionNumber: 'DIVISION 02',

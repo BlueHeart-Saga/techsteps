@@ -111,8 +111,12 @@ export default defineConfig({
           '/monitor-screen-collection',
           '/printer-copier-collection',
           '/server-collection',
-          // Exclude single-level division aliases under /services/ (canonical division hubs are at root /information-management etc.)
-          '/services/information-management',
+          // Exclude single-level division aliases under /services/.
+          // Note: /services/information-management IS canonical (/information-management 301s to it).
+          // Redirect-only pages (served as 301 by the server)
+          '/it-support/office-relocation',
+          '/it-support/desktop-laptop-support',
+          '/services/av-media-equipment-collection-services',
           '/services/it-lifecycle',
           '/services/it-lifecycle-services-destruction',
           '/services/moving-relocation-services',
@@ -134,6 +138,7 @@ export default defineConfig({
 
             const canonicalServiceSlugs = new Set([
               // 1. Information Management
+              'information-management',
               'digital-mailroom-services',
               'document-management-services',
               'document-scanning-services',

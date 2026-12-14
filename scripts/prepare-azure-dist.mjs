@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { processDistCss } from './downlevel-css-safari.mjs';
+import { optimizeDistImages } from './optimize-dist-images.mjs';
 
 const distDir = path.resolve('dist');
 const scriptPath = path.resolve('scripts/azure-server.js');
@@ -15,6 +16,13 @@ try {
   processDistCss(distDir);
 } catch (err) {
   console.error('[prepare-azure-dist] Error during Safari CSS downleveling:', err);
+}
+
+// 1b. Create smaller WebP copies of large images (served by azure-server.js)
+try {
+  await optimizeDistImages(distDir);
+} catch (err) {
+  console.error('[prepare-azure-dist] Error during image optimisation:', err);
 }
 
 // 2. Copy Azure server script

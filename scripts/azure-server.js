@@ -402,6 +402,37 @@ function resolveFilePath(reqUrl) {
   return null;
 }
 
+// Build-time WebP copies of large images live next to the original as
+// "<file>.opt.webp" (created by scripts/optimize-dist-images.mjs).
+const OPTIMIZED_IMAGE_SUFFIX = '.opt.webp';
+const OPTIMIZABLE_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+
+// Astro's redirect page template: <!doctype html><title>Redirecting to: /x</title>
+// <meta http-equiv="refresh" content="0;url=/x">... Detect it and return the target.
+const metaRefreshCache = new Map();
+const META_REFRESH_PATTERN = /<meta\s+http-equiv=["']?refresh["']?\s+content=["']?\d+\s*;\s*url=([^"'>\s]+)/i;
+
+function getMetaRefreshTarget(filePath) {
+  if (!filePath.toLowerCase().endsWith('.html')) return null;
+  if (metaRefreshCache.has(filePath)) return metaRefreshCache.get(filePath);
+
+  let target = null;
+  try {
+    if (fs.statSync(filePath).size <= 2048) {
+      const html = fs.readFileSync(filePath, 'utf8').trim();
+      const match = /^<!doctype html><title>Redirecting to:/i.test(html) ? html.match(META_REFRESH_PATTERN) : null;
+      // Same-site paths only, never another host.
+      if (match && match[1].startsWith('/') && !match[1].startsWith('//')) {
+        target = match[1];
+      }
+    }
+  } catch {
+    target = null;
+  }
+  metaRefreshCache.set(filePath, target);
+  return target;
+}
+
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
     let body = '';
@@ -755,6 +786,21 @@ const server = http.createServer((req, res) => {
     filePath = null;
   }
 
+  // Astro writes redirect-only routes (config redirects, Astro.redirect) as tiny
+  // meta-refresh pages that would be served with 200. Send a real 301 instead.
+  if (filePath) {
+    const redirectTarget = getMetaRefreshTarget(filePath);
+    if (redirectTarget) {
+      const search = (parsedUrl && parsedUrl.search) ? parsedUrl.search : '';
+      res.writeHead(301, {
+        Location: `${redirectTarget}${search}`,
+        'Cache-Control': 'public, max-age=31536000',
+      });
+      res.end();
+      return;
+    }
+  }
+
   if (!filePath) {
     const notFoundPath = path.join(DIST_DIR, '404.html');
     if (fs.existsSync(notFoundPath)) {
@@ -768,7 +814,7 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  let contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
   const headers = {
     'Content-Type': contentType,
@@ -777,8 +823,21 @@ const server = http.createServer((req, res) => {
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   };
 
+  // Serve the build-time WebP copy (see scripts/optimize-dist-images.mjs) to
+  // browsers that accept WebP. Same URL, much smaller file.
+  if (statusCode === 200 && pathname.startsWith('/images/') && OPTIMIZABLE_IMAGE_EXTENSIONS.has(ext)) {
+    headers['Vary'] = 'Accept';
+    const accept = String(req.headers.accept || '');
+    const optimizedPath = filePath + OPTIMIZED_IMAGE_SUFFIX;
+    if ((ext === '.webp' || accept.includes('image/webp')) && fs.existsSync(optimizedPath)) {
+      filePath = optimizedPath;
+      contentType = 'image/webp';
+      headers['Content-Type'] = contentType;
+    }
+  }
+
   // Cache headers
-  if (req.url.startsWith('/_astro/') || req.url.startsWith('/images/')) {
+  if (pathname.startsWith('/_astro/') || pathname.startsWith('/images/')) {
     headers['Cache-Control'] = 'public, max-age=31536000, immutable';
   } else if (contentType.startsWith('text/html')) {
     headers['Cache-Control'] = 'public, max-age=0, must-revalidate';
@@ -789,12 +848,16 @@ const server = http.createServer((req, res) => {
   // Compression
   const acceptEncoding = req.headers['accept-encoding'] || '';
   const canCompress = COMPRESSIBLE.has(contentType);
+  if (canCompress) {
+    headers['Vary'] = headers['Vary'] ? `${headers['Vary']}, Accept-Encoding` : 'Accept-Encoding';
+  }
 
   if (canCompress && acceptEncoding.includes('gzip')) {
     headers['Content-Encoding'] = 'gzip';
     res.writeHead(statusCode, headers);
     if (req.method === 'HEAD') {
       res.end();
+      return;
     }
     const rawStream = fs.createReadStream(filePath);
     const gzip = zlib.createGzip();
