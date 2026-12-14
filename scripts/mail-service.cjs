@@ -1,11 +1,10 @@
 /**
  * Techsteps Mail Service
  * Powered by Hostinger SMTP
- * Handles internal notifications to collection@techsteps.co.uk and customer auto-thanks confirmations.
+ * Handles internal notifications and customer auto-thanks confirmations.
  * Redesigned to match TechSteps executive email template specification (Ref: media_1793942971339_c03dc313.png).
  */
 const nodemailer = require('nodemailer');
-require('dotenv').config();
 
 function escapeHtml(str) {
   if (str === null || str === undefined) return '';
@@ -18,19 +17,65 @@ function escapeHtml(str) {
 }
 
 function getSmtpConfig() {
-  const host = process.env.SMTP_HOST || 'smtp.hostinger.com';
-  const port = parseInt(process.env.SMTP_PORT || '465', 10);
-  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
-  const user = process.env.SMTP_USER || 'collection@techsteps.co.uk';
-  const pass = process.env.SMTP_PASS || '';
-  const from = process.env.SMTP_FROM || `"Techsteps" <${user}>`;
-  const receiver = process.env.FORM_RECEIVER_EMAIL || 'collection@techsteps.co.uk';
+  require('dotenv').config();
 
-  return { host, port, secure, user, pass, from, receiver };
+  const requiredVariables = [
+    'SMTP_HOST',
+    'SMTP_PORT',
+    'SMTP_SECURE',
+    'SMTP_USER',
+    'SMTP_PASS',
+    'SMTP_FROM',
+    'FORM_RECEIVER_EMAIL',
+  ];
+  const missingVariables = requiredVariables.filter((name) => !process.env[name]?.trim());
+
+  if (missingVariables.length > 0) {
+    console.error(
+      '[Techsteps Mail] Missing required environment variables:',
+      missingVariables.join(', '),
+    );
+    const error = new Error('Unable to send your request right now.');
+    error.code = 'SMTP_CONFIG_MISSING';
+    error.missingVariables = missingVariables;
+    throw error;
+  }
+
+  const port = Number(process.env.SMTP_PORT);
+  const secureValue = process.env.SMTP_SECURE.trim().toLowerCase();
+  const invalidVariables = [];
+
+  if (!Number.isInteger(port) || ![465, 587].includes(port)) {
+    invalidVariables.push('SMTP_PORT');
+  }
+  if (!['true', 'false'].includes(secureValue)) {
+    invalidVariables.push('SMTP_SECURE');
+  } else if ((port === 465 && secureValue !== 'true') || (port === 587 && secureValue !== 'false')) {
+    invalidVariables.push('SMTP_SECURE');
+  }
+
+  if (invalidVariables.length > 0) {
+    console.error(
+      '[Techsteps Mail] Invalid SMTP configuration variables:',
+      [...new Set(invalidVariables)].join(', '),
+    );
+    const error = new Error('Unable to send your request right now.');
+    error.code = 'SMTP_CONFIG_INVALID';
+    throw error;
+  }
+
+  return {
+    host: process.env.SMTP_HOST.trim(),
+    port,
+    secure: secureValue === 'true',
+    user: process.env.SMTP_USER.trim(),
+    pass: process.env.SMTP_PASS,
+    from: process.env.SMTP_FROM.trim(),
+    receiver: process.env.FORM_RECEIVER_EMAIL.trim(),
+  };
 }
 
-function createTransporter() {
-  const config = getSmtpConfig();
+function createTransporter(config = getSmtpConfig()) {
   return nodemailer.createTransport({
     host: config.host,
     port: config.port,
@@ -616,7 +661,7 @@ function generateCustomerCollectionConfirmationHtml(data) {
 
 // =========================================================================
 // HTML TEMPLATE: INTERNAL CONTACT ENQUIRY NOTIFICATION
-// Dispatched to collection@techsteps.co.uk
+// Dispatched to the configured collection mailbox.
 // =========================================================================
 function generateContactHtml(data) {
   const ref = escapeHtml(data.reference || 'TS-ENQ-PENDING');
@@ -726,7 +771,7 @@ function generateContactHtml(data) {
 
 // =========================================================================
 // HTML TEMPLATE: INTERNAL COLLECTION & BOOKING NOTIFICATION
-// Dispatched to collection@techsteps.co.uk
+// Dispatched to the configured collection mailbox.
 // =========================================================================
 function generateCollectionHtml(data) {
   const ref = escapeHtml(data.reference || 'TS-COL-PENDING');
@@ -898,14 +943,17 @@ function generateCollectionHtml(data) {
 // =========================================================================
 async function sendContactEmail(data) {
   const config = getSmtpConfig();
-  const transporter = createTransporter();
+  const transporter = createTransporter(config);
 
   // Verify SMTP connection
   try {
     await transporter.verify();
     console.log('[Techsteps Mail] Hostinger SMTP connection verified successfully');
   } catch (err) {
-    console.error('[Techsteps Mail] SMTP verification warning:', err.message);
+    console.error('[Techsteps Mail] SMTP verification failed:', {
+      code: err?.code,
+      message: err?.message,
+    });
   }
 
   const isCollection = data.formType === 'collection';
@@ -993,10 +1041,10 @@ Techsteps UK
     `.trim();
   }
 
-  // 1. Dispatch Internal Notification to collection@techsteps.co.uk
-  console.log(`[Techsteps Mail] Sending internal notification to ${config.receiver}...`);
+  // 1. Dispatch the internal notification to the configured mailbox.
+  console.log('[Techsteps Mail] Sending internal notification...');
   const internalResult = await transporter.sendMail({
-    from: `"Techsteps Notifications" <${config.user}>`,
+    from: config.from,
     to: config.receiver,
     replyTo: data.email || config.receiver,
     subject: internalSubject,
@@ -1008,7 +1056,7 @@ Techsteps UK
   // 2. Dispatch Customer Auto-Thanks Confirmation (if customer provided a valid email address)
   let customerResult = null;
   if (data.email && data.email.includes('@') && !data.email.endsWith('@example.com')) {
-    console.log(`[Techsteps Mail] Sending auto-thanks confirmation to customer: ${data.email}...`);
+    console.log('[Techsteps Mail] Sending auto-thanks confirmation to customer...');
     try {
       customerResult = await transporter.sendMail({
         from: config.from,
@@ -1023,7 +1071,7 @@ Techsteps UK
       console.error(`[Techsteps Mail] Customer confirmation email warning (internal email was delivered):`, custErr.message);
     }
   } else {
-    console.log(`[Techsteps Mail] Customer confirmation skipped (test or omitted email: ${data.email})`);
+    console.log('[Techsteps Mail] Customer confirmation skipped (test or omitted email).');
   }
 
   return {

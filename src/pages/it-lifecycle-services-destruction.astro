@@ -7,6 +7,7 @@ import { getPageFaqs } from '../data/pageFaqs';
 import ServicesCardGrid from '../components/services/ServicesCardGrid.astro';
 import CTA from '../components/global/cta.astro';
 import { getDivisions, getServices, getSectors } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const breadcrumbs = [
   { name: 'Services', url: '/services' },
@@ -21,6 +22,8 @@ const [divisions, services, sectors] = await Promise.all([
 
 const division = divisions.find((d) => d.slug === 'it-lifecycle-services-destruction')!;
 const divisionServices = services.filter((s) => s.divisionSlug === division.slug);
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 const clr = { accent: '#0F623A', dark: '#0A331E', light: '#F2F8F5' };
 
@@ -37,7 +40,8 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
 
 <BaseLayout
   title={division?.metaTitle || "IT Lifecycle Services & Destruction | Secure ITAD & Certified Recycling | Techsteps"}
-  description={division?.metaDescription || "ADISA-certified IT asset disposition, secure collection, data sanitisation, remarketing, and zero-landfill electronic recycling. UK-wide from Techsteps."}
+  htmlTitle="IT Lifecycle & Destruction Services UK | TechSteps"
+  description="IT Lifecycle Services Destruction from TechSteps UK. Nationwide UK coverage. Trusted by UK businesses and public sector bodies. GDPR-compliant service."
   hasHeroHeader={false}
 >
   <!-- ===== 1. HERO (Custom Clean Layout) ===== -->
@@ -67,7 +71,14 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
 
           <!-- Description -->
           <p class="mt-4 sm:mt-5 text-lg sm:text-xl lg:text-lg text-black max-w-lg leading-relaxed font-sans font-normal">
-            {division?.heroDescription || 'Secure, accredited IT asset disposition (ITAD), verified data erasure, hardware remarketing, and circular zero-landfill electronic recycling for UK enterprise.'}
+            {linkServiceText(
+              division?.heroDescription ||
+                'Secure, accredited IT asset disposition (ITAD), verified data erasure, hardware remarketing, and circular zero-landfill electronic recycling for UK enterprise.',
+              serviceLinkCounts,
+              Astro.url.pathname,
+            ).map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)}
           </p>
 
           <!-- CTA Button -->
@@ -148,7 +159,11 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
   </section>
 
   <!-- ===== 2.5 SERVICES / CORE DIVISIONS ===== -->
-  <ServicesCardGrid />
+  <ServicesCardGrid
+    descriptionLinkText="IT asset management"
+    descriptionLinkHref="/it-lifecycle-services-destruction"
+    descriptionLinkHoverUnderline={true}
+  />
 
   <!-- ===== WHY PROACTIVE IT LIFECYCLE MATTERS (GREEN THEME) ===== -->
   <section class="bg-[#0A331E] py-8 sm:py-10 lg:py-12 border-b border-emerald-900/50 relative overflow-hidden">
@@ -179,7 +194,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Eliminate Data Breach Risks
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              ADISA-certified sanitisation ensures sensitive corporate data is permanently destroyed.
+              <a href="/certifications" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">ADISA-certified sanitisation</a> ensures sensitive corporate data is permanently destroyed.
             </p>
           </div>
 
@@ -210,7 +225,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Zero-Landfill Circular Economy
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              100% compliant WEEE recycling ensures obsolete hardware is refined into secondary commodities.
+              <a href="/sustainability" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">100% compliant WEEE recycling</a> ensures obsolete hardware is refined into secondary commodities.
             </p>
           </div>
 
@@ -252,7 +267,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               <div class="tlc-copy-top">
                 <span class="tlc-step-badge">01</span>
                 <h3>Collect &amp; Secure</h3>
-                <p>GPS-tracked vehicles and vetted personnel collect hardware with full chain of custody.</p>
+                <p>GPS-tracked vehicles and vetted personnel <a href="/collection/all-equipement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">collect hardware</a> with full chain of custody.</p>
               </div>
               <div class="tlc-visual tlc-visual--collect" aria-hidden="true">
                 <img class="tlc-stage-icon" src="https://res.cloudinary.com/dlbeckur1/image/upload/v1792745836/Mint_Orbit_Delivery_Icon_zxgeqr.png" alt="" loading="lazy" decoding="async" />
@@ -601,12 +616,14 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
     intro={faqConfig?.intro || "Explore answers to common questions about our certified IT asset disposition, military-grade data sanitisation, and WEEE recycling processes."}
     faqs={faqs}
     sectionId="faqs"
+    disableAutoLinks={true}
+    linkHoverUnderline={true}
   />
 
   <!-- ===== COMMON CTA ===== -->
   <CTA
     title="Ready to Streamline Your IT Asset Lifecycle?"
-    description="Tell us about your hardware volumes and data sanitisation requirements — we'll help you build the right disposition strategy."
+    description="IT Lifecycle Services Destruction from TechSteps UK. Nationwide UK coverage. Trusted by UK businesses and public sector bodies. GDPR-compliant service."
     primaryText="Get a Collection"
     primaryHref="/request-a-collection"
     secondaryText="Contact Techsteps"

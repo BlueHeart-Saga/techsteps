@@ -2,6 +2,7 @@ export interface ITScenario {
   number: string;
   title: string;
   description: string;
+  descriptionIsHtml?: boolean;
   impact?: string;
 }
 
@@ -17,6 +18,7 @@ export interface ITSubService {
   category: string;
   categorySlug: string;
   metaTitle?: string;
+  htmlTitle?: string;
   metaDescription?: string;
   keywords?: string[];
   faqSubtitle?: string;
@@ -28,7 +30,7 @@ export interface ITSubService {
   features: string[];
   sla: string;
   customRoute?: string; // If reusing an existing page
-  faqs: { question: string; answer: string }[];
+  faqs: { question: string; answer: string; answerIsHtml?: boolean }[];
   scenariosEyebrow?: string;
   scenariosHeading?: string;
   scenariosFooterLabel?: string;
@@ -63,7 +65,7 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'remote-it-support',
         metaTitle: 'Remote IT Support Services UK | TechSteps',
-        metaDescription: 'Get reliable remote IT support services for your business. TechSteps provides remote technical assistance, computer troubleshooting, software support and IT maintenance.',
+        metaDescription: 'Remote IT Support from TechSteps UK. Fully compliant and certified. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies.',
         keywords: [
           'Remote IT Support Services UK',
           'Remote IT Support UK',
@@ -90,7 +92,7 @@ export const itSupportCategories: ITCategory[] = [
         features: [
           'Remote desktop access and technical troubleshooting',
           'User account access and password reset assistance',
-          'Software installation, configuration and troubleshooting',
+          '<a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Software installation</a>, configuration and troubleshooting',
           'Remote system updates and routine maintenance'
         ],
         sla: '15-minute priority remote response',
@@ -111,7 +113,8 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Network issues affect multiple employees',
-            description: 'Technical teams investigate internet connectivity, network access and shared system issues to identify the cause and restore access for affected employees.',
+            description: 'Technical teams investigate <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">internet connectivity</a>, network access and shared system issues to identify the cause and restore access for affected employees.',
+            descriptionIsHtml: true,
             impact: 'Network Issue Resolution'
           },
           {
@@ -187,7 +190,8 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'Is remote IT support delivered remotely, on-site, or through a blended model?',
-            answer: 'We provide an efficient blended model: 95%+ of everyday software and account tickets are resolved instantly via remote access, with nationwide on-site engineers dispatched whenever physical hardware fails.'
+            answer: 'We provide an efficient blended model: 95%+ of everyday software and account tickets are resolved instantly via remote access, with nationwide on-site engineers dispatched whenever <a href="/it-support/hardware-repair-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physical hardware fails</a>.',
+            answerIsHtml: true
           },
           {
             question: 'Which regions across the UK are covered for on-site engineering dispatch?',
@@ -206,7 +210,8 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'onsite-it-support',
         metaTitle: 'Onsite IT Support Services UK | Business IT Support – TechSteps',
-        metaDescription: 'Get professional onsite IT support services across the UK. TechSteps provides hands-on technical assistance, computer troubleshooting, hardware support and IT maintenance for businesses.',
+        htmlTitle: 'Onsite IT Support Services | TechSteps UK',
+        metaDescription: 'Onsite IT Support from TechSteps UK. Full chain of custody on every job. Speak to our UK team today. Trusted by UK businesses and public sector bodies.',
         keywords: [
           'Onsite IT Support Services UK',
           'Onsite IT Support UK',
@@ -248,7 +253,8 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Office workstations require installation or setup',
-            description: 'Onsite IT support covers workstation installation, device configuration and equipment setup to prepare systems for employee use.',
+            description: 'Onsite IT support covers <a href="/it-support/office-it-setup" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">workstation installation</a>, device configuration and equipment setup to prepare systems for employee use.',
+            descriptionIsHtml: true,
             impact: 'Workstation Setup Support'
           },
           {
@@ -260,7 +266,8 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Business IT equipment needs regular maintenance',
-            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address maintenance requirements before they disrupt daily operations.',
+            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address <a href="/it-support/proactive-it-maintenance" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">maintenance requirements</a> before they disrupt daily operations.',
+            descriptionIsHtml: true,
             impact: 'Onsite IT Support'
           }
         ],
@@ -340,7 +347,8 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'What types of hardware issues can your onsite engineers fix?',
-            answer: 'Our engineers diagnose and resolve motherboards, power supplies, failed storage drives, damaged network interfaces, docking station faults, and desktop hardware malfunctions with certified diagnostic tools.'
+            answer: 'Our engineers diagnose and resolve motherboards, power supplies, failed storage drives, damaged network interfaces, docking station faults, and <a href="/it-support/hardware-repair-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">desktop hardware malfunctions</a> with certified diagnostic tools.',
+            answerIsHtml: true
           },
           {
             question: 'Can you assist with office workstation moves and new equipment setups?',
@@ -367,7 +375,8 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'technical-support',
         metaTitle: 'Technical Support Services UK | Business IT Support – TechSteps',
-        metaDescription: 'Get reliable technical support services in the UK. TechSteps assists businesses with computer troubleshooting, software support, network issues and system maintenance.',
+        htmlTitle: 'Technical Support UK | TechSteps',
+        metaDescription: 'Technical Support from TechSteps UK. Fully compliant and certified. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies.',
         keywords: [
           'Technical Support Services UK',
           'Business Technical Support UK',
@@ -415,13 +424,15 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Network issues disrupt business connectivity',
-            description: 'Identifying connection failures, network access problems and configuration issues affecting workplace systems.',
+            description: 'Identifying connection failures, <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network access problems</a> and configuration issues affecting workplace systems.',
+            descriptionIsHtml: true,
             impact: 'Network Connectivity Assistance'
           },
           {
             number: '04',
             title: 'Email and application access problems occur',
-            description: 'Resolving account access, email configuration and application login issues to maintain uninterrupted employee access.',
+            description: 'Resolving account access, <a href="/it-support/email-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">email configuration</a> and application login issues to maintain uninterrupted employee access.',
+            descriptionIsHtml: true,
             impact: 'Application & Email Support'
           }
         ],
@@ -506,7 +517,8 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'Do you support both Windows and Mac environments?',
-            answer: 'Yes. Our technical specialists provide full support for Windows 10/11, macOS, and hybrid multi-platform corporate environments.'
+            answer: 'Yes. Our technical specialists provide full support for <a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows 10/11</a>, macOS, and hybrid multi-platform corporate environments.',
+            answerIsHtml: true
           },
           {
             question: 'Can you help liaise directly with our third-party software vendors?',
@@ -561,7 +573,8 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '03',
                     title: 'Mysterious network packet loss or VoIP call dropouts',
-                    description: 'Wireshark packet inspection, QoS queue auditing, and hop-by-hop latency tracing to pinpoint degraded network links.'
+                    description: '<a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wireshark packet inspection</a>, QoS queue auditing, and hop-by-hop latency tracing to pinpoint degraded network links.',
+                    descriptionIsHtml: true
           },
           {
                     number: '04',
@@ -591,7 +604,8 @@ export const itSupportCategories: ITCategory[] = [
         faqs: [
           {
             question: 'What happens if a workstation cannot be repaired software-wise?',
-            answer: 'If hardware fault is confirmed, we immediately stage a loan unit or replace the faulty SSD/motherboard/RAM from our certified hardware inventory.'
+            answer: 'If hardware fault is confirmed, we immediately stage a loan unit or replace the faulty SSD/motherboard/RAM from our <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">certified hardware inventory</a>.',
+            answerIsHtml: true
           }
         ]
       }
@@ -606,7 +620,8 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'office-it-setup',
         metaTitle: 'Office IT Setup Services UK | Business IT Installation – TechSteps',
-        metaDescription: 'Set up your workplace with professional office IT setup services in the UK. TechSteps provides workstation installation, network setup, Wi-Fi configuration and office equipment installation.',
+        htmlTitle: 'Office IT Setup Services UK | TechSteps',
+        metaDescription: 'Office IT Setup from TechSteps UK. Trusted by UK businesses and public sector bodies. Full chain of custody on every job. Certified, secure and fully audited.',
         keywords: [
           'Office IT Setup Services UK',
           'Office IT Installation UK',
@@ -737,7 +752,8 @@ export const itSupportCategories: ITCategory[] = [
         faqs: [
           {
             question: 'How early should we plan our office IT setup before moving in?',
-            answer: 'We recommend engaging our IT setup team 3 to 6 weeks in advance of your move-in or expansion date to allow for site surveys, ISP line coordination, and equipment procurement.'
+            answer: 'We recommend engaging our IT setup team 3 to 6 weeks in advance of your move-in or expansion date to allow for site surveys, ISP line coordination, and <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">equipment procurement</a>.',
+            answerIsHtml: true
           },
           {
             question: 'Can you carry out office IT setups outside of business hours or on weekends?',
@@ -753,11 +769,13 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How do you handle office network and Wi-Fi setup?',
-            answer: 'We deploy structured data cabling (Cat6/Cat6a), install comms racks and PoE switches, and configure high-density enterprise Wi-Fi 6 access points with segregated corporate and guest networks.'
+            answer: 'We deploy structured data cabling (Cat6/Cat6a), install comms racks and PoE switches, and configure high-density enterprise <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wi-Fi 6 access points</a> with segregated corporate and guest networks.',
+            answerIsHtml: true
           },
           {
             question: 'Can you install printers, copiers, and network storage during setup?',
-            answer: 'Yes. We connect network printers, configure centralized print drivers, and set up local NAS or secure cloud storage access across all user accounts.'
+            answer: 'Yes. We connect network printers, configure <a href="/it-support/printer-support-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">centralized print drivers</a>, and set up local NAS or secure cloud storage access across all user accounts.',
+            answerIsHtml: true
           },
           {
             question: 'What happens if an employee experiences an issue on day one?',
@@ -789,7 +807,7 @@ export const itSupportCategories: ITCategory[] = [
           'Decommissioning and sanitisation of legacy office space'
         ],
         sla: 'Weekend turnaround with Day-1 go-live guarantee',
-        customRoute: '/moving-relocation-services',
+        customRoute: '/services/relocation',
                 scenariosHeading: 'When Office IT Relocation Makes a Difference',
         scenarios: [
           {
@@ -841,6 +859,7 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'it-infrastructure-support',
+        htmlTitle: 'IT Infrastructure Support Services UK | TechSteps',
         name: 'IT Infrastructure Support',
         category: 'Office IT Support',
         categorySlug: 'office-it-support',
@@ -856,7 +875,7 @@ export const itSupportCategories: ITCategory[] = [
           'Comms cabinet audit, re-termination, and aesthetic dressing',
           'UPS battery runtime testing and load simulation',
           'Environmental temperature and humidity sensor integration',
-          'Core and distribution switch firmware updates'
+          'Core and distribution <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">switch firmware updates</a>'
         ],
         sla: '24/7 infrastructure telemetry monitoring',
                 scenariosHeading: 'When IT Infrastructure Support Makes a Difference',
@@ -879,7 +898,8 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '04',
                     title: 'Server room environmental & UPS battery alerts',
-                    description: 'Inspecting cooling efficiency, sensor telemetry, automatic transfer switches (ATS), and UPS runtime reserves.'
+                    description: 'Inspecting cooling efficiency, <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">sensor telemetry</a>, automatic transfer switches (ATS), and UPS runtime reserves.',
+                    descriptionIsHtml: true
           }
 ],
         scopeHeading: "Know What's Covered Before Work Begins",
@@ -911,7 +931,8 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'printer-support-services',
         metaTitle: 'Printer Support Services UK | Business Printer Support – TechSteps',
-        metaDescription: 'Get reliable printer support services in the UK. TechSteps provides printer troubleshooting, driver installation, network configuration and maintenance for businesses.',
+        htmlTitle: 'Printer Support Services UK | TechSteps',
+        metaDescription: 'Printer Support Services from TechSteps UK. Certified, secure and fully audited. Clear reporting and certification. Full chain of custody on every job.',
         keywords: [
           'Printer Support Services UK',
           'Business Printer Support UK',
@@ -947,7 +968,8 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Office printers are unavailable across the network',
-            description: 'Troubleshooting network connections, printer settings and queue errors to restore printing access.',
+            description: 'Troubleshooting <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network connections</a>, printer settings and queue errors to restore printing access.',
+            descriptionIsHtml: true,
             impact: 'Network Printer Support'
           },
           {
@@ -1049,7 +1071,8 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How do you set up wireless and mobile printing?',
-            answer: 'We configure enterprise AirPrint, Wi-Fi Direct, and secure mobile printing profiles so staff can print seamlessly and securely from laptops, tablets, and smartphones.'
+            answer: 'We configure enterprise AirPrint, <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wi-Fi Direct</a>, and secure mobile printing profiles so staff can print seamlessly and securely from laptops, tablets, and smartphones.',
+            answerIsHtml: true
           },
           {
             question: 'Can you deploy printers automatically across multiple computers?',
@@ -1065,7 +1088,8 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How quickly can a technician assist with an urgent printer issue?',
-            answer: 'We provide priority remote assistance within 15 minutes for urgent print stoppage, and can dispatch onsite technicians across the UK if hardware replacement or physical maintenance is required.'
+            answer: 'We provide priority remote assistance within 15 minutes for urgent print stoppage, and can dispatch <a href="/it-support/onsite-it-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">onsite technicians</a> across the UK if hardware replacement or physical maintenance is required.',
+            answerIsHtml: true
           }
         ]
       }
@@ -1080,7 +1104,8 @@ export const itSupportCategories: ITCategory[] = [
             {
         slug: 'laptop-support',
         metaTitle: 'Laptop Support Services UK | Business Laptop Repairs – TechSteps',
-        metaDescription: 'Get professional laptop support services in the UK. TechSteps provides laptop troubleshooting, hardware repairs, software updates, and performance support for businesses.',
+        htmlTitle: 'Laptop Support Services UK | TechSteps',
+        metaDescription: 'Laptop Support from TechSteps UK. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies. Full chain of custody on every job.',
         keywords: [
           'Laptop Support Services UK',
           'Business Laptop Repairs UK',
@@ -1105,7 +1130,7 @@ export const itSupportCategories: ITCategory[] = [
           'Support device management and enrolment'
         ],
         features: [
-          'Windows and macOS setup',
+          '<a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows and macOS</a> setup',
           'SSD and RAM upgrades',
           'Battery and overheating diagnostics',
           'Temporary laptop support during repairs'
@@ -1341,7 +1366,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Repair Work',
-            description: 'We apply tested settings, replacement parts, firmware updates or patches.'
+            description: 'We apply tested settings, replacement parts, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates or patches</a>.'
           },
           {
             step: 4,
@@ -1356,7 +1381,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             stage: 'Pre-work',
             title: 'Fault diagnosis and parts sourcing',
-            description: 'We trace the fault to component level, source parts and ask for your approval first.'
+            description: 'We trace the fault to component level, <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">source parts</a> and ask for your approval first.'
           },
           {
             stage: 'Active',
@@ -1410,7 +1435,7 @@ export const itSupportCategories: ITCategory[] = [
         featuresHeading: 'Core Installation Capabilities',
         features: [
           'Server, rack and power unit installation',
-          'Switch, router and firewall setup',
+          'Switch, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">router and firewall setup</a>',
           'Desktop, laptop and peripheral deployment',
           'Structured cabling, port labelling and connectivity testing'
         ],
@@ -1428,7 +1453,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Office relocation requiring network equipment setup',
-            description: 'We reconnect switches, routers and access points, then test connectivity across your workspace.',
+            description: 'We reconnect switches, routers and <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">access points</a>, then test connectivity across your workspace.',
             impact: 'Hands-On Engineering'
           },
           {
@@ -1526,6 +1551,7 @@ export const itSupportCategories: ITCategory[] = [
       },
       {
         slug: 'it-equipment-procurement',
+        htmlTitle: 'IT Equipment Procurement UK | TechSteps',
         name: 'IT Equipment Procurement',
         category: 'Hardware Support',
         categorySlug: 'hardware-support',
@@ -1564,7 +1590,7 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '04',
                     title: 'Procuring software licensing with volume corporate discounts',
-                    description: 'Consolidating Microsoft 365, Adobe Creative Cloud, and endpoint security licenses under unified co-termed agreements.'
+                    description: 'Consolidating <a href="/it-support/microsoft-365-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Microsoft 365</a>, Adobe Creative Cloud, and endpoint security licenses under unified co-termed agreements.'
           }
 ],
         scopeHeading: "Know What's Covered Before Work Begins",
@@ -1579,7 +1605,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
                     title: 'Order tracking & asset tagging',
-                    description: 'Track logistics, pre-record device serial numbers, and apply custom asset barcode labels prior to delivery.'
+                    description: 'Track logistics, pre-record device serial numbers, and apply custom <a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">asset barcode labels</a> prior to delivery.'
           },
           {
                     title: 'Warranty & support registration',
@@ -1604,7 +1630,7 @@ export const itSupportCategories: ITCategory[] = [
       {
         slug: 'software-installation',
         metaTitle: 'Software Installation Services UK | TechSteps',
-        metaDescription: 'Get reliable software installation services UK businesses trust. TechSteps delivers automated deployment, application configuration, licence management and support.',
+        metaDescription: 'Software Installation from TechSteps UK. Fully compliant and certified. Trusted by UK businesses and public sector bodies. Request a free quote today.',
         keywords: [
           'Business Software Installation UK',
           'Enterprise Software Deployment UK',
@@ -1653,7 +1679,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Removing conflicting software versions during application upgrades',
-            description: 'Uninstalling outdated applications, removing residual configuration files, and deploying updated software with the latest vendor patches.'
+            description: 'Uninstalling outdated applications, removing residual configuration files, and deploying updated software with the latest <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">vendor patches</a>.'
           }
         ],
         workflowSteps: [
@@ -1682,7 +1708,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Software compatibility & licence assessment',
-            description: 'Check device specifications, operating system requirements, application dependencies, and software licence availability before deployment.'
+            description: 'Check device specifications, <a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">operating system</a> requirements, application dependencies, and software licence availability before deployment.'
           },
           {
             title: 'Managed software deployment',
@@ -1736,7 +1762,7 @@ export const itSupportCategories: ITCategory[] = [
       {
         slug: 'operating-system-support',
         metaTitle: 'Operating System Support Services UK | TechSteps',
-        metaDescription: 'Get reliable operating system support services UK businesses need. TechSteps provides Windows migrations, macOS upgrades, Linux support and OS maintenance.',
+        metaDescription: 'Operating System Support from TechSteps UK. GDPR-compliant service. Certified, secure and fully audited. Trusted by UK businesses and public sector bodies.',
         keywords: [
           'Operating System Support UK',
           'Managed OS Support Services',
@@ -1781,7 +1807,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Supporting mixed operating system environments across business devices',
-            description: 'Managing Windows and macOS environments, standardizing security configurations, enforcing encryption policies, and maintaining consistent access controls.'
+            description: 'Managing <a href="/it-support/laptop-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows and macOS</a> environments, standardizing security configurations, enforcing encryption policies, and maintaining consistent access controls.'
           },
           {
             number: '04',
@@ -1823,7 +1849,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Security updates & OS configuration',
-            description: 'Install the latest cumulative security updates, configure BitLocker/FileVault encryption, and apply appropriate operating system security policies.'
+            description: 'Install the latest <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">cumulative security updates</a>, configure BitLocker/FileVault encryption, and apply appropriate operating system security policies.'
           },
           {
             title: 'Performance testing & validation',
@@ -1915,7 +1941,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Configuring business email, shared calendars, and meeting rooms',
-            description: 'Setting up Exchange Online shared mailboxes, calendar delegation, Send As permissions, and Microsoft Teams meeting room scheduling.'
+            description: 'Setting up <a href="/it-support/email-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Exchange Online</a> shared mailboxes, calendar delegation, Send As permissions, and Microsoft Teams meeting room scheduling.'
           },
           {
             number: '04',
@@ -1953,7 +1979,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Microsoft 365 administration & configuration',
-            description: 'Apply required configurations across Entra ID, Exchange Online, SharePoint, Teams, and Intune using established security and administration practices.'
+            description: 'Apply required configurations across Entra ID, Exchange Online, SharePoint, Teams, and <a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Intune</a> using established security and administration practices.'
           },
           {
             title: 'Application access & functionality testing',
@@ -2044,7 +2070,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Outlook repeatedly requesting passwords or experiencing performance issues',
-            description: 'Troubleshooting authentication errors, repairing Outlook profiles, clearing corrupted credentials, and resolving OST synchronization and application performance issues.'
+            description: 'Troubleshooting authentication errors, repairing <a href="/it-support/microsoft-365-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Outlook</a> profiles, clearing corrupted credentials, and resolving OST synchronization and application performance issues.'
           },
           {
             number: '03',
@@ -2071,7 +2097,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Configuration & Resolution',
-            description: 'Implementation of tested email settings, DNS authentication records, mailbox configurations, spam filtering, and required security updates.'
+            description: 'Implementation of tested email settings, DNS authentication records, mailbox configurations, spam filtering, and required <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">security updates</a>.'
           },
           {
             step: 4,
@@ -2148,7 +2174,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Network Support',
         categorySlug: 'network-support',
         metaTitle: 'Network Troubleshooting Services UK | TechSteps',
-        metaDescription: 'Techsteps provides network troubleshooting services in the UK, identifying connection problems, fixing network faults and maintaining reliable business connectivity.',
+        metaDescription: 'Network Troubleshooting from TechSteps UK. Nationwide UK coverage. Trusted by UK businesses and public sector bodies. Full chain of custody on every job.',
         keywords: [
           'Network Troubleshooting UK',
           'Business Network Support Services',
@@ -2181,7 +2207,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Office-wide internet connectivity failures disrupting business operations',
-            description: 'Investigating ISP connectivity problems, router failures, gateway configuration errors, and WAN interruptions to restore reliable internet access.'
+            description: 'Investigating ISP connectivity problems, router failures, gateway configuration errors, and <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">WAN interruptions</a> to restore reliable internet access.'
           },
           {
             number: '02',
@@ -2191,7 +2217,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Remote employees experiencing corporate VPN connectivity failures',
-            description: 'Investigating VPN authentication errors, firewall restrictions, certificate issues, and routing configurations to restore secure remote network access.'
+            description: 'Investigating VPN authentication errors, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firewall restrictions</a>, certificate issues, and routing configurations to restore secure remote network access.'
           },
           {
             number: '04',
@@ -2213,7 +2239,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Technical Resolution',
-            description: 'Implementation of tested network configurations, routing corrections, firmware updates, and required hardware or connectivity repairs.'
+            description: 'Implementation of tested network configurations, routing corrections, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and required hardware or connectivity repairs.'
           },
           {
             step: 4,
@@ -2282,7 +2308,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Network Support',
         categorySlug: 'network-support',
         metaTitle: 'Wi-Fi Support Services UK | TechSteps',
-        metaDescription: 'Get reliable Wi-Fi support services UK businesses trust. TechSteps improves wireless coverage, resolves connectivity issues and secures business networks.',
+        metaDescription: 'Wi-Fi Support from TechSteps UK. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies. Full chain of custody on every job.',
         keywords: [
           'Business Wi-Fi Support UK',
           'Managed Wi-Fi Services UK',
@@ -2332,7 +2358,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Guest wireless access creating security risks for internal business networks',
-            description: 'Configuring separate guest networks, VLAN segmentation, client isolation, and secure access controls to protect corporate systems and connected devices.'
+            description: 'Configuring separate guest networks, <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">VLAN segmentation</a>, client isolation, and secure access controls to protect corporate systems and connected devices.'
           }
         ],
         workflowSteps: [
@@ -2349,7 +2375,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Configuration & Resolution',
-            description: 'Implementation of tested wireless settings, access point adjustments, firmware updates, and required hardware replacements to improve connectivity.'
+            description: 'Implementation of tested wireless settings, access point adjustments, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and required hardware replacements to improve connectivity.'
           },
           {
             step: 4,
@@ -2418,7 +2444,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Network Support',
         categorySlug: 'network-support',
         metaTitle: 'Router & Firewall Support Services UK | TechSteps',
-        metaDescription: 'Get reliable router and firewall support services UK businesses need. TechSteps provides firewall management, VPN configuration, network security and troubleshooting.',
+        metaDescription: 'Router Firewall Support from TechSteps UK. Trusted by UK businesses and public sector bodies. Full chain of custody on every job. Contact our UK team.',
         keywords: [
           'Router Support Services UK',
           'Firewall Support Services UK',
@@ -2451,7 +2477,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'New branch office seeking secure site-to-site VPN tunnel',
-            description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with BGP dynamic routing and automatic failover.'
+            description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">BGP dynamic routing</a> and automatic failover.'
           },
           {
             number: '02',
@@ -2483,7 +2509,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Permanent Resolution',
-            description: 'Implementation of proven configurations, component swaps, firmware updates, or patches.'
+            description: 'Implementation of proven configurations, component swaps, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, or patches.'
           },
           {
             step: 4,
@@ -2592,7 +2618,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Network switch failure disrupting connectivity across office departments',
-            description: 'Investigating switch stack issues, restoring network connectivity, checking configuration backups, and verifying link aggregation and port-channel settings.'
+            description: 'Investigating switch stack issues, restoring <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network connectivity</a>, checking configuration backups, and verifying link aggregation and port-channel settings.'
           },
           {
             number: '03',
@@ -2619,7 +2645,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Network Configuration & Resolution',
-            description: 'Implementation of approved VLAN changes, routing configurations, switch replacements, firmware updates, and connectivity improvements.'
+            description: 'Implementation of approved VLAN changes, routing configurations, switch replacements, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and connectivity improvements.'
           },
           {
             step: 4,
@@ -2631,7 +2657,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Physical & logical network assessment',
-            description: 'Review network cabling, fibre links, VLAN assignments, switch configurations, routing paths, and WAN connectivity across supported locations.'
+            description: 'Review <a href="/it-support/hardware-installation-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network cabling</a>, fibre links, VLAN assignments, switch configurations, routing paths, and WAN connectivity across supported locations.'
           },
           {
             title: 'Switching, routing & configuration',
@@ -2696,7 +2722,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
         metaTitle: 'Proactive IT Maintenance Services UK | TechSteps',
-        metaDescription: 'Improve IT performance with proactive IT maintenance services UK businesses trust. TechSteps provides system monitoring, updates, security checks and preventive support.',
+        metaDescription: 'Proactive IT Maintenance from TechSteps UK. Clear reporting and certification. Trusted by UK businesses and public sector bodies. Book your service today.',
         keywords: [
           'Proactive IT Maintenance UK',
           'Managed IT Maintenance Services UK',
@@ -2745,7 +2771,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Unpatched systems increasing security risks outside office hours',
-            description: 'Scheduling critical Microsoft and third-party software patches during approved maintenance windows, followed by system checks and rollback procedures where required.'
+            description: 'Scheduling critical Microsoft and third-party <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">software patches</a> during approved maintenance windows, followed by system checks and rollback procedures where required.'
           }
         ],
         workflowSteps: [
@@ -2782,7 +2808,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'System performance & service verification',
-            description: 'Confirm that system services, antivirus updates, monitoring agents, and backup processes are operating correctly following scheduled maintenance.'
+            description: 'Confirm that system services, antivirus updates, <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">monitoring agents</a>, and backup processes are operating correctly following scheduled maintenance.'
           },
           {
             title: 'IT maintenance report',
@@ -2831,7 +2857,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
         metaTitle: 'IT Monitoring Services UK | TechSteps',
-        metaDescription: 'Get reliable IT monitoring services UK businesses need. TechSteps monitors servers, networks, endpoints and cloud systems to identify issues and reduce downtime.',
+        metaDescription: 'IT Monitoring from TechSteps UK. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies. Full chain of custody on every job.',
         keywords: [
           'IT Monitoring UK',
           'Managed IT Monitoring Services UK',
@@ -2881,7 +2907,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Network connectivity deteriorating before a complete service outage',
-            description: 'Continuous network monitoring identifies rising latency, packet loss, and connection failures; engineers investigate potential faults and coordinate with the ISP when required.'
+            description: 'Continuous <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network monitoring</a> identifies rising latency, packet loss, and connection failures; engineers investigate potential faults and coordinate with the ISP when required.'
           }
         ],
         workflowSteps: [
@@ -2910,7 +2936,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Monitoring agent deployment',
-            description: 'Install approved monitoring agents across endpoints, servers, firewalls, and supported cloud services to collect system health and performance information.'
+            description: 'Install approved monitoring agents across endpoints, servers, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firewalls</a>, and supported cloud services to collect system health and performance information.'
           },
           {
             title: 'Alert configuration & threshold management',
@@ -2967,7 +2993,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
         metaTitle: 'Patch Management Services UK | TechSteps',
-        metaDescription: 'Secure business systems with Patch Management Services UK. TechSteps tests and deploys software updates to reduce vulnerabilities and maintain compliance.',
+        metaDescription: 'Patch Management from TechSteps UK. Certified, secure and fully audited. Trusted by UK businesses and public sector bodies. Speak to our UK team today.',
         keywords: [
           'Managed Patch Management Services UK',
           'Business Patch Management UK',
@@ -3007,7 +3033,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Business applications running outdated versions across employee devices',
-            description: 'Managing updates for applications such as Chrome, Zoom, and Adobe through centralized deployment, reducing reliance on individual users to install updates.'
+            description: 'Managing updates for applications such as Chrome, Zoom, and Adobe through <a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">centralized deployment</a>, reducing reliance on individual users to install updates.'
           },
           {
             number: '03',
@@ -3058,7 +3084,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Support: Ongoing Monitoring',
-            description: 'Ongoing patch monitoring, monthly security review, vendor bulletin analysis, and audit documentation generation.'
+            description: 'Ongoing <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">patch monitoring</a>, monthly security review, vendor bulletin analysis, and audit documentation generation.'
           }
         ],
         faqs: [
@@ -3106,7 +3132,7 @@ export const itSupportCategories: ITCategory[] = [
         category: 'Managed IT Support',
         categorySlug: 'managed-it-support',
         metaTitle: 'IT AMC Services UK | Annual IT Support Contracts',
-        metaDescription: 'Choose reliable IT AMC Services UK businesses trust. TechSteps provides managed IT support, on-site maintenance, dedicated account management and predictable costs.',
+        metaDescription: 'IT AMC Services from TechSteps UK. Request a free quote today. Trusted by UK businesses and public sector bodies. Certified, secure and fully audited.',
         keywords: [
           'Annual Maintenance Contract Services UK',
           'IT Annual Maintenance Contracts UK',
@@ -3141,7 +3167,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Managing IT costs through a predictable monthly support agreement',
-            description: 'Combining remote troubleshooting, on-site engineer visits, and scheduled maintenance into an agreed monthly contract to help control unexpected support expenditure.'
+            description: 'Combining <a href="/it-support/remote-it-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">remote troubleshooting</a>, on-site engineer visits, and scheduled maintenance into an agreed monthly contract to help control unexpected support expenditure.'
           },
           {
             number: '02',
@@ -3193,7 +3219,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Ongoing support & preventive maintenance',
-            description: 'Delivery of day-to-day helpdesk assistance, agreed system maintenance, software patching, and scheduled on-site support throughout the contract.'
+            description: 'Delivery of day-to-day helpdesk assistance, agreed system maintenance, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">software patching</a>, and scheduled on-site support throughout the contract.'
           },
           {
             title: 'Quarterly management reporting & reviews',
@@ -3250,12 +3276,14 @@ export function getITServiceBySlug(slug: string): ITSubService | undefined {
   return allITSubServices.find((s) => s.slug === slug);
 }
 
-export function getITServiceExpandedFaqs(service: ITSubService): { question: string; answer: string }[] {
+export function getITServiceExpandedFaqs(service: ITSubService): { question: string; answer: string; answerIsHtml?: boolean }[] {
   const specificFaqs = service.faqs || [];
   if (specificFaqs.length >= 8) {
     return specificFaqs;
   }
 
+  const linksAnnualMaintenanceContracts = service.slug === 'it-troubleshooting'
+    || service.slug === 'it-infrastructure-support';
   const commonEnterpriseFaqs = [
     {
       question: `What SLA response times do you guarantee for ${service.name}?`,
@@ -3279,7 +3307,10 @@ export function getITServiceExpandedFaqs(service: ITSubService): { question: str
     },
     {
       question: `What contract terms apply to ${service.name}? Are there long-term tie-ins?`,
-      answer: `We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.`
+      answer: linksAnnualMaintenanceContracts
+        ? 'We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized <a href="/it-support/it-amc-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Annual Maintenance Contracts</a> (AMC) with fixed fees.'
+        : `We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.`,
+      answerIsHtml: linksAnnualMaintenanceContracts
     },
     {
       question: `How do our staff log support tickets and track resolution status?`,

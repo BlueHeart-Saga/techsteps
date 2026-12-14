@@ -15,6 +15,15 @@ const currentPath = Astro.url.pathname;
 const isPathActive = (href: string) => {
   return currentPath === href || currentPath === `${href}/`;
 };
+
+const subserviceLabelOverrides: Record<string, string> = {
+  'office-it-setup': 'Office IT Setup Services',
+  'laptop-support': 'Laptop Support Services',
+  'technical-support': 'Technical Support Services',
+  'hardware-repair-services': 'Hardware Repair Services',
+  'hardware-installation-services': 'Hardware Installation Services',
+  'printer-support-services': 'Printer Support Services',
+};
 ---
 
 <!-- =========================================================
@@ -98,7 +107,7 @@ const isPathActive = (href: string) => {
                         : 'text-slate-800 hover:bg-[#EAF5F1]/85 hover:text-[#07572F]'
                     }`}
                   >
-                    <span class="truncate">{subservice.name}</span>
+                    <span class="truncate">{subserviceLabelOverrides[subservice.slug] || subservice.name}</span>
                     <span class="text-sm font-bold text-[#07572F] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-150 shrink-0 ml-2" aria-hidden="true">
                       &rarr;
                     </span>

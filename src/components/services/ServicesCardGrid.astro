@@ -22,6 +22,12 @@ interface Props {
   eyebrow?: string;
   heading?: string;
   description?: string;
+  descriptionLinkText?: string;
+  descriptionLinkHref?: string;
+  descriptionLinkHoverUnderline?: boolean;
+  collectionDescriptionLinkText?: string;
+  collectionDescriptionLinkHref?: string;
+  collectionDescriptionLinkHoverUnderline?: boolean;
   viewAllText?: string;
   viewAllLink?: string;
   showCollectionSection?: boolean;
@@ -34,6 +40,12 @@ const {
   eyebrow = homePage?.services?.eyebrow || 'OUR SERVICES',
   heading: propHeading,
   description: propDescription,
+  descriptionLinkText,
+  descriptionLinkHref,
+  descriptionLinkHoverUnderline = false,
+  collectionDescriptionLinkText,
+  collectionDescriptionLinkHref,
+  collectionDescriptionLinkHoverUnderline = false,
   viewAllText = 'Explore Our Services ',
   viewAllLink = homePage?.services?.viewAllLink || '/services',
   showCollectionSection = true,
@@ -47,6 +59,18 @@ const heading = (!propHeading || propHeading === 'Services For The Complete Busi
   : propHeading;
 
 const description = propDescription || homePage?.services?.description || defaultDescription;
+const descriptionLinkIndex = descriptionLinkText ? description.indexOf(descriptionLinkText) : -1;
+const collectionDescription = 'From laptops and computers to servers and office electronics, TechSteps makes IT equipment disposal simple, secure and sustainable. Explore our collection services and give your unwanted technology a responsible next step.';
+const collectionDescriptionLinkIndex = collectionDescriptionLinkText
+  ? collectionDescription.indexOf(collectionDescriptionLinkText)
+  : -1;
+
+if (descriptionLinkText && descriptionLinkHref && descriptionLinkIndex < 0) {
+  console.warn(`[ServicesCardGrid] Description link text "${descriptionLinkText}" was not found.`);
+}
+if (collectionDescriptionLinkText && collectionDescriptionLinkHref && collectionDescriptionLinkIndex < 0) {
+  console.warn(`[ServicesCardGrid] Collection description link text "${collectionDescriptionLinkText}" was not found.`);
+}
 
 
 
@@ -175,7 +199,15 @@ const items = services
       
       {description && (
         <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {description}
+          {descriptionLinkText && descriptionLinkHref && descriptionLinkIndex >= 0 ? (
+            <>
+              {description.slice(0, descriptionLinkIndex)}
+              <a href={descriptionLinkHref} class={`text-[#146B5C] font-semibold ${descriptionLinkHoverUnderline ? 'hover:underline hover:underline-offset-2' : 'underline underline-offset-2'} hover:text-[#0D5549] transition-colors`}>
+                {descriptionLinkText}
+              </a>
+              {description.slice(descriptionLinkIndex + descriptionLinkText.length)}
+            </>
+          ) : description}
         </p>
       )}
     </header>
@@ -270,7 +302,15 @@ const items = services
             Free IT Equipment Collection for UK Businesses
           </h3>
           <p class="text-slate-600 text-sm sm:text-base lg:text-[16.5px] leading-relaxed max-w-2xl mx-auto font-normal">
-            From laptops and computers to servers and office electronics, TechSteps makes IT equipment disposal simple, secure and sustainable. Explore our collection services and give your unwanted technology a responsible next step.
+            {collectionDescriptionLinkText && collectionDescriptionLinkHref && collectionDescriptionLinkIndex >= 0 ? (
+              <>
+                {collectionDescription.slice(0, collectionDescriptionLinkIndex)}
+                <a href={collectionDescriptionLinkHref} class={`text-[#146B5C] font-semibold ${collectionDescriptionLinkHoverUnderline ? 'hover:underline hover:underline-offset-2' : 'underline underline-offset-2'} hover:text-[#0D5549] transition-colors`}>
+                  {collectionDescriptionLinkText}
+                </a>
+                {collectionDescription.slice(collectionDescriptionLinkIndex + collectionDescriptionLinkText.length)}
+              </>
+            ) : collectionDescription}
           </p>
         </div>
 

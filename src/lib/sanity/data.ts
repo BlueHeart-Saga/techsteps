@@ -75,7 +75,7 @@ export const siteSettings: SiteSettings = {
     { label: 'Information Management', url: '/information-management', linkType: 'internal' },
     { label: 'IT Lifecycle Services & Destruction', url: '/it-lifecycle-services-destruction', linkType: 'internal' },
     { label: 'Secure Shredding & Document Integrity', url: '/secure-shredding-document-integrity', linkType: 'internal' },
-    { label: 'Moving & Relocation Services', url: '/moving-relocation-services', linkType: 'internal' },
+    { label: 'Moving & Relocation Services', url: '/services/relocation', linkType: 'internal' },
     { label: 'All Services', url: '/services', linkType: 'internal' },
   ],
   footerSectors: [
@@ -246,7 +246,7 @@ export const divisions: Division[] = [
     aboutBadge: 'Specialist Relocation Solutions',
     aboutTitle: 'Zero-Downtime Relocations for Mission-Critical Facilities',
     aboutParagraphs: [
-      'Relocating complex enterprise technology, specialised laboratories, historical archives, or entire corporate headquarters demands rigorous planning and specialist execution.',
+      'Relocating complex enterprise technology, specialised laboratories, historical archives, or entire <a href="/services/business-relocations-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">corporate headquarters</a> demands rigorous planning and specialist execution.',
       'Techsteps delivers complete end-to-end relocation management, combining security-vetted personnel, shock-absorbent anti-static logistics, and strict chain-of-custody protocols.',
     ],
     strategicValue: {
@@ -310,6 +310,7 @@ export const services: Service[] = [
     relatedServices: ['document-scanning', 'vault-storage', 'digital-mailroom'],
     relatedSectors: ['finance', 'nhs', 'central-government'],
     metaTitle: 'Document Storage Services UK | Secure Archival & Rapid Recall | Techsteps',
+    htmlTitle: 'Document Storage Services UK | TechSteps',
     metaDescription: 'Secure, climate-controlled off-site document archive storage across the UK. Barcoded tracking, BS 4971 certified vaults, and rapid scan-on-demand services.',
   },
   {
@@ -347,6 +348,7 @@ export const services: Service[] = [
     relatedServices: ['vault-storage', 'document-storage', 'ultra-secure-hard-drive-destruction'],
     relatedSectors: ['finance', 'defence'],
     metaTitle: 'Off-Site Tape & Media Storage UK | Climate-Controlled Vaults | Techsteps',
+    htmlTitle: 'Tape Media Storage Services UK | TechSteps',
     metaDescription: 'Specialist magnetic tape and digital media archive storage. LTO tape rotation, gaseous fire suppression, and strict disaster recovery SLAs.',
   },
   {
@@ -384,6 +386,7 @@ export const services: Service[] = [
     relatedServices: ['heritage-relocations-storage', 'document-storage', 'vault-storage'],
     relatedSectors: ['central-government'],
     metaTitle: 'Heritage & Conservation Storage UK | Museum Archive Preservation | Techsteps',
+    htmlTitle: 'Heritage Storage Services UK | TechSteps',
     metaDescription: 'Conservation-grade archive storage compliant with BS 4971. Specialized protection for rare books, art collections, and national heritage assets.',
   },
   {
@@ -421,6 +424,7 @@ export const services: Service[] = [
     relatedServices: ['tape-media-storage', 'document-storage', 'heritage-storage'],
     relatedSectors: ['defence', 'finance', 'central-government'],
     metaTitle: 'High-Security Vault Storage UK | Biometric Secure Facility | Techsteps',
+    htmlTitle: 'Vault Storage Services UK | TechSteps',
     metaDescription: 'Maximum-security vault storage for high-value intellectual property, sensitive documents, and legal deeds. Grade VI EN 1143-1 certified security.',
   },
   {
@@ -437,7 +441,7 @@ export const services: Service[] = [
     keyBenefits: [
       'Full legal admissibility under BS 10008 (Evidential Weight and Legal Admissibility of Electronic Information)',
       'Automated metadata extraction (OCR, ICR, barcode extraction) for instantaneous search',
-      'Seamless API integration with SharePoint, OpenText, Box, and enterprise ERPs',
+      'Seamless <a href="/services/document-management-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">API integration</a> with SharePoint, OpenText, Box, and enterprise ERPs',
       'Option for secure post-scan confidential destruction or off-site vault storage',
     ],
     process: [
@@ -458,6 +462,7 @@ export const services: Service[] = [
     relatedServices: ['digital-mailroom', 'document-management', 'document-storage'],
     relatedSectors: ['nhs', 'finance', 'central-government'],
     metaTitle: 'Document Scanning Services UK | BS 10008 Certified Bureau | Techsteps',
+    htmlTitle: 'Document Scanning Services UK | TechSteps',
     metaDescription: 'High-volume document digitization and OCR scanning services. BS 10008 legal admissibility, instant metadata indexing, and cloud DMS export.',
   },
   {
@@ -495,6 +500,7 @@ export const services: Service[] = [
     relatedServices: ['document-scanning', 'document-management', 'document-storage'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Digital Mailroom Services UK | Inbound Mail Scanning & Routing | Techsteps',
+    htmlTitle: 'Digital Mailroom Services UK | TechSteps',
     metaDescription: 'Transform inbound post with Techsteps Digital Mailroom. Same-day scanning, automated classification, and secure delivery to remote teams.',
   },
   {
@@ -517,7 +523,7 @@ export const services: Service[] = [
     process: [
       { stepNumber: 1, title: 'Information Audit', description: 'We map your existing records architecture, classification, and retention risks.' },
       { stepNumber: 2, title: 'Policy Structuring', description: 'Establish legally defensible retention and disposal schedules.' },
-      { stepNumber: 3, title: 'Integration & Governance', description: 'Deploy unified indexing across physical vaults and digital cloud repositories.' },
+      { stepNumber: 3, title: 'Integration & Governance', description: 'Deploy unified indexing across <a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physical vaults</a> and digital cloud repositories.' },
       { stepNumber: 4, title: 'Continuous Compliance', description: 'Automated lifecycle alerts notify compliance officers when records reach retention limits.' },
     ],
     capabilities: [
@@ -532,6 +538,7 @@ export const services: Service[] = [
     relatedServices: ['document-storage', 'document-scanning', 'digital-mailroom'],
     relatedSectors: ['nhs', 'finance', 'central-government'],
     metaTitle: 'Enterprise Document Management UK | Records Retention & Compliance | Techsteps',
+    htmlTitle: 'Document Management Services UK | TechSteps',
     metaDescription: 'Holistic document management and records governance. Defensible retention scheduling, GDPR compliance, and seamless physical-to-digital records integration.',
   },
 
@@ -572,6 +579,7 @@ export const services: Service[] = [
     relatedServices: ['it-asset-disposition-services', 'ultra-secure-hard-drive-destruction', 'remarketing-recycling'],
     relatedSectors: ['defence', 'finance', 'nhs', 'central-government'],
     metaTitle: 'Secure IT Disposal UK | ADISA Certified IT Recycling | Techsteps',
+    htmlTitle: 'Secure IT Disposal Services UK | TechSteps',
     metaDescription: 'Secure IT disposal and WEEE recycling across the UK. ADISA certified data wiping, serial-tracked chain of custody, and zero-landfill guarantee.',
   },
   {
@@ -609,6 +617,7 @@ export const services: Service[] = [
     relatedServices: ['secure-it-disposal', 'it-asset-disposition-services', 'it-relocations-specialist'],
     relatedSectors: ['defence', 'finance', 'central-government'],
     metaTitle: 'Secure IT Collection Services UK | GPS Tracked Logistics | Techsteps',
+    htmlTitle: 'Secure Collection Services UK | TechSteps',
     metaDescription: 'Nationwide secure IT collection with GPS tracked vehicles, BS 7858 vetted crews, and tamper-evident roll-cage custody protocols.',
   },
   {
@@ -646,7 +655,8 @@ export const services: Service[] = [
     relatedServices: ['secure-it-disposal', 'remarketing-recycling', 'it-asset-management-services'],
     relatedSectors: ['finance', 'central-government', 'nhs'],
     metaTitle: 'IT Asset Disposition (ITAD) UK | Enterprise Hardware Lifecycle | Techsteps',
-    metaDescription: 'Enterprise IT Asset Disposition (ITAD) services. Maximize financial recovery, ensure ADISA-certified data security, and achieve carbon reduction targets.',
+    htmlTitle: 'IT Asset Disposition Services UK | TechSteps',
+    metaDescription: 'IT Asset Disposition Services from TechSteps UK. Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies. Contact us today.',
   },
   {
     id: 'srv-it-asset-management-services',
@@ -683,6 +693,7 @@ export const services: Service[] = [
     relatedServices: ['it-asset-disposition-services', 'secure-collection-services', 'secure-it-disposal'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'IT Asset Management (ITAM) UK | Hardware Logistics & Auditing | Techsteps',
+    htmlTitle: 'IT Asset Tracking Services UK | TechSteps',
     metaDescription: 'Streamline hardware lifecycles with Techsteps ITAM. Bonded staging, CMDB reconciliation, remote worker logistics, and lease-return management.',
   },
   {
@@ -720,6 +731,7 @@ export const services: Service[] = [
     relatedServices: ['it-asset-disposition-services', 'secure-it-disposal', 'simpler-recycling-services'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'IT Remarketing & E-Waste Recycling UK | Circular Value Recovery | Techsteps',
+    htmlTitle: 'Remarketing & Recycling Services UK | TechSteps',
     metaDescription: 'Transform retired IT equipment into corporate revenue. Ethical electronics refurbishment, component harvesting, and zero-landfill precious metal recovery.',
   },
   {
@@ -758,6 +770,7 @@ export const services: Service[] = [
     relatedServices: ['secure-it-disposal', 'on-site-shredding', 'it-asset-disposition-services'],
     relatedSectors: ['defence', 'central-government', 'finance', 'nhs'],
     metaTitle: 'Hard Drive Shredding UK | On-Site DIN 66399 Destruction | Techsteps',
+    htmlTitle: 'Ultra Secure Hard Drive Destruction UK | TechSteps',
     metaDescription: 'Ultra-secure hard drive destruction and degaussing. Mobile on-site shredding to DIN 66399 Level H-5 with witnessed serial-level certification.',
   },
 
@@ -797,6 +810,7 @@ export const services: Service[] = [
     relatedServices: ['on-site-shredding', 'off-site-shredding', 'document-storage'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Home Shredding Service UK | Remote Worker Confidential Waste | Techsteps',
+    htmlTitle: 'Home Shredding Services UK | TechSteps',
     metaDescription: 'Secure home shredding service for remote and hybrid teams. Pre-paid tamper-evident sacks, tracked collection, and certified confidential destruction.',
   },
   {
@@ -834,6 +848,7 @@ export const services: Service[] = [
     relatedServices: ['off-site-shredding', 'ultra-secure-hard-drive-destruction', 'home-shredding'],
     relatedSectors: ['finance', 'defence', 'central-government', 'nhs'],
     metaTitle: 'On-Site Shredding Services UK | Mobile Document Destruction | Techsteps',
+    htmlTitle: 'OnSite Shredding Services UK | TechSteps',
     metaDescription: 'Mobile on-site shredding services. Witnessed cross-cut destruction at your facility with BS EN 15713 certification and 100% recycling.',
   },
   {
@@ -871,6 +886,7 @@ export const services: Service[] = [
     relatedServices: ['on-site-shredding', 'document-storage', 'disposal-services'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Off-Site Shredding Services UK | Bulk Archive Destruction | Techsteps',
+    htmlTitle: 'OffSite Shredding Services UK | TechSteps',
     metaDescription: 'Cost-effective off-site shredding for large archive purges. BS EN 15713 certified high-volume destruction facilities with complete chain of custody.',
   },
   {
@@ -908,6 +924,7 @@ export const services: Service[] = [
     relatedServices: ['ultra-secure-hard-drive-destruction', 'disposal-services', 'off-site-shredding'],
     relatedSectors: ['defence', 'central-government'],
     metaTitle: 'Product Shredding & Brand Protection UK | Uniform Destruction | Techsteps',
+    htmlTitle: 'Product Shredding Services UK | TechSteps',
     metaDescription: 'Certified destruction of branded workwear, faulty products, security badges, and prototypes. High-torque shredding with video verification.',
   },
   {
@@ -945,6 +962,7 @@ export const services: Service[] = [
     relatedServices: ['dry-mixed-recycling', 'cardboard-recycling', 'disposal-services'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Simpler Recycling Services UK | Business Waste Compliance | Techsteps',
+    htmlTitle: 'Simpler Recycling Services UK | TechSteps',
     metaDescription: 'Complete compliance with new UK Simpler Recycling laws. Streamlined workplace waste segregation, food waste collection, and ESG reporting.',
   },
   {
@@ -982,6 +1000,7 @@ export const services: Service[] = [
     relatedServices: ['business-relocations', 'simpler-recycling-services', 'secure-it-disposal'],
     relatedSectors: ['central-government', 'finance'],
     metaTitle: 'Commercial Disposal & Office Clearances UK | Ethical Waste | Techsteps',
+    htmlTitle: 'Disposal Services UK | TechSteps',
     metaDescription: 'Sustainable commercial clearances and redundant asset disposal. High reuse rates, charity donations, and guaranteed zero-landfill processing.',
   },
   {
@@ -1019,6 +1038,7 @@ export const services: Service[] = [
     relatedServices: ['dry-mixed-recycling', 'simpler-recycling-services', 'off-site-shredding'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Commercial Cardboard Recycling UK | Mill Direct Baling | Techsteps',
+    htmlTitle: 'Cardboard Recycling Services UK | TechSteps',
     metaDescription: 'Dedicated commercial cardboard collection and baler supply. Maximize recycling rebates, eliminate waste disposal costs, and support circular UK mills.',
   },
   {
@@ -1056,6 +1076,7 @@ export const services: Service[] = [
     relatedServices: ['cardboard-recycling', 'simpler-recycling-services', 'disposal-services'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Dry Mixed Recycling (DMR) UK | Workplace Co-Mingled Waste | Techsteps',
+    htmlTitle: 'Dry Mixed Recycling Services UK | TechSteps',
     metaDescription: 'Effortless workplace recycling with Techsteps Dry Mixed Recycling. Single-stream collection, advanced MRF sorting, and reduced commercial waste costs.',
   },
 
@@ -1095,6 +1116,7 @@ export const services: Service[] = [
     relatedServices: ['it-relocations-specialist', 'project-management', 'disposal-services'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'Commercial Office Relocations UK | Seamless Business Moves | Techsteps',
+    htmlTitle: 'Business Relocation Services UK | TechSteps',
     metaDescription: 'Zero-downtime corporate office relocations. Professional project management, crate hire, and weekend execution for UK enterprises.',
   },
   {
@@ -1132,6 +1154,7 @@ export const services: Service[] = [
     relatedServices: ['project-management', 'business-relocations', 'vault-storage'],
     relatedSectors: ['nhs', 'central-government'],
     metaTitle: 'Laboratory Relocations UK | Scientific & Specimen Transport | Techsteps',
+    htmlTitle: 'Laboratory Relocations and Storage | TechSteps UK',
     metaDescription: 'Specialist laboratory relocation and scientific logistics. Cold chain specimen transport (-80°C), calibrated instrument moves, and ADR certified teams.',
   },
   {
@@ -1169,6 +1192,7 @@ export const services: Service[] = [
     relatedServices: ['heritage-storage', 'vault-storage', 'project-management'],
     relatedSectors: ['central-government'],
     metaTitle: 'Heritage & Fine Art Relocations UK | Museum Transport | Techsteps',
+    htmlTitle: 'Heritage Relocations and Storage Services UK | TechSteps',
     metaDescription: 'Specialist heritage, antique, and museum relocations. White-glove handling, custom archival crating, and GIS compliant climate-controlled transport.',
   },
   {
@@ -1206,6 +1230,7 @@ export const services: Service[] = [
     relatedServices: ['business-relocations', 'project-management', 'it-relocations-specialist'],
     relatedSectors: ['finance', 'central-government'],
     metaTitle: 'International Business Relocations UK | Customs & Europe Moves | Techsteps',
+    htmlTitle: 'Europe International Domestic Moves UK | TechSteps',
     metaDescription: 'Cross-border commercial moves and executive relocations. Seamless post-Brexit customs brokerage, bonded freight forwarding, and international logistics.',
   },
   {
@@ -1243,6 +1268,7 @@ export const services: Service[] = [
     relatedServices: ['business-relocations', 'secure-it-disposal', 'project-management'],
     relatedSectors: ['finance', 'defence', 'central-government'],
     metaTitle: 'Data Centre & IT Relocation Services UK | Server Moving | Techsteps',
+    htmlTitle: 'IT Relocations Specialist Services UK | TechSteps',
     metaDescription: 'Specialist server and data centre relocations. Certified engineers, anti-static flight cases, cable port mapping, and guaranteed uptime SLAs.',
   },
   {
@@ -1280,6 +1306,7 @@ export const services: Service[] = [
     relatedServices: ['business-relocations', 'it-relocations-specialist', 'laboratory-relocations-storage'],
     relatedSectors: ['finance', 'central-government', 'defence'],
     metaTitle: 'Relocation Project Management UK | Commercial Move Direction | Techsteps',
+    htmlTitle: 'Project Management Services UK | TechSteps',
     metaDescription: 'Certified PRINCE2 relocation project management. End-to-end commercial move oversight, risk mitigation, and executive governance.',
   },
   // 5. IT Hardware & Collection Services
@@ -1741,7 +1768,8 @@ export const sectors: Sector[] = [
       { question: 'Can you destroy encrypted defence hard drives on base?', answer: 'Yes. Our high-security mobile shredding vehicles operate inside base perimeters, degaussing and shredding drives to DIN 66399 standards while being directly observed by your security officers.' },
     ],
     metaTitle: 'Defence IT Asset Disposal & Relocations UK | JSP 440 Aligned | Techsteps',
-    metaDescription: 'High-security IT lifecycle, vaulting, and destruction services for UK Defence and aerospace prime contractors. SC-cleared teams and witnessed mobile destruction.',
+    htmlTitle: 'Defence Services UK | TechSteps',
+    metaDescription: 'Defence Sector Services from TechSteps UK. Trusted UK experts. Trusted by UK businesses and public sector bodies. Certified, secure and fully audited.',
   },
   {
     id: 'sec-nhs',
@@ -1779,6 +1807,7 @@ export const sectors: Sector[] = [
       { question: 'How quickly can a surgeon access an off-site physical medical record?', answer: 'Our emergency Scan-on-Demand service can retrieve, scan, and securely transmit electronic patient charts directly to clinical staff in under 60 minutes.' },
     ],
     metaTitle: 'NHS Medical Records Management & IT Disposal UK | DSPT Aligned | Techsteps',
+    htmlTitle: 'NHS IT and Document Services UK | TechSteps',
     metaDescription: 'Compliant records management, BS 10008 health record digitization, and certified IT asset disposal for NHS trusts and private healthcare providers.',
   },
   {
@@ -1817,7 +1846,8 @@ export const sectors: Sector[] = [
       { question: 'Can you migrate live server racks between London colocation data centres?', answer: 'Yes. Our specialized data centre engineers handle complete de-racking, anti-static flight casing, dedicated GPS transit, and re-patching under strict SLA windows.' },
     ],
     metaTitle: 'Banking & Financial IT Asset Disposal UK | FCA Aligned ITAD | Techsteps',
-    metaDescription: 'Enterprise IT lifecycle, trading floor relocations, and secure data destruction for UK banks and financial institutions. ADISA and FCA operational resilience aligned.',
+    htmlTitle: 'Finance Sector Services UK | TechSteps',
+    metaDescription: 'Finance Sector Services from TechSteps UK. Trusted by UK businesses and public sector bodies. Full chain of custody on every job. Free quotes available.',
   },
   {
     id: 'sec-central-government',
@@ -1855,7 +1885,8 @@ export const sectors: Sector[] = [
       { question: 'Are you experienced in public department office consolidations?', answer: 'Yes. We have executed large-scale civil service relocations and archive digitizations across hundreds of thousands of square feet of public estate.' },
     ],
     metaTitle: 'Central Government ITAD & Records Management UK | CCS Aligned | Techsteps',
-    metaDescription: 'Trusted IT lifecycle services, public records storage, and department relocations for UK Central Government. Aligned with Greening Government Commitments.',
+    htmlTitle: 'Central Government Services UK | TechSteps',
+    metaDescription: 'Central Government Sector Services from TechSteps UK. Get in touch today. Trusted by UK businesses and public sector bodies.  Request a free quote today.',
   },
   {
     id: 'sec-education',
@@ -1894,7 +1925,8 @@ export const sectors: Sector[] = [
       { question: 'Can retired university laptops be repurposed for student digital inclusion schemes?', answer: 'Absolutely. We provide certified sanitisation, hardware refurbishment, OS re-imaging, and PAT testing, returning enterprise-ready laptops for university hardship and digital inclusion programs.' },
     ],
     metaTitle: 'Education & University IT Asset Disposal UK | Campus ITAD | Techsteps',
-    metaDescription: 'Secure IT lifecycle services, campus ITAD refreshes, and research archive digitization for UK universities and education trusts. Certified zero-landfill processing.',
+    htmlTitle: 'Education & Universities Services UK | TechSteps',
+    metaDescription: 'Education Universities Sector Services from TechSteps UK. Fast, reliable service. Trusted by UK businesses and public sector bodies. Free quotes available.',
   },
   {
     id: 'sec-legal',
@@ -1933,7 +1965,8 @@ export const sectors: Sector[] = [
       { question: 'Can our compliance officer directly observe hard drive destruction on-site?', answer: 'Yes. Our high-security mobile shredding units arrive at your premises, allowing your designated compliance officer or partner to inspect drives and witness the physical shredding process directly.' },
     ],
     metaTitle: 'Legal IT Asset Disposal & Document Storage UK | SRA Aligned | Techsteps',
-    metaDescription: 'Specialist ITAD, BS 10008 legal scanning, and confidential document destruction for UK law firms, solicitors, and professional practices. SRA compliant.',
+    htmlTitle: 'Legal & Professional Services UK | TechSteps',
+    metaDescription: 'Legal Professional Services Sector Services from TechSteps UK. Trusted by UK businesses and public sector bodies. Certified, secure and fully audited.',
   },
   {
     id: 'sec-manufacturing',
@@ -1972,7 +2005,8 @@ export const sectors: Sector[] = [
       { question: 'How do you handle hazardous industrial electronic materials?', answer: 'As an Environment Agency licensed AATF, we safely extract hazardous sub-assemblies (such as batteries, capacitors, and leaded components), diverting 100% of raw materials into certified UK closed-loop refineries.' },
     ],
     metaTitle: 'Manufacturing & Engineering ITAD UK | Industrial IT Recycling | Techsteps',
-    metaDescription: 'Specialist IT asset disposal, intellectual property destruction, and laboratory equipment relocations for UK advanced manufacturing and engineering plants.',
+    htmlTitle: 'Manufacturing & Engineering Services UK | TechSteps',
+    metaDescription: 'Manufacturing Engineering Sector Services from TechSteps UK.  Request a free quote today. Trusted by UK businesses and public sector bodies. Read more.',
   },
   {
     id: 'sec-technology',
@@ -2011,7 +2045,8 @@ export const sectors: Sector[] = [
       { question: 'How quickly do you process hardware rebates after decommissioning?', answer: 'Following intake and diagnostic testing, devices and components are graded, inventoried, and remarketed, with detailed audit settlement reports and rebate distributions delivered within 30 days.' },
     ],
     metaTitle: 'Technology Sector ITAD & Data Centre Decommissioning UK | Techsteps',
-    metaDescription: 'High-volume IT asset disposition, hyperscale data centre de-racking, and enterprise hardware remarketing for UK tech firms and cloud providers. NIST 800-88 compliant.',
+    htmlTitle: 'IT & Technology Services UK | TechSteps',
+    metaDescription: 'IT Technology Sector Services from TechSteps UK. Trusted by UK businesses and public sector bodies. Full chain of custody on every job. Find out more.',
   },
 ];
 
@@ -3403,7 +3438,7 @@ export const defaultHomePageData: HomePageData = {
         image: { asset: { url: '/images/services/4.jpg' } },
         imageAlt: 'Specialist Relocations',
         buttonText: 'Explore',
-        link: '/moving-relocation-services',
+        link: '/services/relocation',
       },
     ],
     viewAllText: 'Explore All 27 Certified Services ',

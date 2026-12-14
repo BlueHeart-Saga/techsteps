@@ -42,6 +42,7 @@ export interface CollectionServiceData {
   h1: string;
   valueProposition: string;
   metaTitle: string;
+  htmlTitle?: string;
   metaDescription: string;
   heroImage: string;
   heroImageAlt: string;
@@ -78,8 +79,9 @@ export const collectionServices: Record<string, CollectionServiceData> = {
     valueProposition:
       'Scheduled nationwide collection for redundant conference room displays, video conferencing bars, corporate projectors, public address systems, and media production hardware with end-to-end audit tracking.',
     metaTitle: 'AV & Media Equipment Collection UK | Commercial Audio-Visual Disposal | TechSteps',
+    htmlTitle: 'AV Media Equipment Collection UK | TechSteps',
     metaDescription:
-      'Professional nationwide collection for redundant commercial audio-visual and media hardware. Secure transit, asset tracking, and compliant WEEE recycling.',
+      'AV Media Equipment Collection Services from TechSteps UK.Get a fast, no-obligation quote. Trusted by UK businesses and public sector bodies.',
     heroImage: '/images/collection/av-media-collection-hero.jpg',
     heroImageAlt: 'TechSteps commercial AV and media equipment prepared in protective flight cases for secure collection',
     heroBadge: 'Commercial AV & Media Hardware',
@@ -408,7 +410,7 @@ export const collectionServices: Record<string, CollectionServiceData> = {
       "h1": "Laptop Collection Services UK",
       "valueProposition": "We collect your old business laptops from anywhere in the UK, wipe them securely and send you the certificate to prove it. No fuss, no stress.",
       "metaTitle": "Laptop Collection Services UK | Techsteps",
-      "metaDescription": "Looking for laptop collection services UK? Techsteps collects redundant business laptops and notebooks, with careful handling and responsible reuse or recycling.",
+      "metaDescription": "Laptop Collection Services from TechSteps UK. Full chain of custody on every job. GDPR-compliant service. Trusted by UK businesses and public sector bodies.",
       "heroImage": "/images/collection/laptop-collection-hero.jpg",
       "heroImageAlt": "TechSteps corporate laptops and notebooks prepared in foam-lined protective containers for secure collection",
       "heroBadge": "Business Laptops & MacBooks",

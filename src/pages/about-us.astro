@@ -3,8 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroHeader from '../components/global/HeroHeader.astro';
 import CTA from '../components/global/cta.astro';
 import { getAboutPage } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const about = await getAboutPage();
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 const canonicalUrl = 'https://techsteps.co.uk/about-us';
 const cta = about?.cta;
@@ -241,7 +244,14 @@ const aboutPageSchema = {
         <p
           class="mt-4 sm:mt-5 text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-none"
         >
-          {about?.nationwideNetwork?.description || "TechSteps boasts a robust network spanning the entire UK. With strategically located facilities, we ensure efficient and timely service, no matter where your business is located. With our local reach, we can tailor a service plan to perfectly suit your volume and frequency of secure IT disposal, while our national presence guarantees the security and compliance expertise you expect for any data disposal needs, from IT lifecycle management to hard drive destruction."}
+          {linkServiceText(
+            about?.nationwideNetwork?.description ||
+              'TechSteps boasts a robust network spanning the entire UK. With strategically located facilities, we ensure efficient and timely service, no matter where your business is located. With our local reach, we can tailor a service plan to perfectly suit your volume and frequency of secure IT disposal, while our national presence guarantees the security and compliance expertise you expect for any data disposal needs, from IT lifecycle management to hard drive destruction.',
+            serviceLinkCounts,
+            Astro.url.pathname,
+          ).map((part) => part.href
+            ? <a href={part.href} class={linkClass}>{part.text}</a>
+            : part.text)}
         </p>
       </div>
 

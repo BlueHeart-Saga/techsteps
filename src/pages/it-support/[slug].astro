@@ -81,6 +81,7 @@ const faqSchema = {
 
 <BaseLayout
   title={pageTitle}
+  htmlTitle={service.htmlTitle}
   description={pageDescription}
   keywords={service.keywords}
   canonicalUrl={canonicalUrl}
@@ -168,7 +169,12 @@ const faqSchema = {
               {service.features.map((feature) => (
                 <li class="flex items-start gap-3">
                   <span class="w-2 h-2 rounded-full bg-[#07572F] shrink-0 mt-2"></span>
-                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug">{feature}</span>
+                  {((service.slug === 'remote-it-support' && feature.includes('<a href="/it-support/software-installation"'))
+                    || (service.slug === 'it-infrastructure-support' && feature.includes('<a href="/it-support/patch-management"'))
+                    || (service.slug === 'laptop-support' && feature.includes('<a href="/it-support/operating-system-support"'))
+                    || (service.slug === 'hardware-installation-services' && feature.includes('<a href="/it-support/router-firewall-support"')))
+                    ? <span class="text-sm sm:text-[15px] text-slate-700 leading-snug" set:html={feature} />
+                    : <span class="text-sm sm:text-[15px] text-slate-700 leading-snug">{feature}</span>}
                 </li>
               ))}
             </ul>
@@ -313,7 +319,7 @@ const faqSchema = {
           <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
             <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">{stepItem.step}</div>
             <h3 class="text-base font-bold text-slate-900 mb-1.5">{stepItem.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">{stepItem.description}</p>
+            <p class="text-xs text-slate-600 leading-relaxed" set:html={stepItem.description} />
           </div>
         ))}
       </div>

@@ -1,11 +1,14 @@
 ---
 import LegalPageLayout from '../components/legal/LegalPageLayout.astro';
 import { getSiteSettings, getLegalPage } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const [siteSettings, legalData] = await Promise.all([
   getSiteSettings(),
   getLegalPage('environmental-policy'),
 ]);
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-emerald-700 hover:underline';
 ---
 
 <LegalPageLayout
@@ -13,7 +16,8 @@ const [siteSettings, legalData] = await Promise.all([
   eyebrow={legalData?.eyebrow || "SUSTAINABILITY & ISO 14001"}
   subheading={legalData?.subheading || "Corporate environmental framework governing Techsteps UK Limited's commitments to zero direct landfill disposal, certified WEEE treatment, carbon reduction, and circular IT lifecycle management."}
   metaTitle={legalData?.metaTitle || "Environmental Policy | ISO 14001 & Circular IT | Techsteps UK"}
-  metaDescription={legalData?.metaDescription || "Techsteps UK Environmental Policy. Read our ISO 14001 environmental management commitments, WEEE compliance, Scope 1/2/3 carbon reduction, and zero landfill warranty."}
+  htmlTitle="Environmental Policy UK | TechSteps"
+  metaDescription="Read the TechSteps UK environmental policy covering our approach to recycling, reuse, zero to landfill and carbon reduction across all UK services. Learn more."
   complianceBadge={legalData?.complianceBadge || "ISO 14001 Certified & Zero Landfill"}
   activeSlug="environmental-policy"
   lastUpdated={legalData?.lastUpdated || "February 2026"}
@@ -26,7 +30,13 @@ const [siteSettings, legalData] = await Promise.all([
             {sec.heading}
           </h2>
         )}
-        {sec.body && <p class="text-slate-700 leading-relaxed">{sec.body}</p>}
+        {sec.body && (
+          <p class="text-slate-700 leading-relaxed">
+            {linkServiceText(sec.body, serviceLinkCounts, Astro.url.pathname).map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)}
+          </p>
+        )}
         {sec.callout && (
           <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
             {sec.callout.title && <div class="font-bold text-slate-900 mb-1">{sec.callout.title}</div>}
@@ -125,7 +135,7 @@ const [siteSettings, legalData] = await Promise.all([
         <strong>Hazardous Waste Regulations 2005:</strong> Full statutory consignment tracking is generated for lithium-ion battery consignments, CRT glass, and hazardous battery packs with Environment Agency notifications.
       </li>
       <li>
-        <strong>UK Simpler Recycling Mandate:</strong> Segregated collections for dry mixed recycling, cardboard baling, and confidential paper pulping ensuring clean single-stream material purity.
+        <strong>UK Simpler Recycling Mandate:</strong> Segregated collections for <a href="/services/dry-mixed-recycling-services" class="text-emerald-700 hover:underline">dry mixed recycling</a>, cardboard baling, and confidential paper pulping ensuring clean single-stream material purity.
       </li>
     </ul>
   </section>

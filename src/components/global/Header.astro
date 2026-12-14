@@ -9,12 +9,14 @@ interface Props {
   isHome?: boolean;
   hideUntilScroll?: boolean;
   hasHeroHeader?: boolean;
+  mobileDrawerOutsideHeader?: boolean;
 }
 
 const {
   isHome = false,
   hideUntilScroll = false,
-  hasHeroHeader = false
+  hasHeroHeader = false,
+  mobileDrawerOutsideHeader = false
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -174,7 +176,7 @@ const navItems = [
             const isActive =
               currentPath.startsWith('/services/collection') ||
               currentPath.startsWith('/collection') ||
-              currentPath === '/book-pickup' ||
+              currentPath === '/request-a-collection' ||
               currentPath.startsWith('/av-media-equipment-collection') ||
               currentPath.startsWith('/computer-collection') ||
               currentPath.startsWith('/laptop-collection') ||
@@ -318,7 +320,7 @@ const navItems = [
        MOBILE DRAWER
   ====================================================== -->
 
-  <MobileDrawer />
+  {!mobileDrawerOutsideHeader && <MobileDrawer />}
 
 
 

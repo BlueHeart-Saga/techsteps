@@ -15,6 +15,7 @@
 export interface FAQItem {
   question: string;
   answer: string;
+  answerIsHtml?: boolean;
 }
 
 export interface PageFaqConfig {
@@ -800,7 +801,8 @@ export const pageFaqs: Record<string, PageFaqConfig> = {
     faqs: [
       {
         question: 'What relocation disciplines does TechSteps handle for UK organisations?',
-        answer: 'We manage corporate office moves, specialist data centre and server relocations, laboratory relocations, heritage and museum moves, international shipments, and end-to-end project management.',
+        answer: 'We manage corporate office moves, specialist data centre and server relocations, laboratory relocations, <a href="/services/heritage-relocations-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">heritage and museum moves</a>, international shipments, and end-to-end project management.',
+        answerIsHtml: true,
       },
       {
         question: 'How do you minimise business downtime during corporate office moves?',
@@ -812,7 +814,8 @@ export const pageFaqs: Record<string, PageFaqConfig> = {
       },
       {
         question: 'Can you handle hazardous chemicals and sensitive laboratory samples?',
-        answer: 'Yes. Our laboratory relocation team operates ADR-certified vehicles, liquid nitrogen dry shippers, and calibrated temperature-monitored carriers for biological specimens and lab equipment.',
+        answer: 'Yes. Our <a href="/services/laboratory-relocations-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">laboratory relocation team</a> operates ADR-certified vehicles, liquid nitrogen dry shippers, and calibrated temperature-monitored carriers for biological specimens and lab equipment.',
+        answerIsHtml: true,
       },
       {
         question: 'Are TechSteps relocation personnel security-cleared for sensitive moves?',

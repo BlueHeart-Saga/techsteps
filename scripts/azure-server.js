@@ -254,6 +254,9 @@ function readRequestBody(req) {
 
 // Root-level 301 redirects for legacy indexed URLs
 const ROOT_REDIRECTS = {
+  '/information-management': '/services/information-management',
+  '/book-pickup': '/request-a-collection',
+  '/services/book-pickup-services': '/request-a-collection',
   '/it-asset-management-services-uk': '/services/it-asset-tracking-services',
   '/it-asset-management-services': '/services/it-asset-tracking-services',
   '/it-asset-management': '/services/it-asset-tracking-services',
@@ -400,9 +403,12 @@ const server = http.createServer((req, res) => {
             reference: result.reference || data.reference || undefined,
           }));
         } catch (error) {
-          console.error('Contact API error:', error);
-          console.error('Error message:', error?.message);
-          console.error('Error stack:', error?.stack);
+          if (!['SMTP_CONFIG_MISSING', 'SMTP_CONFIG_INVALID'].includes(error?.code)) {
+            console.error('Contact API error:', {
+              code: error?.code,
+              message: error?.message,
+            });
+          }
 
           res.writeHead(500, {
             ...CORS_HEADERS,

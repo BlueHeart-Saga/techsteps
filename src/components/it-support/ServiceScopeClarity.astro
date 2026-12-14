@@ -82,9 +82,7 @@ const displayItems: ITScopeItem[] = (scopeItems && scopeItems.length > 0)
             <div class="w-full h-px bg-slate-200/60 my-2.5"></div>
 
             <!-- Description -->
-            <p class="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed font-normal">
-              {item.description}
-            </p>
+            <p class="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed font-normal" set:html={item.description} />
           </div>
 
           <!-- Bottom Operational Safeguard Checkmark -->

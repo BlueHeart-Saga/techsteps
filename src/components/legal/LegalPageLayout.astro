@@ -5,6 +5,7 @@ import Section from '../layout/Section.astro';
 import InfoHero from '../hero/InfoHero.astro';
 import CTA from '../global/cta.astro';
 import { getSiteSettings, getLegalPage } from '../../lib/sanity/client';
+import { linkServiceText } from '../../lib/serviceTextLinks';
 
 const siteSettings = await getSiteSettings();
 
@@ -13,6 +14,7 @@ interface Props {
   eyebrow?: string;
   subheading?: string;
   metaTitle?: string;
+  htmlTitle?: string;
   metaDescription?: string;
   lastUpdated?: string;
   complianceBadge?: string;
@@ -31,6 +33,7 @@ const {
   eyebrow: propEyebrow = 'GOVERNANCE & COMPLIANCE',
   subheading: propSubheading,
   metaTitle: propMetaTitle,
+  htmlTitle,
   metaDescription: propMetaDescription,
   lastUpdated: propLastUpdated = 'February 2026',
   complianceBadge: propComplianceBadge = 'UK Statutory & Regulatory Framework',
@@ -43,10 +46,12 @@ const title = sanityLegalPage?.title || propTitle;
 const eyebrow = sanityLegalPage?.eyebrow || propEyebrow;
 const subheading = sanityLegalPage?.subheading || propSubheading;
 const metaTitle = sanityLegalPage?.metaTitle || propMetaTitle;
-const metaDescription = sanityLegalPage?.metaDescription || propMetaDescription;
+const metaDescription = propMetaDescription || sanityLegalPage?.metaDescription;
 const lastUpdated = sanityLegalPage?.lastUpdated || propLastUpdated;
 const complianceBadge = sanityLegalPage?.complianceBadge || propComplianceBadge;
 const sections = sanityLegalPage?.sections;
+const serviceLinkCounts = new Map<string, number>();
+const serviceLinkClass = 'text-emerald-700 hover:underline';
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -79,6 +84,7 @@ const heroTitle = pageTitleMap[activeSlug] || title;
 
 <BaseLayout
   title={metaTitle || `${title} | Compliance & Governance | Techsteps UK`}
+  htmlTitle={htmlTitle}
   description={metaDescription || `${title} for Techsteps UK. Read our formal UK regulatory compliance commitments, standards, and operational guidelines.`}
   canonicalUrl={`https://techsteps.co.uk/${activeSlug}`}
   hasHeroHeader={true}
@@ -189,7 +195,11 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                     {sec.heading}
                   </h2>
                   {sec.body && (
-                    <p class="whitespace-pre-line">{sec.body}</p>
+                    <p class="whitespace-pre-line">
+                      {linkServiceText(sec.body, serviceLinkCounts, `/${activeSlug}`).map((part) => part.href
+                        ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
+                        : part.text)}
+                    </p>
                   )}
                   {sec.callout && sec.callout.length > 0 && (
                     <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">

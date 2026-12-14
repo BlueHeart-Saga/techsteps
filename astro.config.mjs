@@ -32,6 +32,7 @@ export default defineConfig({
   site: productionSite,
   trailingSlash: 'never',
   redirects: {
+    '/information-management': '/services/information-management',
     '/insights/case-studies': '/insights',
     '/case-studies': '/services',
     '/it-asset-management-services-uk': '/services/it-asset-tracking-services',
@@ -89,7 +90,10 @@ export default defineConfig({
           '/partners-associations',
           '/our-people-culture',
           '/people-culture',
-          '/request-a-collection',
+          '/information-management',
+          '/moving-relocation-services',
+          '/book-pickup',
+          '/services/book-pickup-services',
           '/insights/case-studies',
           '/sitemap.xml',
           '/sitemap-index.xml',
@@ -112,7 +116,6 @@ export default defineConfig({
           '/services/it-lifecycle',
           '/services/it-lifecycle-services-destruction',
           '/services/moving-relocation-services',
-          '/services/relocation',
           '/services/secure-destruction',
           '/services/secure-shredding-document-integrity',
         ]);
@@ -158,6 +161,7 @@ export default defineConfig({
               'simpler-recycling-services',
 
               // 4. Moving & Relocation Services
+              'relocation',
               'business-relocations-services',
               'europe-international-domestic-moves-services',
               'heritage-relocations-storage-services',
@@ -229,7 +233,6 @@ export default defineConfig({
         } else if (
           path.startsWith('/services') ||
           path.startsWith('/sectors') ||
-          path === '/information-management' ||
           path === '/it-lifecycle-services-destruction' ||
           path === '/secure-shredding-document-integrity' ||
           path === '/moving-relocation-services' ||
@@ -318,7 +321,12 @@ export default defineConfig({
                       })
                     );
                   } catch (err) {
-                    console.error('Dev API /api/contact error:', err);
+                    if (!['SMTP_CONFIG_MISSING', 'SMTP_CONFIG_INVALID'].includes(err?.code)) {
+                      console.error('Dev API /api/contact error:', {
+                        code: err?.code,
+                        message: err?.message,
+                      });
+                    }
                     res.setHeader('Content-Type', 'application/json');
                     res.statusCode = 500;
                     res.end(

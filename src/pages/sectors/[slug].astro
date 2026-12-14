@@ -182,6 +182,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
 
 <BaseLayout
   title={sector.metaTitle || `${sector.title} Solutions | Techsteps UK`}
+  htmlTitle={sector.htmlTitle}
   description={sector.metaDescription || sector.summary}
   jsonLd={[sectorSchema, breadcrumbSchema]}
   hasHeroHeader={true}
@@ -194,7 +195,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
   <!-- ========================================================= -->
   <!-- SECTION 2: WHO WE SUPPORT                                 -->
   <!-- ========================================================= -->
-  <section id={sector.slug === "nhs" ? "nhs-who-we-support" : undefined} class="py-14 sm:py-16 lg:py-20 bg-white">
+  <section class="py-14 sm:py-16 lg:py-20 bg-white">
     <Container>
       <div class="max-w-3xl mb-10 sm:mb-12">
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight font-display leading-[1.12]">
@@ -211,22 +212,22 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
           const tiers = ['Enterprise Operations', 'Regulated Entities', 'Specialist Facilities'];
           const tierTag = tiers[idx] || `Tier ${idx + 1}`;
           return (
-            <div class="nhs-motion-card rounded-[16px] p-7 sm:p-8 shadow-xs flex flex-col justify-between h-full cursor-pointer" data-nhs-index={idx}>
+            <div class="nhs-motion-card rounded-[16px] border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs hover:border-[#0F623A]/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between h-full cursor-pointer" data-nhs-index={idx}>
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
-                  <span class="nhs-tier-badge text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full transition-colors">
+                  <span class="nhs-tier-badge text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full text-[#0F623A] bg-[#0F623A]/10 transition-colors">
                     {tierTag}
                   </span>
-                  <span class="nhs-card-num text-2xl font-mono font-bold transition-colors">
+                  <span class="nhs-card-num text-2xl font-mono font-bold text-slate-300 transition-colors">
                     {num}
                   </span>
                 </div>
 
-                <h3 class="nhs-card-title text-xl sm:text-2xl font-bold font-display leading-snug transition-colors">
+                <h3 class="nhs-card-title text-xl sm:text-2xl font-bold font-display text-slate-900 leading-snug transition-colors">
                   {org.name}
                 </h3>
 
-                <p class="nhs-card-desc text-sm sm:text-base leading-relaxed font-sans transition-colors">
+                <p class="nhs-card-desc text-sm sm:text-base text-slate-600 leading-relaxed font-sans transition-colors">
                   {org.description}
                 </p>
               </div>

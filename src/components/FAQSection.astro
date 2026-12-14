@@ -10,10 +10,19 @@
  * - Single-open accordion behaviour (first item open by default)
  * - Accessible keyboard interaction (Enter / Space) & ARIA attributes
  */
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 export interface FAQItem {
   question: string;
   answer: string;
+  answerIsHtml?: boolean;
+}
+
+interface FAQAnswerPart {
+  text: string;
+  href?: string;
+  className?: string;
+  html?: boolean;
 }
 
 interface Props {
@@ -25,6 +34,9 @@ interface Props {
   faqs: FAQItem[];
   sectionId?: string;
   className?: string;
+  linkHoverUnderline?: boolean;
+  disableAutoLinks?: boolean;
+  disableLinks?: boolean;
 }
 
 const {
@@ -34,12 +46,738 @@ const {
   faqs = [],
   sectionId = 'faq',
   className = '',
+  linkHoverUnderline = false,
+  disableAutoLinks = false,
+  disableLinks = false,
 } = Astro.props;
+const hasIntroSlot = Astro.slots.has('intro');
 
 // Only render if we have FAQs
 if (!faqs || faqs.length === 0) {
   return null;
 }
+
+const serviceLinkCounts = new Map<string, number>();
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '');
+const digitalMailroomLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const digitalMailroomFaqLinks = [
+  {
+    onlyPath: '/services/digital-mailroom-services',
+    question: 'How does digital mailroom support remote and hybrid workforces?',
+    phrase: 'document management repository',
+    href: '/services/document-management-services',
+  },
+  {
+    onlyPath: '/services/digital-mailroom-services',
+    question: 'What happens to physical original paper mail after scanning?',
+    phrase: 'archived off-site',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/document-management-services',
+    question: 'What search and discovery tools are available to locate files rapidly?',
+    phrase: 'digitized documents',
+    href: '/services/document-scanning-services',
+  },
+  {
+    onlyPath: '/services/document-management-services',
+    question: 'Can paper records and legacy digital files be unified in one system?',
+    phrase: 'unified corporate document archive',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/document-scanning-services',
+    question: 'What happens to original paper files after scanning is completed?',
+    phrase: 'off-site archive storage',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/document-scanning-services',
+    question: 'Do staples, paperclips, and bindings need to be removed before collection?',
+    phrase: 'fragile paper repair',
+    href: '/services/heritage-storage-services',
+  },
+  {
+    onlyPath: '/services/document-storage-services',
+    question: 'How quickly can our team retrieve stored archive boxes or individual files?',
+    phrase: 'scan-on-demand delivery',
+    href: '/services/document-scanning-services',
+  },
+  {
+    onlyPath: '/services/document-storage-services',
+    question: 'Can our business track archive boxes online via a self-service portal?',
+    phrase: 'retention review dates',
+    href: '/services/document-management-services',
+  },
+  {
+    onlyPath: '/services/heritage-storage-services',
+    question: 'What standards govern TechSteps heritage storage facility?',
+    phrase: 'heritage repositories',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/heritage-storage-services',
+    question: 'Can you digitise historical manuscripts, leather-bound volumes, and parchment?',
+    phrase: 'planetary book scanners',
+    href: '/services/document-scanning-services',
+  },
+  {
+    onlyPath: '/services/vault-storage-services',
+    question: 'What items are stored within TechSteps ultra-secure vault facilities?',
+    phrase: 'source code archives',
+    href: '/services/tape-media-storage-services',
+  },
+  {
+    onlyPath: '/services/tape-media-storage-services',
+    question: 'What tracking and audit reports are provided for corporate compliance?',
+    phrase: 'full custody logs',
+    href: '/services/document-management-services',
+  },
+  {
+    onlyPath: '/services/it-asset-disposition-services',
+    question: 'How does TechSteps guarantee complete data eradication across retired assets?',
+    phrase: 'physically shredded',
+    href: '/services/ultra-secure-hard-drive-destruction-services',
+  },
+  {
+    onlyPath: '/services/it-asset-disposition-services',
+    question: 'What final audit reporting is delivered to our compliance directorate?',
+    phrase: 'Asset Tracking Manifest',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/services/it-asset-tracking-services',
+    question: 'What is the primary role of TechSteps IT Asset Tracking (ITAM) service?',
+    phrase: 'through to retirement',
+    href: '/services/it-asset-disposition-services',
+  },
+  {
+    onlyPath: '/services/it-asset-tracking-services',
+    question: 'How are remote worker devices tracked and logged into the inventory?',
+    phrase: 'remote worker return logistics',
+    href: '/services/secure-collection-services',
+  },
+  {
+    onlyPath: '/services/remarketing-recycling-services',
+    question: 'How does TechSteps remarketing service generate value from retired hardware?',
+    phrase: 'certified data sanitisation',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/services/remarketing-recycling-services',
+    question: 'Can remarketing revenue be used to offset confidential destruction or logistics costs?',
+    phrase: 'hard drive shredding',
+    href: '/services/ultra-secure-hard-drive-destruction-services',
+  },
+  {
+    onlyPath: '/services/ultra-secure-hard-drive-destruction-services',
+    question: 'How do you record drive serial numbers during the destruction process?',
+    phrase: 'asset manifest',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/services/ultra-secure-hard-drive-destruction-services',
+    question: 'What happens to the shredded metal and silicon particles after destruction?',
+    phrase: '100% recycling',
+    href: '/services/remarketing-recycling-services',
+  },
+  {
+    onlyPath: '/services/cardboard-recycling-services',
+    question: 'How does commercial cardboard recycling help businesses meet Simpler Recycling rules?',
+    phrase: 'Simpler Recycling legislation',
+    href: '/services/simpler-recycling-services',
+  },
+  {
+    onlyPath: '/services/dry-mixed-recycling-services',
+    question: 'What items must be excluded from DMR bins to prevent contamination?',
+    phrase: 'confidential paperwork',
+    href: '/services/off-site-shredding-services',
+  },
+  {
+    onlyPath: '/services/dry-mixed-recycling-services',
+    question: 'How does commercial DMR help our business comply with DEFRA Simpler Recycling?',
+    phrase: 'workplace recycling regulations',
+    href: '/services/simpler-recycling-services',
+  },
+  {
+    onlyPath: '/services/off-site-shredding-services',
+    question: 'How does TechSteps Off-Site Shredding service operate?',
+    phrase: 'archive boxes',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/product-shredding-services',
+    question: 'What non-paper commercial products does TechSteps securely shred?',
+    phrase: 'packaging materials',
+    href: '/services/cardboard-recycling-services',
+  },
+  {
+    onlyPath: '/services/product-shredding-services',
+    question: 'Can you provide video recording or witnessed product destruction?',
+    phrase: 'witnessed destruction options',
+    href: '/services/on-site-shredding-services',
+  },
+  {
+    onlyPath: '/services/product-shredding-services',
+    question: 'What materials can your industrial destruction shredders process?',
+    phrase: 'embedded microelectronics',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/services/simpler-recycling-services',
+    question: 'Can dry paper, card, metals, and plastics be collected in a single DMR stream?',
+    phrase: 'Dry Mixed Recycling',
+    href: '/services/dry-mixed-recycling-services',
+  },
+  {
+    onlyPath: '/services/simpler-recycling-services',
+    question: 'What is DEFRA Simpler Recycling legislation and who does it apply to?',
+    phrase: 'residual waste',
+    href: '/services/disposal-services',
+  },
+  {
+    onlyPath: '/services/on-site-shredding-services',
+    question: 'Can hard drives and magnetic backup tapes also be shredded on-site?',
+    phrase: 'hard drive shredders',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/services/on-site-shredding-services',
+    question: 'What happens to lockable office consoles on collection day?',
+    phrase: 'immediate destruction',
+    href: '/services/off-site-shredding-services',
+  },
+  {
+    onlyPath: '/services/on-site-shredding-services',
+    question: 'What container options do you provide for interior office document security?',
+    phrase: 'lockable wheelie bins',
+    href: '/services/product-shredding-services',
+  },
+  {
+    onlyPath: '/services/disposal-services',
+    question: 'What commercial disposal services does TechSteps provide?',
+    phrase: 'mixed commercial packaging',
+    href: '/services/cardboard-recycling-services',
+  },
+  {
+    onlyPath: '/services/disposal-services',
+    question: 'What is your environmental landfill diversion policy for commercial clearances?',
+    phrase: 'recyclable',
+    href: '/services/dry-mixed-recycling-services',
+  },
+  {
+    onlyPath: '/services/disposal-services',
+    question: 'How do you guarantee compliant disposal under UK waste legislation?',
+    phrase: 'Waste Transfer Note',
+    href: '/services/simpler-recycling-services',
+  },
+  {
+    onlyPath: '/services/home-shredding-services',
+    question: 'How does TechSteps Home Shredding service work for remote workers?',
+    phrase: 'secure facility',
+    href: '/services/off-site-shredding-services',
+  },
+  {
+    onlyPath: '/services/home-shredding-services',
+    question: 'Can home shredding be deployed across a remote corporate workforce?',
+    phrase: 'tracked shredding kits',
+    href: '/services/on-site-shredding-services',
+  },
+  {
+    onlyPath: '/services/home-shredding-services',
+    question: 'What materials can be placed in home shredding sacks?',
+    phrase: 'expired personal records',
+    href: '/services/document-storage-services',
+  },
+  {
+    onlyPath: '/services/business-relocations-services',
+    question: 'How does TechSteps manage business relocations without interrupting trading?',
+    phrase: 'IT reconnects',
+    href: '/services/it-relocations-specialist-services',
+  },
+  {
+    onlyPath: '/services/business-relocations-services',
+    question: 'How do you coordinate moves in buildings with strict landlord loading restrictions?',
+    phrase: 'project managers',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/services/business-relocations-services',
+    question: 'What size corporate office relocations can TechSteps accommodate?',
+    phrase: 'regional corporate campuses',
+    href: '/services/europe-international-domestic-moves-services',
+  },
+  {
+    onlyPath: '/services/heritage-relocations-storage-services',
+    question: 'What security vetting is conducted on heritage relocation teams?',
+    phrase: 'public institutions',
+    href: '/services/business-relocations-services',
+  },
+  {
+    onlyPath: '/services/heritage-relocations-storage-services',
+    question: 'How do you coordinate chain of custody and condition reporting?',
+    phrase: 'pre-move and post-move',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/services/heritage-relocations-storage-services',
+    question: 'How are delicate, historical, and fragile manuscripts protected during transit?',
+    phrase: 'climate-buffered transit containers',
+    href: '/services/europe-international-domestic-moves-services',
+  },
+  {
+    onlyPath: '/services/laboratory-relocations-storage-services',
+    question: 'Can you recalibrate or decontaminate laboratory equipment before moving?',
+    phrase: 'field engineers',
+    href: '/services/it-relocations-specialist-services',
+  },
+  {
+    onlyPath: '/services/laboratory-relocations-storage-services',
+    question: 'What documentation and compliance paperwork is generated for lab moves?',
+    phrase: 'equipment transit manifests',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/services/laboratory-relocations-storage-services',
+    question: 'Can you provide temporary climate-controlled storage for laboratory assets?',
+    phrase: 'facility refurbishments',
+    href: '/services/business-relocations-services',
+  },
+  {
+    onlyPath: '/services/europe-international-domestic-moves-services',
+    question: 'What international and European relocation services does TechSteps provide?',
+    phrase: 'corporate relocations',
+    href: '/services/business-relocations-services',
+  },
+  {
+    onlyPath: '/services/europe-international-domestic-moves-services',
+    question: 'What tracking and visibility is provided during international transport?',
+    phrase: 'move coordinators',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/services/europe-international-domestic-moves-services',
+    question: 'Can you transport high-value IT infrastructure and server equipment into Europe?',
+    phrase: 'high-value tech assets',
+    href: '/services/it-relocations-specialist-services',
+  },
+  {
+    onlyPath: '/services/it-relocations-specialist-services',
+    question: 'What technical credentials and insurance cover TechSteps IT relocation teams?',
+    phrase: 'static-safe handling',
+    href: '/services/laboratory-relocations-storage-services',
+  },
+  {
+    onlyPath: '/services/it-relocations-specialist-services',
+    question: 'Can you handle multi-screen financial trading desks and CAD workstations?',
+    phrase: 'trading floor relocations',
+    href: '/services/business-relocations-services',
+  },
+  {
+    onlyPath: '/services/it-relocations-specialist-services',
+    question: 'How do you minimise operational downtime for corporate data centre moves?',
+    phrase: 'data centre migrations',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/services/project-management-services',
+    question: 'What is included in TechSteps Move Project Management service?',
+    phrase: 'departmental move sequencing',
+    href: '/services/business-relocations-services',
+  },
+  {
+    onlyPath: '/services/project-management-services',
+    question: 'How do you handle health and safety, RAMS, and building management rules?',
+    phrase: 'lift protection',
+    href: '/services/heritage-relocations-storage-services',
+  },
+  {
+    onlyPath: '/services/project-management-services',
+    question: 'How early should our organisation engage a move project manager?',
+    phrase: 'data centre moves',
+    href: '/services/laboratory-relocations-storage-services',
+  },
+  {
+    onlyPath: '/it-support/laptop-support',
+    question: 'Do you support both Apple MacBooks and Windows laptops?',
+    phrase: 'enterprise Windows laptops',
+    href: '/it-support/it-equipment-procurement',
+  },
+  {
+    onlyPath: '/it-support/laptop-support',
+    question: 'Can you handle liquid damage or damaged keyboards?',
+    phrase: 'ultrasonic cleaning',
+    href: '/it-support/hardware-repair-services',
+  },
+  {
+    onlyPath: '/it-support/hardware-repair-services',
+    question: 'Is Hardware Repair Services UK delivered remotely, on-site, or as a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/hardware-installation-services',
+    question: 'Will you document installed assets in our asset database?',
+    phrase: 'ITAM portal',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/it-support/it-equipment-procurement',
+    question: 'Can we offset purchase costs by trading in old company laptops?',
+    phrase: 'accredited ITAD provider',
+    href: '/services/it-asset-disposition-services',
+  },
+  {
+    onlyPath: '/it-support/software-installation',
+    question: 'Is software installation delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/operating-system-support',
+    question: 'Is operating system support delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/microsoft-365-support',
+    question: 'Is Microsoft 365 support delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/email-support',
+    question: 'Is email support delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/wifi-support',
+    question: 'Is Wi-Fi support delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/router-firewall-support',
+    question: 'Is router & firewall support delivered remotely, on site or as a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/proactive-it-maintenance',
+    question: 'Is proactive IT maintenance delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/it-monitoring',
+    question: 'Is IT monitoring delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/it-support/patch-management',
+    question: 'Can you manage updates for third-party business software as well as operating systems?',
+    phrase: 'Windows operating system',
+    href: '/it-support/operating-system-support',
+  },
+  {
+    onlyPath: '/it-support/it-amc-services',
+    question: 'Are IT AMC Services delivered remotely, on-site, or through a blended model?',
+    phrase: 'UK field engineers',
+    href: '/it-support/onsite-it-support',
+  },
+  {
+    onlyPath: '/sectors/nhs',
+    question: 'Can TechSteps safely decommission clinical laptops, medical carts, and ward tablets?',
+    phrase: 'electronic health record',
+    href: '/services/document-management-services',
+  },
+  {
+    onlyPath: '/sectors/nhs',
+    question: 'How are paper health records, patient case notes, and radiology films destroyed?',
+    phrase: 'cross-cut shredded',
+    href: '/services/off-site-shredding-services',
+  },
+  {
+    onlyPath: '/sectors/nhs',
+    question: 'Can TechSteps manage multi-site collections across an entire Integrated Care Board (ICB)?',
+    phrase: 'asset tracking',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/sectors/defence',
+    question: 'How does TechSteps satisfy Ministry of Defence (MoD) JSP 440 security standards?',
+    phrase: 'mechanical disintegration',
+    href: '/services/ultra-secure-hard-drive-destruction-services',
+  },
+  {
+    onlyPath: '/sectors/defence',
+    question: 'Do you manage secure disposal for international ITAR-controlled defence assets?',
+    phrase: 'end-of-life destruction',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/sectors/defence',
+    question: 'What telemetry and transit security protects defence hardware in transit?',
+    phrase: 'GPS-tracked vehicles',
+    href: '/services/secure-collection-services',
+  },
+  {
+    onlyPath: '/sectors/manufacturing-engineering',
+    question: 'How do you safeguard proprietary CAD blueprints, firmware, and manufacturing IP?',
+    phrase: 'certified data erasure',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/sectors/manufacturing-engineering',
+    question: 'Can heavy factory plant IT, motor drives, and metal rack enclosures be removed?',
+    phrase: 'heavy server cabinets',
+    href: '/services/it-relocations-specialist-services',
+  },
+  {
+    onlyPath: '/sectors/manufacturing-engineering',
+    question: 'How do your recycling processes support ISO 14001 environmental targets?',
+    phrase: 'zero-landfill recycling',
+    href: '/services/remarketing-recycling-services',
+  },
+  {
+    onlyPath: '/sectors/finance',
+    question: 'Can high-density SAN storage arrays and trading floor computers be sanitised?',
+    phrase: 'Blancco certified erasure',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/sectors/finance',
+    question: 'How do you handle expired client loan agreements, mortgages, and physical records?',
+    phrase: 'Physical financial records',
+    href: '/services/off-site-shredding-services',
+  },
+  {
+    onlyPath: '/sectors/finance',
+    question: 'Can residual financial hardware be remarketed to recover capital?',
+    phrase: 'remarketed',
+    href: '/services/remarketing-recycling-services',
+  },
+  {
+    onlyPath: '/sectors/legal-professional-services',
+    question: 'Can you securely digitise legacy paper client case files before destruction?',
+    phrase: 'scanning facility',
+    href: '/services/document-scanning-services',
+  },
+  {
+    onlyPath: '/sectors/legal-professional-services',
+    question: 'What happens to lawyer laptops, encrypted flash drives, and partner smartphones?',
+    phrase: 'physically shredded',
+    href: '/services/ultra-secure-hard-drive-destruction-services',
+  },
+  {
+    onlyPath: '/sectors/legal-professional-services',
+    question: 'Can you assist law firms during office relocations and lease expirations?',
+    phrase: 'IT relocation',
+    href: '/services/it-relocations-specialist-services',
+  },
+  {
+    onlyPath: '/sectors/it-technology',
+    question: 'How does TechSteps partner with Managed Service Providers (MSPs)?',
+    phrase: 'ITAD programs',
+    href: '/services/it-asset-disposition-services',
+  },
+  {
+    onlyPath: '/sectors/it-technology',
+    question: 'What asset revenue share or rebate models do you offer for tech companies?',
+    phrase: 'remarketing agreements',
+    href: '/services/remarketing-recycling-services',
+  },
+  {
+    onlyPath: '/sectors/it-technology',
+    question: 'Can we access API-driven or digital reporting for our internal asset databases?',
+    phrase: 'asset manifests',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/sectors/central-government',
+    question: 'Are TechSteps services accessible through Crown Commercial Service frameworks?',
+    phrase: 'data sanitisation',
+    href: '/services/secure-it-disposal-services',
+  },
+  {
+    onlyPath: '/sectors/central-government',
+    question: 'Can TechSteps manage civic office consolidations and departmental relocations?',
+    phrase: 'project management',
+    href: '/services/project-management-services',
+  },
+  {
+    onlyPath: '/sectors/central-government',
+    question: 'How are public sector redundant assets tracked across large multi-building estates?',
+    phrase: 'inventory portal',
+    href: '/services/it-asset-tracking-services',
+  },
+  {
+    onlyPath: '/sectors/education-universities',
+    question: 'Is IT equipment collection free for schools, colleges, and universities?',
+    phrase: 'free nationwide collection',
+    href: '/services/secure-collection-services',
+  },
+  {
+    onlyPath: '/sectors/education-universities',
+    question: 'Can you clear entire computer labs, libraries, and campus IT store cupboards?',
+    phrase: 'full room clearances',
+    href: '/services/disposal-services',
+  },
+  {
+    onlyPath: '/sectors/education-universities',
+    question: 'Can universities generate financial rebates from retired campus hardware?',
+    phrase: 'remarketed',
+    href: '/services/remarketing-recycling-services',
+  },
+];
+function linkFirstPhrase(text: string, phrase: string, href: string, className: string): FAQAnswerPart[] {
+  const phraseIndex = text.indexOf(phrase);
+  if (phraseIndex === -1) return [{ text }];
+
+  return [
+    { text: text.slice(0, phraseIndex) },
+    { text: phrase, href, className },
+    { text: text.slice(phraseIndex + phrase.length) },
+  ];
+}
+const introParts = intro && !hasIntroSlot
+  ? (disableLinks || disableAutoLinks)
+    ? [{ text: intro }]
+    : linkServiceText(intro, serviceLinkCounts, Astro.url.pathname)
+  : [];
+const linkedFaqs = faqs.map((faq) => {
+  const digitalMailroomFaqLink = digitalMailroomFaqLinks.find(
+    (item) => item.onlyPath === normalizedPath && item.question === faq.question
+  );
+  const answerParts: FAQAnswerPart[] = faq.answerIsHtml
+    ? [{ text: faq.answer, html: true }]
+    : disableLinks
+    ? [{ text: faq.answer }]
+    : digitalMailroomFaqLink
+    ? linkFirstPhrase(faq.answer, digitalMailroomFaqLink.phrase, digitalMailroomFaqLink.href, digitalMailroomLinkClass)
+    : disableAutoLinks
+    ? (() => {
+        const contextualFaqLinks = [
+          {
+            question: 'How do you guarantee data security on collected devices?',
+            phrase: 'shredded to DIN 66399 particle standards',
+            href: '/services/ultra-secure-hard-drive-destruction-services',
+          },
+          {
+            question: 'What is your environmental approach to retired IT assets?',
+            phrase: 'refurbished and remarketed',
+            href: '/services/remarketing-recycling-services',
+          },
+          {
+            question: 'What compliance documentation is provided after collection?',
+            phrase: 'asset intake manifest',
+            href: '/services/it-asset-tracking-services',
+          },
+          {
+            question: 'What types of workplace technology do you collect?',
+            phrase: 'AV conferencing hardware',
+            href: '/av-media-equipment-collection-services',
+            onlyPath: '/book-pickup',
+          },
+          {
+            question: 'How are retention schedules monitored to ensure timely document destruction?',
+            phrase: 'compliant, certified shredding',
+            href: '/secure-shredding-document-integrity',
+            onlyPath: '/services/information-management',
+          },
+          {
+            question: 'Is IT lifecycle collection free for corporate businesses?',
+            phrase: 'qualify for free collection',
+            href: '/book-pickup',
+            onlyPath: '/it-lifecycle-services-destruction',
+          },
+          {
+            question: 'How does TechSteps comply with BS EN 15713 security destruction standards?',
+            phrase: 'strictly comply with BS EN 15713 standards',
+            href: '/certifications',
+            onlyPath: '/secure-shredding-document-integrity',
+          },
+          {
+            question: 'Do you provide crates, packing materials, and environmental disposal of old furniture?',
+            phrase: 'clearance services',
+            href: '/services/disposal-services',
+            onlyPath: '/services/relocation',
+          },
+          {
+            question: 'Are TechSteps relocation personnel security-cleared for sensitive moves?',
+            phrase: 'BS 7858 background vetting',
+            href: '/certifications',
+            onlyPath: '/services/relocation',
+          },
+          {
+            question: 'How is critical server and networking hardware protected during transit?',
+            phrase: 'un-racked by technical engineers',
+            href: '/server-collection-services',
+            onlyPath: '/services/relocation',
+          },
+          {
+            question: 'What search and discovery tools are available to locate files rapidly?',
+            phrase: 'digitized documents',
+            href: '/services/document-scanning-services',
+            onlyPath: '/services/document-management-services',
+            className: digitalMailroomLinkClass,
+          },
+          {
+            question: 'Can paper records and legacy digital files be unified in one system?',
+            phrase: 'unified corporate document archive',
+            href: '/services/document-storage-services',
+            onlyPath: '/services/document-management-services',
+            className: digitalMailroomLinkClass,
+          },
+          {
+            question: 'What happens to original paper files after scanning is completed?',
+            phrase: 'off-site archive storage',
+            href: '/services/document-storage-services',
+            onlyPath: '/services/document-scanning-services',
+            className: digitalMailroomLinkClass,
+          },
+          {
+            question: 'Do staples, paperclips, and bindings need to be removed before collection?',
+            phrase: 'fragile paper repair',
+            href: '/services/heritage-storage-services',
+            onlyPath: '/services/document-scanning-services',
+            className: digitalMailroomLinkClass,
+          },
+          {
+            question: 'How quickly can our team retrieve stored archive boxes or individual files?',
+            phrase: 'scan-on-demand delivery',
+            href: '/services/document-scanning-services',
+            onlyPath: '/services/document-storage-services',
+            className: digitalMailroomLinkClass,
+          },
+          {
+            question: 'Can our business track archive boxes online via a self-service portal?',
+            phrase: 'retention review dates',
+            href: '/services/document-management-services',
+            onlyPath: '/services/document-storage-services',
+            className: digitalMailroomLinkClass,
+          },
+        ];
+        const link = contextualFaqLinks.find((item) =>
+          item.question === faq.question
+          && (!('onlyPath' in item) || Astro.url.pathname.replace(/\/+$/, '') === item.onlyPath));
+        if (!link) return [{ text: faq.answer }];
+
+        const phraseIndex = faq.answer.indexOf(link.phrase);
+        if (phraseIndex === -1) return [{ text: faq.answer }];
+
+        return [
+          { text: faq.answer.slice(0, phraseIndex) },
+          { text: link.phrase, href: link.href, className: 'className' in link ? link.className : undefined },
+          { text: faq.answer.slice(phraseIndex + link.phrase.length) },
+        ];
+      })()
+    : linkServiceText(faq.answer, serviceLinkCounts, Astro.url.pathname);
+  return { ...faq, answerParts };
+});
+const linkClass = `text-[#0F623A] font-semibold ${linkHoverUnderline ? 'hover:underline hover:underline-offset-4' : 'underline underline-offset-4'} hover:text-[#0c4e2e] transition-colors`;
 ---
 
 <section
@@ -62,9 +800,13 @@ if (!faqs || faqs.length === 0) {
       >
         {heading}
       </h2>
-      {intro && (
+      {(intro || hasIntroSlot) && (
         <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto font-sans leading-relaxed">
-          {intro}
+          {intro
+            ? introParts.map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)
+            : <slot name="intro" />}
         </p>
       )}
     </div>
@@ -74,7 +816,7 @@ if (!faqs || faqs.length === 0) {
       class="max-w-[1080px] mx-auto mt-10 sm:mt-12 space-y-3 sm:space-y-3.5 faq-accordion-container"
       data-faq-container
     >
-      {faqs.map((faq, index) => {
+      {linkedFaqs.map((faq, index) => {
         const isOpen = index === 0;
         const itemId = `${sectionId}-item-${index}`;
         const contentId = `${sectionId}-panel-${index}`;
@@ -137,7 +879,11 @@ if (!faqs || faqs.length === 0) {
             >
               <div class="faq-collapse-inner">
                 <div class="faq-answer px-6 sm:px-8 pb-5 sm:pb-6 text-[14px] sm:text-[14.5px] text-slate-600 leading-relaxed font-sans font-normal">
-                  {faq.answer}
+                  {faq.answerParts.map((part) => part.html
+                    ? <Fragment set:html={part.text} />
+                    : part.href
+                      ? <a href={part.href} class={part.className || linkClass}>{part.text}</a>
+                      : part.text)}
                 </div>
               </div>
             </div>

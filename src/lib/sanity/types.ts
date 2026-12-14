@@ -106,6 +106,7 @@ export interface Service {
   relatedServices?: string[]; // service slugs
   relatedSectors?: string[];  // sector slugs
   metaTitle: string;
+  htmlTitle?: string;
   metaDescription: string;
   noIndex?: boolean;
 
@@ -222,6 +223,7 @@ export interface Sector {
   };
 
   metaTitle: string;
+  htmlTitle?: string;
   metaDescription: string;
 }
 

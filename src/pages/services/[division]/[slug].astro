@@ -6,7 +6,7 @@ import CTA from '../../../components/global/cta.astro';
 import { getServices, getSectors, getSiteSettings, getCaseStudies } from '../../../lib/sanity/client';
 import { services as fallbackServices } from '../../../lib/sanity/data';
 import { generateServiceSchema, generateBreadcrumbSchema } from '../../../lib/seo/jsonld';
-import { getServiceDetailContent } from '../../../data/serviceDetails';
+import { getServiceDetailContent, normalizeServiceHeroTitle } from '../../../data/serviceDetails';
 import type { Service } from '../../../lib/sanity/types';
 import { isValidService, normalizeRouteSlug, buildHierarchicalServicePaths, getServiceCanonicalSlug } from '../../../lib/routeHelpers';
 
@@ -87,7 +87,7 @@ const canonicalUrl = `https://techsteps.co.uk/services/${canonicalSlug}`;
 const fallbackDetail = getServiceDetailContent(service.slug, service);
 const detail = {
   heroTag: service.heroTag || fallbackDetail.heroTag,
-  heroTitle: service.heroTitle || fallbackDetail.heroTitle,
+  heroTitle: normalizeServiceHeroTitle(service.heroTitle || fallbackDetail.heroTitle),
   heroDescription: service.heroDescription || fallbackDetail.heroDescription,
   aboutBadge: service.aboutBadge || fallbackDetail.aboutBadge,
   aboutTitle: service.aboutTitle || fallbackDetail.aboutTitle,

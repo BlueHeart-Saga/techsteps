@@ -23,16 +23,22 @@ import CTA from '../components/global/cta.astro';
 import { getSiteSettings } from '../lib/sanity/client';
 import { getPageFaqs } from '../data/pageFaqs';
 
+if (Astro.url.pathname === '/book-pickup') {
+  const search = new URL(Astro.request.url).search;
+  return Astro.redirect(`/request-a-collection${search}`, 301);
+}
+
 const siteSettings = await getSiteSettings();
 const faqConfig = getPageFaqs('collection-overview');
 const faqs = faqConfig?.faqs || [];
 
 const pageTitle = "Book an IT Equipment Pickup | Free, On-Site & Box Services | TechSteps";
-const pageDescription = "Book an IT equipment collection. Choose from Free Nationwide Collection for 10+ devices, Witnessed On-Site Destruction, or Tracked Courier Boxes for remote teams.";
+const pageDescription = "Book a secure IT equipment, hard drive or document pickup with TechSteps UK. Fast scheduling, certified collection and full chain of custody nationwide.";
 ---
 
 <BaseLayout
   title={pageTitle}
+  htmlTitle="Book an IT Equipment Pickup | TechSteps"
   description={pageDescription}
   hasHeroHeader={false}
 >
@@ -1017,10 +1023,15 @@ const pageDescription = "Book an IT equipment collection. Choose from Free Natio
   <FAQSection
     eyebrow="HERE TO HELP"
     heading="Frequently Asked Questions"
-    intro="Everything you need to know about booking an IT equipment collection."
     faqs={faqs}
     sectionId="booking-faqs"
-  />
+    disableAutoLinks={true}
+    linkHoverUnderline={true}
+  >
+    <span slot="intro">
+      Everything you need to know about booking an IT equipment collection.
+    </span>
+  </FAQSection>
 
   <!-- =====================================================
        4. GLOBAL CTA

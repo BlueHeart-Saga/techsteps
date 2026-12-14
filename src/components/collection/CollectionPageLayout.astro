@@ -15,6 +15,18 @@ interface Props {
 const { data } = Astro.props;
 
 const canonicalUrl = `https://techsteps.co.uk${data.route}`;
+const contextualLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+
+function linkFirstPhrase(text: string, phrase: string, href: string) {
+  const phraseIndex = text.indexOf(phrase);
+  if (phraseIndex === -1) return [{ text }];
+
+  return [
+    { text: text.slice(0, phraseIndex) },
+    { text: phrase, href },
+    { text: text.slice(phraseIndex + phrase.length) },
+  ];
+}
 
 // Breadcrumb Schema
 const breadcrumbSchema = {
@@ -93,6 +105,7 @@ const relatedServices = data.relatedSlugs
 
 <BaseLayout
   title={data.metaTitle}
+  htmlTitle={data.htmlTitle}
   description={data.metaDescription}
   canonicalUrl={canonicalUrl}
   jsonLd={[breadcrumbSchema, serviceSchema, faqSchema]}
@@ -127,7 +140,11 @@ const relatedServices = data.relatedSlugs
           </h1>
 
           <p class="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal max-w-2xl">
-            {data.valueProposition}
+            {data.slug === 'computer-collection' ? (
+              <>
+                We arrange a suitable collection time, gather <a href="/laptop-collection-services" class="font-bold text-[#0F623A] hover:underline hover:text-[#0c4e2e] transition-colors">laptops</a> and desktop computers from your premises, and make sure each item is handled and accounted for.
+              </>
+            ) : data.valueProposition}
           </p>
 
           <!-- Primary & Secondary CTAs -->
@@ -237,7 +254,13 @@ const relatedServices = data.relatedSlugs
                     <svg class="w-4 h-4 text-[#07572F] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>{item}</span>
+                    <span>
+                      {data.slug === 'server-collection' && item === 'Tape libraries, LTO autoloaders and tape drives'
+                        ? linkFirstPhrase(item, 'Tape libraries', '/services/tape-media-storage-services').map((part) => part.href
+                          ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                          : part.text)
+                        : item}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -297,7 +320,31 @@ const relatedServices = data.relatedSlugs
                 {step.title}
               </h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {step.description}
+                {data.slug === 'laptop-collection' && step.title === 'Full Paperwork for Your Records'
+                  ? linkFirstPhrase(step.description, 'audit pack', '/services/it-asset-tracking-services').map((part) => part.href
+                    ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                    : part.text)
+                  : data.slug === 'server-collection' && step.title === 'Secure Wiping & Drive Shredding'
+                    ? linkFirstPhrase(step.description, 'physically shredded', '/services/ultra-secure-hard-drive-destruction-services').map((part) => part.href
+                      ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                      : part.text)
+                    : data.slug === 'server-collection' && step.title === 'Complete Asset Report for Your Records'
+                      ? linkFirstPhrase(step.description, 'full asset register', '/services/it-asset-tracking-services').map((part) => part.href
+                        ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                        : part.text)
+                      : data.slug === 'mobile-device-collection' && step.title === 'Full Report for Your Records'
+                        ? linkFirstPhrase(step.description, 'itemised list', '/services/it-asset-tracking-services').map((part) => part.href
+                          ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                          : part.text)
+                        : data.slug === 'monitor-screen-collection' && step.title === 'Reports for Your Records'
+                          ? linkFirstPhrase(step.description, 'ESG reporting', '/sustainability').map((part) => part.href
+                            ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                            : part.text)
+                          : data.slug === 'printer-copier-collection' && step.title === 'Collection Records & Documentation'
+                            ? linkFirstPhrase(step.description, 'track their retired printers', '/services/it-asset-tracking-services').map((part) => part.href
+                              ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                              : part.text)
+                      : step.description}
               </p>
             </div>
           </div>
@@ -339,7 +386,43 @@ const relatedServices = data.relatedSlugs
             </h3>
 
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {point.description}
+              {data.slug === 'av-media-equipment-collection' && point.title === 'Embedded Storage Media Sanitisation'
+                ? linkFirstPhrase(point.description, 'physically destroyed', '/services/ultra-secure-hard-drive-destruction-services').map((part) => part.href
+                  ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                  : part.text)
+                : data.slug === 'av-media-equipment-collection' && point.title === 'Full Chain-of-Custody Manifests'
+                  ? linkFirstPhrase(point.description, 'full traceability', '/services/it-asset-tracking-services').map((part) => part.href
+                    ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                    : part.text)
+                  : data.slug === 'computer-collection' && point.title === 'Secure Data Erasure & Destruction'
+                    ? linkFirstPhrase(point.description, 'physical destruction', '/services/ultra-secure-hard-drive-destruction-services').map((part) => part.href
+                      ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                      : part.text)
+                    : data.slug === 'computer-collection' && point.title === 'Collection Records & Documentation'
+                      ? linkFirstPhrase(point.description, 'asset records', '/services/it-asset-tracking-services').map((part) => part.href
+                        ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                        : part.text)
+                      : data.slug === 'laptop-collection' && point.title === 'Secure Data Erasure'
+                        ? linkFirstPhrase(point.description, 'wipe every drive', '/services/secure-it-disposal-services').map((part) => part.href
+                          ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                          : part.text)
+                        : data.slug === 'mobile-device-collection' && point.title === 'Certified Data Wipe'
+                          ? linkFirstPhrase(point.description, 'specialist mobile erasure software', '/services/secure-it-disposal-services').map((part) => part.href
+                            ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                            : part.text)
+                          : data.slug === 'monitor-screen-collection' && point.title === 'Safe Handling & Waste Management'
+                            ? linkFirstPhrase(point.description, 'appropriate handling and disposal', '/services/disposal-services').map((part) => part.href
+                              ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                              : part.text)
+                            : data.slug === 'monitor-screen-collection' && point.title === 'Complete Equipment Recording'
+                              ? linkFirstPhrase(point.description, 'properly recorded', '/services/it-asset-tracking-services').map((part) => part.href
+                                ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                : part.text)
+                              : data.slug === 'printer-copier-collection' && point.title === 'Internal Hard Drive Data Erasure'
+                                ? linkFirstPhrase(point.description, 'physically destroyed', '/services/ultra-secure-hard-drive-destruction-services').map((part) => part.href
+                                  ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                  : part.text)
+                        : point.description}
             </p>
           </div>
         ))}
@@ -379,7 +462,47 @@ const relatedServices = data.relatedSlugs
               </h3>
 
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {opt.description}
+                {data.slug === 'av-media-equipment-collection' && opt.title === 'Commercial Refurbishment & Secondary Life'
+                  ? linkFirstPhrase(opt.description, 'circular resale', '/services/remarketing-recycling-services').map((part) => part.href
+                    ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                    : part.text)
+                  : data.slug === 'av-media-equipment-collection' && opt.title === 'Compliant WEEE Materials Recovery'
+                    ? linkFirstPhrase(opt.description, 'separated recycling streams', '/sustainability').map((part) => part.href
+                      ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                      : part.text)
+                    : data.slug === 'computer-collection' && opt.title === 'Computer Testing & Refurbishment'
+                      ? linkFirstPhrase(opt.description, 'refurbishment, reuse or resale', '/services/remarketing-recycling-services').map((part) => part.href
+                        ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                        : part.text)
+                      : data.slug === 'laptop-collection' && opt.title === 'Laptop Testing & Refurbishment'
+                        ? linkFirstPhrase(opt.description, 'reuse or resale', '/services/remarketing-recycling-services').map((part) => part.href
+                          ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                          : part.text)
+                        : data.slug === 'server-collection' && opt.title === 'Resale & Refurbishment'
+                          ? linkFirstPhrase(opt.description, 'reconfigured for resale', '/services/remarketing-recycling-services').map((part) => part.href
+                            ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                            : part.text)
+                          : data.slug === 'mobile-device-collection' && opt.title === 'Refurbish & Resell'
+                            ? linkFirstPhrase(opt.description, 'second life with a new owner', '/services/remarketing-recycling-services').map((part) => part.href
+                              ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                              : part.text)
+                            : data.slug === 'mobile-device-collection' && opt.title === 'Responsible Recycling'
+                              ? linkFirstPhrase(opt.description, 'nothing sent to landfill', '/sustainability').map((part) => part.href
+                                ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                : part.text)
+                              : data.slug === 'monitor-screen-collection' && opt.title === 'Display Testing & Preparation for Reuse'
+                                ? linkFirstPhrase(opt.description, 'refurbishment, resale or further business use', '/services/remarketing-recycling-services').map((part) => part.href
+                                  ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                  : part.text)
+                                : data.slug === 'printer-copier-collection' && opt.title === 'Preparing Copiers for Reuse'
+                                  ? linkFirstPhrase(opt.description, 'refurbishment, resale or further business use', '/services/remarketing-recycling-services').map((part) => part.href
+                                    ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                    : part.text)
+                                  : data.slug === 'printer-copier-collection' && opt.title === 'Separating Materials for Recovery'
+                                    ? linkFirstPhrase(opt.description, 'appropriate recycling processes', '/sustainability').map((part) => part.href
+                                      ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
+                                      : part.text)
+                      : opt.description}
               </p>
             </div>
           </div>
@@ -465,10 +588,15 @@ const relatedServices = data.relatedSlugs
   <FAQSection
     eyebrow={faqConfig?.eyebrow || "COMMON QUESTIONS"}
     title={faqConfig?.title || "Frequently Asked Questions"}
-    subtitle={faqConfig?.subtitle || "Everything you need to know about our secure IT equipment collection process."}
+    subtitle={faqConfig?.subtitle}
     faqs={faqs}
     sectionId="faqs"
-  />
+    linkHoverUnderline={true}
+  >
+    <span slot="intro">
+      Everything you need to know about our secure <a href="/services/collection" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">IT equipment collection</a> process.
+    </span>
+  </FAQSection>
 
 
   <!-- =====================================================

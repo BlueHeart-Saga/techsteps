@@ -85,9 +85,7 @@ const displayScenarios: ITScenario[] = (scenarios && scenarios.length > 0)
             <div class="w-full h-px bg-slate-100 my-2.5"></div>
 
             <!-- Practical Description Content -->
-            <p class="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal">
-              {item.description}
-            </p>
+            <p class="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal" set:html={item.description} />
           </div>
 
           <!-- Bottom Operational Safeguard Note (No Fake Navigation) -->

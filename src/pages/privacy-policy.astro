@@ -1,11 +1,14 @@
 ---
 import LegalPageLayout from '../components/legal/LegalPageLayout.astro';
 import { getSiteSettings, getLegalPage } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const [siteSettings, legalData] = await Promise.all([
   getSiteSettings(),
   getLegalPage('privacy-policy'),
 ]);
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-emerald-700 hover:underline';
 ---
 
 <LegalPageLayout
@@ -26,7 +29,13 @@ const [siteSettings, legalData] = await Promise.all([
             {sec.heading}
           </h2>
         )}
-        {sec.body && <p class="text-slate-700 leading-relaxed">{sec.body}</p>}
+        {sec.body && (
+          <p class="text-slate-700 leading-relaxed">
+            {linkServiceText(sec.body, serviceLinkCounts, Astro.url.pathname).map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)}
+          </p>
+        )}
         {sec.callout && (
           <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
             {sec.callout.title && <div class="font-bold text-slate-900 mb-1">{sec.callout.title}</div>}
@@ -53,7 +62,7 @@ const [siteSettings, legalData] = await Promise.all([
       1. Introduction &amp; Data Controller
     </h2>
     <p>
-      {siteSettings.legalName} ("Techsteps", "we", "our", or "us") is dedicated to protecting and upholding the privacy, confidentiality, and security of all personal data entrusted to us. This Privacy Policy details our operational and technical procedures regarding the collection, use, transfer, and retention of personal data collected through our website, client portals, quote requests, and formal contractual engagements across our four divisions: Information Management, IT Lifecycle Services &amp; Destruction, Secure Shredding &amp; Document Integrity, and Moving &amp; Relocation Services.
+      {siteSettings.legalName} ("Techsteps", "we", "our", or "us") is dedicated to protecting and upholding the privacy, confidentiality, and security of all personal data entrusted to us. This Privacy Policy details our operational and technical procedures regarding the collection, use, transfer, and retention of personal data collected through our website, client portals, quote requests, and formal contractual engagements across our four divisions: <a href="/information-management" class="text-emerald-700 hover:underline">Information Management</a>, <a href="/it-lifecycle-services-destruction" class="text-emerald-700 hover:underline">IT Lifecycle Services</a> &amp; Destruction, <a href="/secure-shredding-document-integrity" class="text-emerald-700 hover:underline">Secure Shredding</a> &amp; Document Integrity, and <a href="/moving-relocation-services" class="text-emerald-700 hover:underline">Moving &amp; Relocation Services</a>.
     </p>
     <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
       <div><strong>Data Controller:</strong> {siteSettings.legalName}</div>

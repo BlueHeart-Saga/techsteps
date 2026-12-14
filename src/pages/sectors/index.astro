@@ -6,6 +6,7 @@ import CommonCTA from '../../components/global/CommonCTA.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import { getPageFaqs } from '../../data/pageFaqs';
 import { getSectors, getDivisions, getSectorsPage } from '../../lib/sanity/client';
+import { linkServiceText } from '../../lib/serviceTextLinks';
 
 const faqConfig = getPageFaqs('sectors-overview');
 const faqs = faqConfig?.faqs || [];
@@ -19,6 +20,8 @@ const [sectors, divisions, sectorsPage] = await Promise.all([
   getDivisions(),
   getSectorsPage(),
 ]);
+const serviceLinkCounts = new Map<string, number>();
+const serviceLinkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 // Verified core sectors in preferred display order with background photography
 const coreSectors = [
@@ -191,7 +194,8 @@ const accreditations = [
 
 <BaseLayout
   title={sectorsPage.metaTitle || "Sector Expertise | IT Lifecycle Solutions for Defence, NHS, Finance & Government | Techsteps"}
-  description={sectorsPage.metaDescription || "Specialist information management, IT lifecycle, secure destruction and relocation solutions tailored for the requirements of Defence, NHS, Financial Services and Central Government."}
+  htmlTitle="Sectors We Serve | TechSteps UK"
+  description={sectorsPage.metaDescription || "TechSteps UK provides secure IT asset disposal, data destruction and document services for government, finance, NHS, legal, education and defence sectors."}
   hasHeroHeader={true}
 >
   <!-- =========================
@@ -377,7 +381,15 @@ const accreditations = [
           </h2>
 
           <p class="text-black leading-relaxed text-lg sm:text-xl">
-            {sectorsPage.intro?.description || "Every sector has different requirements for security, compliance, information management and technology. Techsteps brings together the expertise and certified services needed to manage those requirements throughout the asset lifecycle."}
+            {linkServiceText(
+              sectorsPage.intro?.description ||
+                "Every sector has different requirements for security, compliance, information management and technology. Techsteps brings together the expertise and certified services needed to manage those requirements throughout the asset lifecycle.",
+              serviceLinkCounts,
+              Astro.url.pathname,
+              1,
+            ).map((part) => part.href
+              ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
+              : part.text)}
           </p>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">

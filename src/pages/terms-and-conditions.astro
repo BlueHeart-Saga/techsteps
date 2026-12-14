@@ -1,11 +1,14 @@
 ---
 import LegalPageLayout from '../components/legal/LegalPageLayout.astro';
 import { getSiteSettings, getLegalPage } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const [siteSettings, legalData] = await Promise.all([
   getSiteSettings(),
   getLegalPage('terms-and-conditions'),
 ]);
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-emerald-700 hover:underline';
 ---
 
 <LegalPageLayout
@@ -26,7 +29,13 @@ const [siteSettings, legalData] = await Promise.all([
             {sec.heading}
           </h2>
         )}
-        {sec.body && <p class="text-slate-700 leading-relaxed">{sec.body}</p>}
+        {sec.body && (
+          <p class="text-slate-700 leading-relaxed">
+            {linkServiceText(sec.body, serviceLinkCounts, Astro.url.pathname).map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)}
+          </p>
+        )}
         {sec.callout && (
           <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
             {sec.callout.title && <div class="font-bold text-slate-900 mb-1">{sec.callout.title}</div>}
@@ -59,10 +68,10 @@ const [siteSettings, legalData] = await Promise.all([
       Our services encompass four specialised operational divisions:
     </p>
     <ol class="list-decimal pl-5 space-y-1 text-black">
-      <li><strong>Information Management:</strong> Physical document archiving, heritage storage, media vaulting, digital mailrooms, and digitisation scanning.</li>
-      <li><strong>IT Lifecycle Services &amp; Destruction:</strong> Certified ITAD, remarketing, component recovery, secure hardware testing, and zero-landfill e-waste recycling.</li>
-      <li><strong>Secure Shredding &amp; Document Integrity:</strong> On-site mobile shredding, off-site high-torque shredding, DIN 66399 cross-cut particle destruction, and uniform destruction.</li>
-      <li><strong>Moving &amp; Relocation Services:</strong> Data centre server de-racking, laboratory moves, sequential archival relocations, and specialist business moves.</li>
+      <li><strong><a href="/information-management" class="text-emerald-700 hover:underline">Information Management</a>:</strong> Physical document archiving, heritage storage, media vaulting, digital mailrooms, and digitisation scanning.</li>
+      <li><strong><a href="/it-lifecycle-services-destruction" class="text-emerald-700 hover:underline">IT Lifecycle Services</a> &amp; Destruction:</strong> Certified ITAD, remarketing, component recovery, secure hardware testing, and zero-landfill e-waste recycling.</li>
+      <li><strong><a href="/secure-shredding-document-integrity" class="text-emerald-700 hover:underline">Secure Shredding</a> &amp; Document Integrity:</strong> On-site mobile shredding, off-site high-torque shredding, DIN 66399 cross-cut particle destruction, and uniform destruction.</li>
+      <li><strong><a href="/moving-relocation-services" class="text-emerald-700 hover:underline">Moving &amp; Relocation Services</a>:</strong> Data centre server de-racking, laboratory moves, sequential archival relocations, and specialist business moves.</li>
     </ol>
   </section>
 

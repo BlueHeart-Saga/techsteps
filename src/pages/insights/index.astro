@@ -582,6 +582,38 @@ const getCategoryIcon = (slug: string) => {
 </BaseLayout>
 
 <style>
+  #recent-posts .sidebar-filter-btn,
+  #recent-posts .sidebar-filter-btn svg,
+  #recent-posts .sidebar-filter-btn span {
+    transition-property: background-color !important;
+    transition-duration: 180ms !important;
+  }
+
+  #recent-posts .sidebar-filter-btn:focus-visible {
+    outline: 2px solid #0F623A;
+    outline-offset: 2px;
+  }
+
+  #recent-posts .sidebar-filter-btn.text-white,
+  #recent-posts .sidebar-filter-btn.text-white span {
+    color: #FFFFFF !important;
+  }
+
+  #recent-posts .sidebar-filter-btn.text-white svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+  }
+
+  #recent-posts .sidebar-filter-btn.text-white span[class*="bg-white/20"] {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  #recent-posts .sidebar-filter-btn.text-white:hover,
+  #recent-posts .sidebar-filter-btn.text-white:focus-visible {
+    color: #FFFFFF !important;
+    background-color: #0F623A !important;
+  }
+
   /* Custom Scrollbar for Sidebar */
   .custom-green-scrollbar {
     scrollbar-width: thin;

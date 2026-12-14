@@ -1,11 +1,14 @@
 ---
 import LegalPageLayout from '../components/legal/LegalPageLayout.astro';
 import { getSiteSettings, getLegalPage } from '../lib/sanity/client';
+import { linkServiceText } from '../lib/serviceTextLinks';
 
 const [siteSettings, legalData] = await Promise.all([
   getSiteSettings(),
   getLegalPage('modern-slavery-statement'),
 ]);
+const serviceLinkCounts = new Map<string, number>();
+const linkClass = 'text-emerald-700 hover:underline';
 ---
 
 <LegalPageLayout
@@ -13,7 +16,8 @@ const [siteSettings, legalData] = await Promise.all([
   eyebrow={legalData?.eyebrow || "SUPPLY CHAIN DUE DILIGENCE & ETHICS"}
   subheading={legalData?.subheading || "Modern Slavery Act 2015 Section 54 compliance statement detailing Techsteps UK Limited's zero-tolerance approach to modern slavery, forced labour, and human trafficking."}
   metaTitle={legalData?.metaTitle || "Modern Slavery Statement | Section 54 Compliance | Techsteps UK"}
-  metaDescription={legalData?.metaDescription || "Techsteps UK Modern Slavery Statement. Read our formal commitments under the UK Modern Slavery Act 2015, supplier audit procedures, employee vetting, and reporting."}
+  htmlTitle="Modern Slavery Statement UK | TechSteps"
+  metaDescription="Read the TechSteps UK modern slavery statement to see the steps we take to prevent slavery and human trafficking in our business and supply chain. Learn more."
   complianceBadge={legalData?.complianceBadge || "Modern Slavery Act 2015 Compliant"}
   activeSlug="modern-slavery-statement"
   lastUpdated={legalData?.lastUpdated || "February 2026"}
@@ -26,7 +30,13 @@ const [siteSettings, legalData] = await Promise.all([
             {sec.heading}
           </h2>
         )}
-        {sec.body && <p class="text-slate-700 leading-relaxed">{sec.body}</p>}
+        {sec.body && (
+          <p class="text-slate-700 leading-relaxed">
+            {linkServiceText(sec.body, serviceLinkCounts, Astro.url.pathname).map((part) => part.href
+              ? <a href={part.href} class={linkClass}>{part.text}</a>
+              : part.text)}
+          </p>
+        )}
         {sec.callout && (
           <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
             {sec.callout.title && <div class="font-bold text-slate-900 mb-1">{sec.callout.title}</div>}
@@ -65,7 +75,7 @@ const [siteSettings, legalData] = await Promise.all([
       2. Business Structure &amp; Supply Chain Overview
     </h2>
     <p>
-      Techsteps operates nationwide across the United Kingdom, delivering mission-critical Information Management, IT Lifecycle Services &amp; Disposition (ITAD), Secure Destruction, and Commercial Relocations.
+      Techsteps operates nationwide across the United Kingdom, delivering mission-critical <a href="/information-management" class="text-emerald-700 hover:underline">Information Management</a>, <a href="/it-lifecycle-services-destruction" class="text-emerald-700 hover:underline">IT Lifecycle Services</a> &amp; Disposition (ITAD), Secure Destruction, and Commercial Relocations.
     </p>
     <p>
       Our supply chain encompasses:

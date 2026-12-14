@@ -1,6 +1,7 @@
 ---
 interface Props {
   title?: string;
+  htmlTitle?: string;
   description?: string;
   keywords?: string | string[];
   canonicalUrl?: string;
@@ -9,9 +10,11 @@ interface Props {
   noIndex?: boolean;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
+import { metaDescriptions } from '../../data/metaDescriptions';
 
 const {
   title = 'Techsteps UK | Secure IT Recycling & Information Management',
+  htmlTitle,
   description = 'Techsteps delivers certified IT asset disposition, secure document integrity, ultra-secure shredding, and specialist relocation services across the UK.',
   keywords,
   canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://techsteps.co.uk').href,
@@ -21,14 +24,19 @@ const {
   jsonLd,
 } = Astro.props;
 
+const normalizedPath = Astro.url.pathname.length > 1
+  ? Astro.url.pathname.replace(/\/+$/, '')
+  : Astro.url.pathname;
+const finalDescription = metaDescriptions[normalizedPath] || description;
+
 const siteName = 'Techsteps UK';
 const formattedTitle = title.toLowerCase().includes('techsteps') || title.includes('|') ? title : `${title} | Techsteps UK`;
 ---
 
 <!-- Primary Meta Tags -->
-<title>{formattedTitle}</title>
+<title>{htmlTitle || formattedTitle}</title>
 <meta name="title" content={formattedTitle} />
-<meta name="description" content={description} />
+<meta name="description" content={finalDescription} />
 {keywords && (
   <meta name="keywords" content={Array.isArray(keywords) ? keywords.join(', ') : keywords} />
 )}
@@ -42,7 +50,7 @@ const formattedTitle = title.toLowerCase().includes('techsteps') || title.includ
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:title" content={formattedTitle} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={finalDescription} />
 <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site || 'https://techsteps.co.uk').href} />
 <meta property="og:site_name" content={siteName} />
 
@@ -50,7 +58,7 @@ const formattedTitle = title.toLowerCase().includes('techsteps') || title.includ
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalUrl} />
 <meta property="twitter:title" content={formattedTitle} />
-<meta property="twitter:description" content={description} />
+<meta property="twitter:description" content={finalDescription} />
 <meta property="twitter:image" content={ogImage.startsWith('http') ? ogImage : new URL(ogImage, Astro.site || 'https://techsteps.co.uk').href} />
 
 <!-- Favicon & Brand Icons -->

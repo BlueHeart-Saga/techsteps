@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/global/Header.astro';
+import MobileDrawer from '../components/global/MobileDrawer.astro';
 import HeroHeader from '../components/global/HeroHeader.astro';
 import ServicesMegaMenu from '../components/global/ServicesMegaMenu.astro';
 import ITSupportMegaMenu from '../components/global/ITSupportMegaMenu.astro';
@@ -24,6 +25,7 @@ import {
 
 interface Props {
   title?: string;
+  htmlTitle?: string;
   description?: string;
   keywords?: string | string[];
   canonicalUrl?: string;
@@ -32,6 +34,7 @@ interface Props {
   noIndex?: boolean;
   jsonLd?: Record<string, any> | Record<string, any>[];
   hasHeroHeader?: boolean;
+  mobileDrawerOutsideHeader?: boolean;
   hideWaves?: boolean;
   hideDecorativeBg?: boolean;
   hideHeroLeftCircle?: boolean;
@@ -39,6 +42,7 @@ interface Props {
 
 const {
   title,
+  htmlTitle,
   description,
   keywords,
   canonicalUrl,
@@ -47,6 +51,7 @@ const {
   noIndex = false,
   jsonLd,
   hasHeroHeader = false,
+  mobileDrawerOutsideHeader = false,
   hideWaves = false,
   hideDecorativeBg = false,
   hideHeroLeftCircle = true,
@@ -92,6 +97,7 @@ const combinedSchemas = jsonLd
 
     <SeoHead
       title={title}
+      htmlTitle={htmlTitle}
       description={description}
       keywords={keywords}
       canonicalUrl={canonicalUrl}
@@ -124,7 +130,12 @@ const combinedSchemas = jsonLd
       <!-- Static top header for all pages that do not include an integrated hero header -->
       {!heroActive && <HeroHeader />}
 
-      <Header isHome={isHome} hasHeroHeader={heroActive} />
+      <Header
+        isHome={isHome}
+        hasHeroHeader={heroActive}
+        mobileDrawerOutsideHeader={mobileDrawerOutsideHeader}
+      />
+      {mobileDrawerOutsideHeader && <MobileDrawer />}
       <div id="dropdown-backdrop" class="dropdown-backdrop" aria-hidden="true"></div>
       <ServicesMegaMenu />
       <ITSupportMegaMenu />

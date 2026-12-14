@@ -100,7 +100,7 @@ const customServiceDetails: Record<string, Partial<ServiceDetailContent>> = {
       {
         stepNumber: '03',
         title: 'Secure Storage',
-        description: 'Documents are safely housed inside climate-controlled vaults protected by 24/7 CCTV, VESDA smoke detection and dual-factor access control.',
+        description: 'Documents are safely housed inside <a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">climate-controlled vaults</a> protected by 24/7 CCTV, VESDA smoke detection and dual-factor access control.',
       },
       {
         stepNumber: '04',
@@ -184,6 +184,27 @@ const customServiceDetails: Record<string, Partial<ServiceDetailContent>> = {
     ],
   },
 };
+
+export function normalizeServiceHeroTitle(heroTitle: string): string {
+  const normalized = heroTitle.trim().replace(/\s+/g, ' ');
+  const withoutDuplicateServices = normalized
+    .replace(/\s+\bServices(\s+\([^)]*\))\s+Services\s+UK$/i, '$1 Services UK')
+    .replace(/\bServices\s+Services\b/gi, 'Services');
+
+  if (/\bServices$/i.test(withoutDuplicateServices) && !/\bServices\s+UK$/i.test(withoutDuplicateServices)) {
+    return `${withoutDuplicateServices} UK`;
+  }
+
+  return withoutDuplicateServices;
+}
+
+export function getDefaultServiceHeroTitle(title: string): string {
+  const normalizedTitle = title.trim();
+  if (/\bServices$/i.test(normalizedTitle)) {
+    return `${normalizedTitle} UK`;
+  }
+  return `${normalizedTitle} Services UK`;
+}
 
 // Generic generator for any service based on its structured properties
 export function getServiceDetailContent(slug: string, service: any): ServiceDetailContent {
@@ -319,7 +340,7 @@ export function getServiceDetailContent(slug: string, service: any): ServiceDeta
 
   return {
     heroTag: custom?.heroTag || divisionTitle.toUpperCase(),
-    heroTitle: custom?.heroTitle || `${title} Services UK`,
+    heroTitle: normalizeServiceHeroTitle(custom?.heroTitle || getDefaultServiceHeroTitle(title)),
     heroDescription: custom?.heroDescription || summary,
     aboutBadge: custom?.aboutBadge || 'About The Service',
     aboutTitle: custom?.aboutTitle || `${title} for Your Organisation`,

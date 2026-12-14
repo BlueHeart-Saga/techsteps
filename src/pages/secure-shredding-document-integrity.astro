@@ -37,6 +37,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
 
 <BaseLayout
   title={division?.metaTitle || "Secure Shredding & Document Integrity | Certified Destruction Services | Techsteps"}
+  htmlTitle="Secure Shredding and Document Integrity | TechSteps UK"
   description={division?.metaDescription || "BS EN 15713 accredited secure document shredding, mobile on-site shredding, hard drive destruction, and certified recycling across the UK."}
   hasHeroHeader={false}
 >
@@ -112,7 +113,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                   Sensitive business intelligence, financial accounts, personnel records, and discarded hard drives represent severe security risks if disposed of through standard waste streams. Techsteps delivers certified, auditable destruction services that guarantee complete irreversible disposal of physical and digital records.
                 </p>
                 <p>
-                  Whether you require scheduled locked consoles in corporate offices, bulk archive clearances, or mobile cross-cut shredding vehicles operating at your facility under direct observation, our BS 7858 vetted personnel provide an unbroken chain of custody. Every destruction event concludes with a formal Certificate of Destruction.
+                  Whether you require scheduled locked consoles in corporate offices, <a href="/services/document-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">high-volume archival clearances</a>, or on-site mobile shredding, Techsteps guarantees total destruction integrity.
                 </p>
               </>
             )}
@@ -146,7 +147,14 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
   </section>
 
   <!-- ===== 2.5 SERVICES / CORE DIVISIONS ===== -->
-  <ServicesCardGrid />
+  <ServicesCardGrid
+    descriptionLinkText="secure data destruction"
+    descriptionLinkHref="/secure-shredding-document-integrity"
+    descriptionLinkHoverUnderline={true}
+    collectionDescriptionLinkText="secure"
+    collectionDescriptionLinkHref="/secure-shredding-document-integrity"
+    collectionDescriptionLinkHoverUnderline={true}
+  />
 
 
   <!-- ===== WHY CERTIFIED SHREDDING MATTERS (GREEN THEME) ===== -->
@@ -195,7 +203,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Irreversible Shredding
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              High-torque cross-cut shredders reduce papers, tapes, and hard drives to unrecoverable particles.
+              High-torque cross-cut shredders reduce papers, tapes, and <a href="/services/ultra-secure-hard-drive-destruction-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">hard drives</a> to unrecoverable particles.
             </p>
           </div>
 
@@ -210,7 +218,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               100% Recycled Paper Stream
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              100% of shredded confidential paper is baled and recycled into secondary paper products in UK mills.
+              100% of shredded confidential paper is baled and <a href="/sustainability" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">recycled into secondary paper products</a> in UK mills.
             </p>
           </div>
 
@@ -619,6 +627,8 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
     intro={faqConfig?.intro || "Explore answers to common questions about our EN 15713 accredited secure shredding, mobile on-site destruction, and chain-of-custody protocols."}
     faqs={faqs}
     sectionId="faqs"
+    disableAutoLinks={true}
+    linkHoverUnderline={true}
   />
 
   <!-- ===== COMMON CTA ===== -->
