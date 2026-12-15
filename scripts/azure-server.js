@@ -456,6 +456,7 @@ function readRequestBody(req) {
 // Root-level 301 redirects for legacy indexed URLs
 const ROOT_REDIRECTS = {
   '/information-management': '/services/information-management',
+  '/services/all-equipement-services': '/collection/all-equipement',
   '/book-pickup': '/request-a-collection',
   '/services/book-pickup-services': '/request-a-collection',
   '/it-asset-management-services-uk': '/services/it-asset-tracking-services',
