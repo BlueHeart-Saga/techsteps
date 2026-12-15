@@ -131,37 +131,8 @@ function renderEmailHeader() {
   `;
 }
 
-function renderComplianceAndFooter() {
+function renderFooter() {
   return `
-    <!-- Guaranteed Compliance & Standards Badges -->
-    <tr>
-      <td style="padding:0 32px 28px 32px; background-color:#FFFFFF;">
-        <div style="text-align:center; font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#146B5C; margin-bottom:14px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
-          GUARANTEED COMPLIANCE &amp; STANDARDS
-        </div>
-        <table width="100%" border="0" cellpadding="0" cellspacing="6">
-          <tr>
-            <td width="25%" align="center" style="background-color:#F8FAF9; border:1px solid #E2E8F0; border-radius:8px; padding:10px 6px;">
-              <div style="font-size:11.5px; font-weight:600; color:#0F172A; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">ISO 27001 / 9001</div>
-              <div style="font-size:9.5px; font-weight:400; color:#64748B; margin-top:2px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">Info Security Certified</div>
-            </td>
-            <td width="25%" align="center" style="background-color:#F8FAF9; border:1px solid #E2E8F0; border-radius:8px; padding:10px 6px;">
-              <div style="font-size:11.5px; font-weight:600; color:#0F172A; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">100% Zero-Landfill</div>
-              <div style="font-size:9.5px; font-weight:400; color:#64748B; margin-top:2px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">Circular IT Mandate</div>
-            </td>
-            <td width="25%" align="center" style="background-color:#F8FAF9; border:1px solid #E2E8F0; border-radius:8px; padding:10px 6px;">
-              <div style="font-size:11.5px; font-weight:600; color:#0F172A; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">ADISA &amp; GDPR</div>
-              <div style="font-size:9.5px; font-weight:400; color:#64748B; margin-top:2px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">Auditable Data Erasure</div>
-            </td>
-            <td width="25%" align="center" style="background-color:#F8FAF9; border:1px solid #E2E8F0; border-radius:8px; padding:10px 6px;">
-              <div style="font-size:11.5px; font-weight:600; color:#0F172A; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">GPS Transit</div>
-              <div style="font-size:9.5px; font-weight:400; color:#64748B; margin-top:2px; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">Real-time Chain of Custody</div>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
     <!-- Footer: Social, Centered Legal Links & Corporate Details -->
     <tr>
       <td style="background-color:#FAFCFA; border-top:1px solid #EBF2EC; padding:26px 32px; text-align:center;">
@@ -209,7 +180,7 @@ function renderComplianceAndFooter() {
         <!-- Centered Corporate Details & Copyright -->
         <div style="font-size:11px; font-weight:400; color:#94A3B8; text-align:center; line-height:1.6; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
           Techsteps UK Limited &bull; Logistics Park, Crossways Boulevard, Dartford, Kent DA2 6QJ<br/>
-          Sustainable IT Asset Lifecycle, Secure Data Destruction &amp; Certified Hardware Recovery<br/>
+          Sustainable IT Asset Lifecycle, Secure Data Destruction &amp; Hardware Recovery<br/>
           &copy; 2026 Techsteps UK Limited. All rights reserved.
         </div>
       </td>
@@ -283,7 +254,7 @@ function generateCustomerContactConfirmationHtml(data) {
                 Hi ${firstName},
               </div>
               <p style="margin:0; font-size:13.5px; font-weight:400; color:#334155; line-height:1.6; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
-                Thank you for reaching out to <strong style="color:#0F172A; font-weight:600;">Techsteps UK</strong>. Whether you have questions regarding our zero-landfill IT asset disposition, secure certified data destruction, or scheduling a free corporate hardware collection, our compliance and operations team is here to assist.
+                Thank you for reaching out to <strong style="color:#0F172A; font-weight:600;">Techsteps UK</strong>. Whether you have questions regarding our IT asset disposition, secure data destruction, or scheduling a free corporate hardware collection, our compliance and operations team is here to assist.
               </p>
             </td>
           </tr>
@@ -408,7 +379,7 @@ function generateCustomerContactConfirmationHtml(data) {
             </td>
           </tr>
 
-          ${renderComplianceAndFooter()}
+          ${renderFooter()}
 
         </table>
       </td>
@@ -433,7 +404,7 @@ function generateCustomerCollectionConfirmationHtml(data) {
   const address = escapeHtml(data.address || 'Not specified').replace(/\n/g, '<br/>');
   const collectionDate = escapeHtml(data.collectionDate || data.preferredDate || 'Flexible / As soon as possible');
   const serviceType = escapeHtml(data.serviceType || 'IT Asset Collection & Data Sanitisation');
-  const outcome = escapeHtml(data.outcome || 'Certified IT Asset Disposal & Recycling');
+  const outcome = escapeHtml(data.outcome || 'IT Asset Disposal & Recycling');
   const notes = escapeHtml(data.notes || data.message || data.details || '').trim();
 
   // Summary counts string for quick glance
@@ -505,7 +476,7 @@ function generateCustomerCollectionConfirmationHtml(data) {
                 Hi ${firstName},
               </div>
               <p style="margin:0; font-size:13.5px; font-weight:400; color:#334155; line-height:1.6; font-family:'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
-                Thank you for choosing <strong style="color:#0F172A; font-weight:600;">Techsteps UK</strong>. Whether you have redundant laptops, desktop PCs, server infrastructure, or require certified data destruction, our secure logistics team is coordinating your booking.
+                Thank you for choosing <strong style="color:#0F172A; font-weight:600;">Techsteps UK</strong>. Whether you have redundant laptops, desktop PCs, server infrastructure, or require secure data destruction, our secure logistics team is coordinating your booking.
               </p>
             </td>
           </tr>
@@ -649,7 +620,7 @@ function generateCustomerCollectionConfirmationHtml(data) {
             </td>
           </tr>
 
-          ${renderComplianceAndFooter()}
+          ${renderFooter()}
 
         </table>
       </td>
@@ -759,7 +730,7 @@ function generateContactHtml(data) {
             </td>
           </tr>
 
-          ${renderComplianceAndFooter()}
+          ${renderFooter()}
 
         </table>
       </td>
@@ -928,7 +899,7 @@ function generateCollectionHtml(data) {
             </td>
           </tr>
 
-          ${renderComplianceAndFooter()}
+          ${renderFooter()}
 
         </table>
       </td>

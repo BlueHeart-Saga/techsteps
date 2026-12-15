@@ -30,8 +30,10 @@ import type {
 export const siteSettings: SiteSettings = {
   companyName: 'Techsteps',
   legalName: 'Techsteps UK Limited',
-  registrationNumber: '09876543 (England & Wales)',
-  vatNumber: 'GB 123 4567 89',
+  // Leave empty until the real Companies House / VAT numbers are confirmed.
+  // Empty values are not displayed anywhere on the site.
+  registrationNumber: '',
+  vatNumber: '',
   address: {
     street: 'Techsteps House, Logistics Park, Crossways Boulevard',
     city: 'Dartford',
@@ -1701,7 +1703,7 @@ export const services: Service[] = [
     keyBenefits: [
       'Single nationwide partner for all corporate IT, document, and media destruction',
       'Free collection for 10+ qualifying devices throughout the UK',
-      'Environment Agency registered upper tier waste carrier (CBDU491295)',
+      'Environment Agency registered upper tier waste carrier',
       'Granular Scope 3 carbon savings reports for corporate ESG audits',
     ],
     process: [
@@ -2748,7 +2750,7 @@ export const defaultGlobalPresencePageData: GlobalPresencePageData = {
         code: 'Environment Agency',
         name: 'Upper Tier Waste Carrier & Broker',
         description:
-          'Fully licensed by the UK Environment Agency (CBDU484210) for compliant hazardous WEEE transport and transfer notes.',
+          'Fully licensed by the UK Environment Agency for compliant hazardous WEEE transport and transfer notes.',
       },
     ],
   },
@@ -3930,7 +3932,7 @@ export const defaultCertificationsPageData: CertificationsPageData = {
       authority: 'Statutory Regulator',
       desc: 'Licensed upper-tier carrier, broker, and dealer enforcing statutory compliance across WEEE and hazardous waste movements.',
       quote: 'Statutory upper-tier carrier licensing guaranteeing legal compliance, hazardous e-waste duty of care, and zero landfill.',
-      standardCode: 'CBDU429188',
+      standardCode: 'Upper Tier Carrier',
     },
     {
       name: 'EcoVadis Sustainability',

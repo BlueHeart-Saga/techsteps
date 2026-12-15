@@ -342,6 +342,17 @@ export async function getHomePage(): Promise<HomePageData | null> {
   return defaultHomePageData;
 }
 
+// Placeholder company identifiers that were seeded into the CMS. They must never be
+// shown as if they were real, so they are treated as "not set".
+const PLACEHOLDER_COMPANY_IDS = ['09876543', '123456789'];
+
+function realCompanyId(value: unknown): string {
+  const text = typeof value === 'string' ? value.trim() : '';
+  const digits = text.replace(/\D/g, '');
+  if (!digits || PLACEHOLDER_COMPANY_IDS.includes(digits)) return '';
+  return text;
+}
+
 export async function getSiteSettings(): Promise<SiteSettings> {
   if (sanityClient) {
     try {
@@ -394,6 +405,8 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           footerSectors: (Array.isArray(data.footerSectors) && data.footerSectors.length > 0) ? data.footerSectors : siteSettings.footerSectors,
           footerCompany: (Array.isArray(data.footerCompany) && data.footerCompany.length > 0) ? data.footerCompany : siteSettings.footerCompany,
           footerLegal: (Array.isArray(data.footerLegal) && data.footerLegal.length > 0) ? data.footerLegal : siteSettings.footerLegal,
+          registrationNumber: realCompanyId(data.registrationNumber),
+          vatNumber: realCompanyId(data.vatNumber),
         };
       }
     } catch {

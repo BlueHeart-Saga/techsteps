@@ -108,7 +108,7 @@ const heroTitle = pageTitleMap[activeSlug] || title;
           </span>
           <span class="text-slate-300 hidden sm:inline">&bull;</span>
           <span class="text-sm font-medium text-black">
-            <strong>Entity:</strong> {siteSettings.legalName} (Reg #{siteSettings.registrationNumber})
+            <strong>Entity:</strong> {siteSettings.legalName}{siteSettings.registrationNumber && ` (Reg #${siteSettings.registrationNumber})`}
           </span>
         </div>
         <div class="flex items-center gap-3">
