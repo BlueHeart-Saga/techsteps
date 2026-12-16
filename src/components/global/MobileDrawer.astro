@@ -276,13 +276,33 @@ const currentPath = Astro.url.pathname;
 </div>
 
 <script>
+  // Runs on first load and after every ClientRouter navigation. Astro fires
+  // astro:page-load on the first load too, so binding is guarded per element:
+  // without it, every handler ran twice and the accordions opened and
+  // immediately closed again.
+  function unlockScroll() {
+    document.body.style.overflow = '';
+  }
+
   function setupMobileDrawer() {
     const drawer = document.getElementById('mobile-menu-drawer');
     const backdrop = document.getElementById('mobile-menu-backdrop');
-    const openBtns = document.querySelectorAll('.open-mobile-menu-btn');
     const closeBtn = document.getElementById('close-mobile-menu');
 
     if (!drawer || !backdrop) return;
+
+    // A previous page may have navigated away with the drawer open.
+    unlockScroll();
+
+    if (drawer.dataset.bound === 'true') return;
+    drawer.dataset.bound = 'true';
+
+    const openBtns = document.querySelectorAll<HTMLElement>('.open-mobile-menu-btn');
+    const isOpen = () => drawer.classList.contains('translate-x-0');
+
+    const setButtonsExpanded = (expanded: boolean) => {
+      openBtns.forEach((btn) => btn.setAttribute('aria-expanded', String(expanded)));
+    };
 
     const openDrawer = () => {
       drawer.classList.remove('translate-x-full', 'pointer-events-none');
@@ -290,6 +310,8 @@ const currentPath = Astro.url.pathname;
       backdrop.classList.remove('opacity-0', 'pointer-events-none');
       backdrop.classList.add('opacity-100', 'pointer-events-auto');
       document.body.style.overflow = 'hidden';
+      setButtonsExpanded(true);
+      closeBtn?.focus({ preventScroll: true });
     };
 
     const closeDrawer = () => {
@@ -297,34 +319,43 @@ const currentPath = Astro.url.pathname;
       drawer.classList.add('translate-x-full', 'pointer-events-none');
       backdrop.classList.remove('opacity-100', 'pointer-events-auto');
       backdrop.classList.add('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = '';
+      unlockScroll();
+      setButtonsExpanded(false);
     };
 
     openBtns.forEach((btn) => btn.addEventListener('click', openDrawer));
-    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    closeBtn?.addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', closeDrawer);
 
+    // Any link in the drawer (including same-page anchors) closes it.
+    drawer.querySelectorAll('a[href]').forEach((link) => link.addEventListener('click', closeDrawer));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) closeDrawer();
+    });
+
+    // Rotating or resizing to desktop width hides the drawer (lg:hidden) but
+    // would leave the page scroll-locked.
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches && isOpen()) closeDrawer();
+    });
+
     // Accordions
-    const accordionBtns = drawer.querySelectorAll('.mobile-accordion-btn');
-    accordionBtns.forEach((btn) => {
+    drawer.querySelectorAll('.mobile-accordion-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const content = btn.nextElementSibling;
         const caret = btn.querySelector('.accordion-caret');
         const isExpanded = btn.getAttribute('aria-expanded') === 'true';
 
-        if (isExpanded) {
-          btn.setAttribute('aria-expanded', 'false');
-          content?.classList.add('hidden');
-          caret?.classList.remove('rotate-180');
-        } else {
-          btn.setAttribute('aria-expanded', 'true');
-          content?.classList.remove('hidden');
-          caret?.classList.add('rotate-180');
-        }
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        content?.classList.toggle('hidden', isExpanded);
+        caret?.classList.toggle('rotate-180', !isExpanded);
       });
     });
   }
 
   setupMobileDrawer();
   document.addEventListener('astro:page-load', setupMobileDrawer);
+  // Never carry a scroll lock into the next page.
+  document.addEventListener('astro:before-swap', unlockScroll);
 </script>

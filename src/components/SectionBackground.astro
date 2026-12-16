@@ -307,6 +307,19 @@ const uid = Math.random().toString(36).substring(2, 8);
     }
   }
 
+  /* Phones and tablets: the orb is already a soft radial gradient, so the
+     52px blur adds little visually but forces large GPU layers (several per
+     page), and looping bubbles keep the compositor busy. Both made low-end
+     phones stutter or stop responding while scrolling. */
+  @media (max-width: 1023px) {
+    .glow-orb {
+      filter: none;
+    }
+    .bubble {
+      animation: none;
+    }
+  }
+
   @media (max-width: 768px) {
     .foliage-wrapper {
       width: 110px;

@@ -1,5 +1,4 @@
 ---
-import MobileDrawer from './MobileDrawer.astro';
 import BrandLogo from './BrandLogo.astro';
 import { getSiteSettings } from '../../lib/sanity/client';
 
@@ -9,6 +8,7 @@ interface Props {
   isHome?: boolean;
   hideUntilScroll?: boolean;
   hasHeroHeader?: boolean;
+  /** @deprecated The drawer is always rendered outside the header now. */
   mobileDrawerOutsideHeader?: boolean;
 }
 
@@ -16,7 +16,6 @@ const {
   isHome = false,
   hideUntilScroll = false,
   hasHeroHeader = false,
-  mobileDrawerOutsideHeader = false
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -320,7 +319,8 @@ const navItems = [
        MOBILE DRAWER
   ====================================================== -->
 
-  {!mobileDrawerOutsideHeader && <MobileDrawer />}
+  <!-- Rendered by BaseLayout, outside this header: the header is always
+       translated, which would trap a fixed-position drawer inside it. -->
 
 
 

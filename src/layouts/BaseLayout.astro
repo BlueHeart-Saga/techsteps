@@ -135,7 +135,10 @@ const combinedSchemas = jsonLd
         hasHeroHeader={heroActive}
         mobileDrawerOutsideHeader={mobileDrawerOutsideHeader}
       />
-      {mobileDrawerOutsideHeader && <MobileDrawer />}
+      {/* Always outside the fixed, translated header: inside it, the drawer's
+          position: fixed is relative to the header (76px tall, often off-screen),
+          so opening it locked scrolling behind an invisible menu. */}
+      <MobileDrawer />
       <div id="dropdown-backdrop" class="dropdown-backdrop" aria-hidden="true"></div>
       <ServicesMegaMenu />
       <ITSupportMegaMenu />
