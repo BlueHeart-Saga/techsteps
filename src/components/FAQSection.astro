@@ -11,6 +11,7 @@
  * - Accessible keyboard interaction (Enter / Space) & ARIA attributes
  */
 import { linkServiceText, linkTextWithPhrases, linkHtmlWithPhrases, countHtmlLinks, type PhraseLink } from '../lib/serviceTextLinks';
+import { faqInlineLinks } from '../data/faqInlineLinks';
 
 export interface FAQItem {
   question: string;
@@ -40,6 +41,8 @@ interface Props {
   linkHoverUnderline?: boolean;
   disableAutoLinks?: boolean;
   disableLinks?: boolean;
+  /** Emit FAQPage structured data for these questions (off where the page already does). */
+  schema?: boolean;
 }
 
 const {
@@ -52,8 +55,37 @@ const {
   linkHoverUnderline = false,
   disableAutoLinks = false,
   disableLinks = false,
+  schema = true,
 } = Astro.props;
 const hasIntroSlot = Astro.slots.has('intro');
+
+// FAQPage structured data built from the same questions and answers that are
+// rendered below, so search engines read exactly what visitors see.
+const toPlainText = (value: string) =>
+  value
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&ldquo;|&rdquo;/g, '"')
+    .replace(/&mdash;/g, '—')
+    .replace(/&ndash;/g, '–')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+const faqSchemaJson = schema && faqs?.length
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: toPlainText(faq.question),
+        acceptedAnswer: { '@type': 'Answer', text: toPlainText(faq.answer) },
+      })),
+    }).replace(/</g, '\\u003c')
+  : '';
 
 // Only render if we have FAQs
 if (!faqs || faqs.length === 0) {
@@ -801,6 +833,21 @@ const linkedFaqs = faqs.map((faq) => {
     : linkServiceText(faq.answer, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget);
   return { ...faq, answerParts };
 });
+// Second pass: hand-picked phrases from this page's FAQ answers (see
+// src/data/faqInlineLinks.ts) fill the section up to its limit of 5 links.
+const pageFaqPhrases = faqInlineLinks[normalizedPath || '/'] ?? [];
+if (pageFaqPhrases.length) {
+  const phraseOptions = { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: faqLinkBudget, extra: pageFaqPhrases, used: usedFaqPhrases, dictionary: false };
+  for (const faq of linkedFaqs) {
+    faq.answerParts = faq.answerParts.flatMap((part: FAQAnswerPart) =>
+      part.href
+        ? [part]
+        : part.html
+          ? [{ ...part, text: linkHtmlWithPhrases(part.text, phraseOptions) }]
+          : linkTextWithPhrases(part.text, phraseOptions).map((piece) => ({ ...piece, className: part.className })),
+    );
+  }
+}
 const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 ---
 
@@ -854,6 +901,7 @@ const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline dec
             data-faq-card
           >
             <!-- Question Toggle Row (Strictly 64-68px consistent height) -->
+            <h3 class="faq-heading">
             <button
               type="button"
               id={itemId}
@@ -893,6 +941,7 @@ const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline dec
                 </svg>
               </span>
             </button>
+            </h3>
 
             <!-- Collapsible Answer Container -->
             <div
@@ -918,6 +967,7 @@ const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline dec
 
   </div>
 </section>
+{faqSchemaJson && <script type="application/ld+json" set:html={faqSchemaJson} />}
 
 <style>
   /* =========================================================
@@ -933,6 +983,18 @@ const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline dec
     background-color: #FFFFFF;
     border-color: #D1E2D9;
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Question heading wraps the toggle button for crawlers and screen readers */
+  .faq-card .faq-heading {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
   }
 
   /* Question Toggle Button */

@@ -76,7 +76,7 @@ const locationJsonLd = [
       name: faq.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq.answer,
+        text: faq.answer.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
       },
     })),
   },
@@ -649,6 +649,7 @@ const heroInlineLinks = [
        5. FREQUENTLY ASKED QUESTIONS (CITY SPECIFIC)
        ===================================================== -->
   <FAQSection
+    schema={false}
     eyebrow="COMMON QUESTIONS"
     heading="Frequently asked questions"
     intro={`Clear answers regarding business IT recycling, secure data destruction, equipment collection and recycling services in ${location.name}.`}

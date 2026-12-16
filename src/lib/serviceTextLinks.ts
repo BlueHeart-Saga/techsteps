@@ -197,6 +197,8 @@ export interface LinkTextOptions {
   /** One set per page: each hand-picked phrase is linked once, at its first occurrence. */
   used?: Set<string>;
   maxPerTarget?: number;
+  /** Set false to link only the hand-picked phrases (no dictionary pass). */
+  dictionary?: boolean;
 }
 
 const escapePhrase = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -237,6 +239,7 @@ export function linkTextWithPhrases(text: string, options: LinkTextOptions): Ser
     if (budget) budget.remaining -= 1;
   }
 
+  if (options.dictionary === false) return parts;
   return parts.flatMap((part) =>
     part.href ? [part] : linkServiceText(part.text, counts, currentPath, maxPerTarget, budget),
   );

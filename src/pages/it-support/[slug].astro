@@ -99,7 +99,7 @@ const faqSchema = {
     name: faq.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: faq.answer,
+      text: faq.answer.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
     },
   })),
 };
@@ -374,6 +374,7 @@ const faqSchema = {
        (Uses exact unified FAQSection design as free-collection subpages)
   ====================================================== -->
   <FAQSection
+    schema={false}
     eyebrow="COMMON QUESTIONS"
     title={`Frequently Asked Questions About ${service.name}`}
     subtitle={service.faqSubtitle || `Everything you need to know about our ${service.name} SLA guarantees, engineering workflows, and UK-wide service coverage.`}

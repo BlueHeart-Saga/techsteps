@@ -4,7 +4,8 @@ import Container from '../components/layout/Container.astro';
 import CTA from '../components/global/cta.astro';
 import InfoHero from '../components/hero/InfoHero.astro';
 import { getFaqPage, getSiteSettings } from '../lib/sanity/client';
-import { linkServiceText } from '../lib/serviceTextLinks';
+import { linkServiceText, linkTextWithPhrases } from '../lib/serviceTextLinks';
+import { faqInlineLinks } from '../data/faqInlineLinks';
 
 const [faqPage, siteSettings] = await Promise.all([
   getFaqPage(),
@@ -47,6 +48,7 @@ const categories: FAQCategory[] = rawCategories.map((c) => ({
 
 const rawItems = (faqPage.items || []) as FAQItem[];
 const serviceLinkCounts = new Map<string, number>();
+const usedFaqPhrases = new Set<string>();
 // At most 5 inline links per FAQ category section.
 const categoryLinkBudgets = new Map<string, { remaining: number }>();
 const budgetFor = (id: string) => {
@@ -220,7 +222,7 @@ const faqPageSchema = {
                     <!-- Directly Visible Answer (NO HOVER TO REVEAL) -->
                     <div class="pt-3.5 border-t border-slate-100 text-black text-base sm:text-lg leading-relaxed">
                       <p>
-                        {linkServiceText(item.answer, serviceLinkCounts, Astro.url.pathname, 2, budgetFor(catId)).map((part) => part.href
+                        {linkTextWithPhrases(item.answer, { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: budgetFor(catId), extra: faqInlineLinks[`/faq#${catData.title}`] ?? [], used: usedFaqPhrases, maxPerTarget: 2 }).map((part) => part.href
                           ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
                           : part.text)}
                       </p>
