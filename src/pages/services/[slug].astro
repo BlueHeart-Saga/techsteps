@@ -11,8 +11,9 @@ import { generateServiceSchema, generateBreadcrumbSchema } from '../../lib/seo/j
 import { getServiceDetailContent, normalizeServiceHeroTitle } from '../../data/serviceDetails';
 import type { Service } from '../../lib/sanity/types';
 import { isValidService, normalizeRouteSlug, buildServicePaths, getServiceCanonicalSlug } from '../../lib/routeHelpers';
-import { linkServiceText, linkTextWithPhrases } from '../../lib/serviceTextLinks';
+import { linkServiceText, linkTextWithPhrases, linkHtmlWithPhrases, countHtmlLinks } from '../../lib/serviceTextLinks';
 import { serviceInlineLinks } from '../../data/serviceInlineLinks';
+import { serviceHeroLinks } from '../../data/serviceHeroLinks';
 import LinkedText from '../../components/ui/LinkedText.astro';
 
 export async function getStaticPaths() {
@@ -114,7 +115,14 @@ const escapeHtml = (value: string) =>
 // For copy rendered with set:html: plain text gets dictionary links; text that
 // already contains markup is left exactly as it is.
 function autoLinkHtml(text: string, budget: { remaining: number }) {
-  if (!text || /[<>]/.test(text)) return text;
+  if (!text) return text;
+  if (/<a\b/i.test(text)) {
+    // Copy that already holds a hand-written link: count it towards the
+    // block's limit, then link only the text around it.
+    budget.remaining = Math.max(0, budget.remaining - countHtmlLinks([text]));
+    return linkHtmlWithPhrases(text, { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget, extra: servicePhrases(), used: usedServicePhrases });
+  }
+  if (/[<>]/.test(text)) return text;
   return linkCopy(text, budget)
     .map((part) => part.href
       ? `<a href="${part.href}" class="${inlineLinkClass}">${escapeHtml(part.text)}</a>`
@@ -134,9 +142,10 @@ const securityPillarLinks = [
 const usedSecurityPhrases = new Set<string>();
 const servicePhrases = () => serviceInlineLinks[canonicalSlug] ?? [];
 const usedServicePhrases = new Set<string>();
+const caseStudyLinkBudget = { remaining: 4 };
 const linkCopy = (text: string, budget: { remaining: number }) =>
   linkTextWithPhrases(text, { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget, extra: servicePhrases(), used: usedServicePhrases });
-const serviceLinkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const serviceLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 
 function linkFirstPhrase(text: string, phrase: string, href: string) {
   const phraseIndex = text.indexOf(phrase);
@@ -594,7 +603,7 @@ const serviceAboutImage =
                    leading-relaxed
                    font-sans font-normal"
           >
-            {linkServiceText(detail.heroDescription, serviceLinkCounts, Astro.url.pathname, 1, linkBudgets.hero).map((part) => part.href
+            {linkTextWithPhrases(detail.heroDescription, { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: linkBudgets.hero, extra: serviceHeroLinks[canonicalSlug] ?? [], used: usedServicePhrases }).map((part) => part.href
               ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
               : part.text)}
           </p>
@@ -686,19 +695,19 @@ const serviceAboutImage =
           </h2>
 
           {canonicalSlug === 'vault-storage-services' && detail.aboutParagraphs[0]?.includes('sensitive contracts') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('sensitive contracts', '<a href="/services/document-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">sensitive contracts</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('sensitive contracts', '<a href="/services/document-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">sensitive contracts</a>')} />
           ) : canonicalSlug === 'tape-media-storage-services' && detail.aboutParagraphs[0]?.includes('financial archives') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('financial archives', '<a href="/services/document-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">financial archives</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('financial archives', '<a href="/services/document-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">financial archives</a>')} />
           ) : canonicalSlug === 'it-asset-tracking-services' && detail.aboutParagraphs[0]?.includes('data leakage risks') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('data leakage risks', '<a href="/services/secure-it-disposal-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">data leakage risks</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('data leakage risks', '<a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">data leakage risks</a>')} />
           ) : canonicalSlug === 'secure-collection-services' && detail.aboutParagraphs[0]?.includes('decommissioning an asset') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('decommissioning an asset', '<a href="/services/it-asset-disposition-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">decommissioning an asset</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('decommissioning an asset', '<a href="/services/it-asset-disposition-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">decommissioning an asset</a>')} />
           ) : canonicalSlug === 'cardboard-recycling-services' && detail.aboutParagraphs[0]?.includes('general waste collection') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('general waste collection', '<a href="/services/disposal-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">general waste collection</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('general waste collection', '<a href="/services/disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">general waste collection</a>')} />
           ) : canonicalSlug === 'off-site-shredding-services' && detail.aboutParagraphs[0]?.includes('on-site mobile truck shredding') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('on-site mobile truck shredding', '<a href="/services/on-site-shredding-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">on-site mobile truck shredding</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('on-site mobile truck shredding', '<a href="/services/on-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">on-site mobile truck shredding</a>')} />
           ) : canonicalSlug === 'simpler-recycling-services' && detail.aboutParagraphs[0]?.includes('paper, card') ? (
-            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('paper, card', '<a href="/services/cardboard-recycling-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">paper, card</a>')} />
+            <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify" set:html={detail.aboutParagraphs[0].replace('paper, card', '<a href="/services/cardboard-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">paper, card</a>')} />
           ) : (
             <p class="text-base sm:text-lg lg:text-[19px] text-black leading-relaxed font-normal text-justify">
               {linkCopy(
@@ -720,15 +729,17 @@ const serviceAboutImage =
                   </svg>
                 </div>
                 <span class="text-base sm:text-lg font-medium text-slate-900 leading-snug" set:html={
+                  autoLinkHtml((
                   canonicalSlug === 'document-scanning-services' && !bullet.includes('<a ')
-                    ? bullet.replace('API integration', '<a href="/services/document-management-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">API integration</a>')
+                    ? bullet.replace('API integration', '<a href="/services/document-management-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">API integration</a>')
                     : canonicalSlug === 'it-asset-disposition-services' && idx === 0 && !bullet.includes('<a ')
-                    ? bullet.replace('remarketing channels', '<a href="/services/remarketing-recycling-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">remarketing channels</a>')
+                    ? bullet.replace('remarketing channels', '<a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">remarketing channels</a>')
                     : canonicalSlug === 'secure-it-disposal-services' && idx === 1 && !bullet.includes('<a ')
-                    ? bullet.replace('asset audit reports', '<a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">asset audit reports</a>')
+                    ? bullet.replace('asset audit reports', '<a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">asset audit reports</a>')
                     : canonicalSlug === 'dry-mixed-recycling-services' && idx === 1 && !bullet.includes('<a ')
-                    ? bullet.replace('general waste disposal', '<a href="/services/disposal-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">general waste disposal</a>')
-                    : autoLinkHtml(bullet, linkBudgets.about)
+                    ? bullet.replace('general waste disposal', '<a href="/services/disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">general waste disposal</a>')
+                    : bullet
+                  ), linkBudgets.about)
                 } />
               </div>
             ))}
@@ -838,29 +849,31 @@ const serviceAboutImage =
                 </h3>
 
                 <p class="text-sm sm:text-base text-slate-700 font-sans leading-relaxed" set:html={
+                  autoLinkHtml((
                   canonicalSlug === 'document-management-services' && !step.description.includes('<a ')
-                    ? step.description.replace('physical vaults', '<a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physical vaults</a>')
+                    ? step.description.replace('physical vaults', '<a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical vaults</a>')
                     : canonicalSlug === 'document-storage-services' && !step.description.includes('<a ')
-                    ? step.description.replace('climate-controlled vaults', '<a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">climate-controlled vaults</a>')
+                    ? step.description.replace('climate-controlled vaults', '<a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">climate-controlled vaults</a>')
                     : canonicalSlug === 'heritage-storage-services' && !step.description.includes('<a ')
-                    ? step.description.replace('heritage vaults', '<a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">heritage vaults</a>')
+                    ? step.description.replace('heritage vaults', '<a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">heritage vaults</a>')
                     : canonicalSlug === 'vault-storage-services' && !step.description.includes('<a ')
-                    ? step.description.replace('access records', '<a href="/services/document-management-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">access records</a>')
+                    ? step.description.replace('access records', '<a href="/services/document-management-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">access records</a>')
                     : canonicalSlug === 'tape-media-storage-services' && !step.description.includes('<a ')
-                    ? step.description.replace('fire safe vaults', '<a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">fire safe vaults</a>')
+                    ? step.description.replace('fire safe vaults', '<a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">fire safe vaults</a>')
                     : canonicalSlug === 'secure-collection-services' && !step.description.includes('<a ')
                     ? step.description
-                        .replace('digital manifest', '<a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">digital manifest</a>')
-                        .replace('secure processing facility', '<a href="/services/secure-it-disposal-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">secure processing facility</a>')
+                        .replace('digital manifest', '<a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">digital manifest</a>')
+                        .replace('secure processing facility', '<a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">secure processing facility</a>')
                     : canonicalSlug === 'secure-it-disposal-services' && !step.description.includes('<a ')
                     ? step.description
-                        .replace('GPS-monitored vehicles', '<a href="/services/secure-collection-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">GPS-monitored vehicles</a>')
-                        .replace('physically shredded', '<a href="/services/ultra-secure-hard-drive-destruction-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physically shredded</a>')
+                        .replace('GPS-monitored vehicles', '<a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">GPS-monitored vehicles</a>')
+                        .replace('physically shredded', '<a href="/services/ultra-secure-hard-drive-destruction-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physically shredded</a>')
                     : canonicalSlug === 'cardboard-recycling-services' && !step.description.includes('<a ')
-                    ? step.description.replace('lockable recycling bins', '<a href="/services/dry-mixed-recycling-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">lockable recycling bins</a>')
+                    ? step.description.replace('lockable recycling bins', '<a href="/services/dry-mixed-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">lockable recycling bins</a>')
                     : canonicalSlug === 'off-site-shredding-services' && !step.description.includes('<a ')
-                    ? step.description.replace('mill-spec bales', '<a href="/services/cardboard-recycling-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">mill-spec bales</a>')
-                    : autoLinkHtml(step.description, linkBudgets.process)
+                    ? step.description.replace('mill-spec bales', '<a href="/services/cardboard-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">mill-spec bales</a>')
+                    : step.description
+                  ), linkBudgets.process)
                 } />
               </div>
 
@@ -978,11 +991,8 @@ const serviceAboutImage =
         </div>
         <div class="lg:col-span-5">
           <p class="text-lg sm:text-xl text-black leading-relaxed font-sans font-normal">
-            {linkServiceText(
+            {linkCopy(
               detail.businessNeedsSubtitle || "Tailored operational and compliance protocols designed for regulated UK sectors.",
-              serviceLinkCounts,
-              Astro.url.pathname,
-              1,
               linkBudgets.needs,
             ).map((part) => part.href
               ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
@@ -1044,18 +1054,18 @@ const serviceAboutImage =
                   {matchingCaseStudy.title}
                 </h3>
                 <div class="space-y-3 text-black font-sans leading-relaxed text-base sm:text-lg text-justify">
-                  <p><strong class="text-slate-900">Challenge:</strong> {matchingCaseStudy.challenge}</p>
+                  <p><strong class="text-slate-900">Challenge:</strong> {linkCopy(matchingCaseStudy.challenge, caseStudyLinkBudget).map((part) => part.href ? <a href={part.href} class={serviceLinkClass}>{part.text}</a> : part.text)}</p>
                   <p>
                     <strong class="text-slate-900">Solution:</strong>{' '}
                     {isDigitalMailroom && matchingCaseStudy.title === 'NHS Foundation Trust: Digitizing 450,000 Patient Records to BS 10008'
                       ? linkFirstPhrase(matchingCaseStudy.solution, 'production scanning', '/services/document-scanning-services').map((part) => part.href
-                        ? <a href={part.href} class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">{part.text}</a>
+                        ? <a href={part.href} class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">{part.text}</a>
                         : part.text)
                       : canonicalSlug === 'remarketing-recycling-services' && matchingCaseStudy.solution?.includes('live asset tracking')
-                      ? <Fragment set:html={matchingCaseStudy.solution.replace('live asset tracking', '<a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">live asset tracking</a>')} />
+                      ? <Fragment set:html={matchingCaseStudy.solution.replace('live asset tracking', '<a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">live asset tracking</a>')} />
                       : canonicalSlug === 'ultra-secure-hard-drive-destruction-services' && matchingCaseStudy.solution?.includes('Blancco-certified wiping')
-                      ? <Fragment set:html={matchingCaseStudy.solution.replace('Blancco-certified wiping', '<a href="/services/secure-it-disposal-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Blancco-certified wiping</a>')} />
-                      : matchingCaseStudy.solution}
+                      ? <Fragment set:html={matchingCaseStudy.solution.replace('Blancco-certified wiping', '<a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Blancco-certified wiping</a>')} />
+                      : linkCopy(matchingCaseStudy.solution, caseStudyLinkBudget).map((part) => part.href ? <a href={part.href} class={serviceLinkClass}>{part.text}</a> : part.text)}
                   </p>
                 </div>
                 <div class="pt-2">

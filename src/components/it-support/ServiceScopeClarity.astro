@@ -8,6 +8,7 @@ import Container from '../layout/Container.astro';
 import type { ITScopeItem } from '../../data/itSupportServices';
 
 interface Props {
+  linkify?: (html: string) => string;
   serviceName: string;
   eyebrow?: string;
   heading?: string;
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const {
+  linkify = (html: string) => html,
   serviceName,
   eyebrow = "CLEAR SERVICE EXPECTATIONS",
   heading = "Know What's Covered Before Work Begins",
@@ -82,7 +84,7 @@ const displayItems: ITScopeItem[] = (scopeItems && scopeItems.length > 0)
             <div class="w-full h-px bg-slate-200/60 my-2.5"></div>
 
             <!-- Description -->
-            <p class="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed font-normal" set:html={item.description} />
+            <p class="text-xs sm:text-[13.5px] text-slate-600 leading-relaxed font-normal" set:html={linkify(item.description)} />
           </div>
 
           <!-- Bottom Operational Safeguard Checkmark -->

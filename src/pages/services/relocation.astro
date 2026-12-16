@@ -75,7 +75,7 @@ const journeyLinks = { remaining: 1 };
           </h1>
 
           <p class="mt-4 sm:mt-5 text-lg sm:text-xl lg:text-lg text-black max-w-lg leading-relaxed font-sans font-normal">
-            {division?.heroDescription || 'Turnkey logistics, mission-critical IT infrastructure relocations, delicate laboratory migrations, and corporate office moves executed with zero operational downtime.'}
+            <LinkedText text={division?.heroDescription || 'Turnkey logistics, mission-critical IT infrastructure relocations, delicate laboratory migrations, and corporate office moves executed with zero operational downtime.'} counts={inlineLinkCounts} extra={[{ text: 'safeguard sensitive assets', href: '/services/secure-collection-services' }, { text: 'specialist relocation solutions', href: '/services/business-relocations-services' }, { text: 'complex commercial environments', href: '/services/project-management-services' }, { text: 'IT infrastructure relocations', href: '/services/it-relocations-specialist-services' }, { text: 'laboratory migrations', href: '/services/laboratory-relocations-storage-services' }]} used={usedInlinePhrases} budget={{ remaining: 3 }} />
           </p>
 
           <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
@@ -120,7 +120,7 @@ const journeyLinks = { remaining: 1 };
                 p.includes('<a href="/services/business-relocations-services"')
                   ? <p set:html={p} />
                   : p.includes('corporate headquarters')
-                    ? <p set:html={p.replace('corporate headquarters', '<a href="/services/business-relocations-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">corporate headquarters</a>')} />
+                    ? <p set:html={p.replace('corporate headquarters', '<a href="/services/business-relocations-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">corporate headquarters</a>')} />
                     : <p>{p}</p>
               )
             ) : (
@@ -247,7 +247,7 @@ const journeyLinks = { remaining: 1 };
               Total Chain of Custody
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              <a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Itemized asset manifests</a>, condition tagging, and GPS-monitored direct point-to-point transit.
+              <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Itemized asset manifests</a>, condition tagging, and GPS-monitored direct point-to-point transit.
             </p>
           </div>
         </div>

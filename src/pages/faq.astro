@@ -53,7 +53,7 @@ const budgetFor = (id: string) => {
   if (!categoryLinkBudgets.has(id)) categoryLinkBudgets.set(id, { remaining: 5 });
   return categoryLinkBudgets.get(id)!;
 };
-const serviceLinkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const serviceLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 
 const faqsByCategory: Record<string, { title: string; icon: string; items: FAQItem[] }> = {};
 categories.forEach((cat) => {

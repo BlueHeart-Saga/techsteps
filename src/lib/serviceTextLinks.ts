@@ -241,3 +241,40 @@ export function linkTextWithPhrases(text: string, options: LinkTextOptions): Ser
     part.href ? [part] : linkServiceText(part.text, counts, currentPath, maxPerTarget, budget),
   );
 }
+
+const htmlInlineLinkClass =
+  'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
+
+export function escapeTextForHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/**
+ * Adds inline links to an HTML fragment (copy that is rendered with set:html).
+ * Only text outside existing <a> elements is linked; tags and existing links
+ * are kept exactly as they are, so the visible wording never changes.
+ */
+export function linkHtmlWithPhrases(html: string, options: LinkTextOptions & { linkClass?: string }): string {
+  if (!html) return html;
+  const linkClass = options.linkClass ?? htmlInlineLinkClass;
+  let insideLink = 0;
+  return html
+    .split(/(<[^>]+>)/)
+    .map((piece) => {
+      if (piece.startsWith('<')) {
+        if (/^<a\b/i.test(piece)) insideLink += 1;
+        else if (/^<\/a>/i.test(piece)) insideLink = Math.max(0, insideLink - 1);
+        return piece;
+      }
+      if (insideLink || !piece.trim()) return piece;
+      return linkTextWithPhrases(piece, options)
+        .map((part) => (part.href ? `<a href="${part.href}" class="${linkClass}">${part.text}</a>` : part.text))
+        .join('');
+    })
+    .join('');
+}
+
+/** Number of existing <a> links in a list of HTML fragments. */
+export function countHtmlLinks(fragments: Array<string | undefined>): number {
+  return fragments.reduce((total, html) => total + ((html || '').match(/<a\b/gi)?.length ?? 0), 0);
+}

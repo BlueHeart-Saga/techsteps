@@ -8,6 +8,7 @@ import Container from '../layout/Container.astro';
 import type { ITScenario } from '../../data/itSupportServices';
 
 interface Props {
+  linkify?: (html: string) => string;
   serviceName: string;
   categoryName?: string;
   eyebrow?: string;
@@ -18,6 +19,7 @@ interface Props {
 }
 
 const {
+  linkify = (html: string) => html,
   serviceName,
   categoryName = 'IT Support',
   eyebrow = 'PRACTICAL BUSINESS SCENARIOS',
@@ -85,7 +87,7 @@ const displayScenarios: ITScenario[] = (scenarios && scenarios.length > 0)
             <div class="w-full h-px bg-slate-100 my-2.5"></div>
 
             <!-- Practical Description Content -->
-            <p class="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal" set:html={item.description} />
+            <p class="text-xs sm:text-[14px] text-slate-600 leading-relaxed font-normal" set:html={linkify(item.description)} />
           </div>
 
           <!-- Bottom Operational Safeguard Note (No Fake Navigation) -->

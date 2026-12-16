@@ -5,7 +5,7 @@ import Section from '../layout/Section.astro';
 import InfoHero from '../hero/InfoHero.astro';
 import CTA from '../global/cta.astro';
 import { getSiteSettings, getLegalPage } from '../../lib/sanity/client';
-import { linkServiceText } from '../../lib/serviceTextLinks';
+import { linkTextWithPhrases, type PhraseLink } from '../../lib/serviceTextLinks';
 
 const siteSettings = await getSiteSettings();
 
@@ -51,7 +51,53 @@ const lastUpdated = sanityLegalPage?.lastUpdated || propLastUpdated;
 const complianceBadge = sanityLegalPage?.complianceBadge || propComplianceBadge;
 const sections = sanityLegalPage?.sections;
 const serviceLinkCounts = new Map<string, number>();
-const serviceLinkClass = 'text-emerald-700 hover:underline';
+const serviceLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
+// Hand-picked phrases from the policy copy (first occurrence per page, at most
+// 4 inline links per section, never a link to the current page).
+const legalPhrases: PhraseLink[] = [
+  { text: 'ISO 27001:2022 certified', href: '/certifications-accreditations' },
+  { text: 'Information Security Management System', href: '/information-security-policy' },
+  { text: 'mobile collection fleet', href: '/services/secure-collection-services' },
+  { text: 'data minimisation', href: '/services/document-management-services' },
+  { text: 'retention schedules', href: '/services/document-storage-services' },
+  { text: 'Waste Transfer Notes', href: '/environmental-policy' },
+  { text: 'Data Protection Officer', href: '/contact' },
+  { text: 'written quotations', href: '/request-a-quote' },
+  { text: 'service proposal', href: '/request-a-quote' },
+  { text: 'Asset Handover Manifest', href: '/services/it-asset-tracking-services' },
+  { text: 'security-screened operative', href: '/our-commitment' },
+  { text: 'DIN 66399', href: '/services/ultra-secure-hard-drive-destruction-services' },
+  { text: 'sanitisation certificates', href: '/services/it-asset-disposition-services' },
+  { text: 'Upper Tier Waste Carrier', href: '/certifications-accreditations' },
+  { text: 'redundant technology', href: '/services/remarketing-recycling-services' },
+  { text: 'active quote requests', href: '/request-a-quote' },
+  { text: 'performance analytics', href: '/privacy-policy' },
+  { text: 'data processing agreements', href: '/privacy-policy' },
+  { text: 'ISO 27001 protocols', href: '/information-security-policy' },
+  { text: 'IT lifecycle disposition', href: '/it-lifecycle-services-destruction' },
+  { text: 'document archiving', href: '/services/document-storage-services' },
+  { text: 'secure destruction', href: '/services/secure-destruction' },
+  { text: 'commercial relocations', href: '/services/relocation' },
+  { text: 'UK circular economy', href: '/sustainability' },
+  { text: 'confidential shredded paper', href: '/secure-shredding-document-integrity' },
+  { text: 'economic mechanical recycling', href: '/services/remarketing-recycling-services' },
+  { text: 'Refuse Derived Fuel', href: '/sustainability' },
+  { text: 'fleet management strategy', href: '/services/secure-collection-services' },
+  { text: 'urban collection routes', href: '/services/collection' },
+  { text: 'zero-tolerance policy', href: '/our-commitment' },
+  { text: 'confidential data-bearing hardware', href: '/services/secure-it-disposal-services' },
+  { text: 'government archives', href: '/sectors/central-government' },
+  { text: 'enhanced criminal record checks', href: '/our-commitment' },
+  { text: 'supply chain partners', href: '/partners-associations' },
+  { text: 'whistleblowing channel', href: '/contact' },
+  { text: 'Digital Accessibility Team', href: '/contact' },
+  { text: 'alternative format', href: '/accessibility' },
+  { text: '24/7 CCTV surveillance', href: '/services/vault-storage-services' },
+  { text: 'GPS-tracked vehicles', href: '/services/secure-collection-services' },
+  { text: 'forensic sanitisation rooms', href: '/services/secure-it-disposal-services' },
+  { text: 'NIST Special Publication 800', href: '/services/it-asset-disposition-services' },
+];
+const usedLegalPhrases = new Set<string>();
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -196,7 +242,7 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                   </h2>
                   {sec.body && (
                     <p class="whitespace-pre-line">
-                      {linkServiceText(sec.body, serviceLinkCounts, `/${activeSlug}`).map((part) => part.href
+                      {linkTextWithPhrases(sec.body, { counts: serviceLinkCounts, currentPath: `/${activeSlug}`, budget: { remaining: 4 }, extra: legalPhrases, used: usedLegalPhrases }).map((part) => part.href
                         ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
                         : part.text)}
                     </p>

@@ -2,6 +2,8 @@
 import Container from '../layout/Container.astro';
 import SectionBackground from '../SectionBackground.astro';
 import EcoJourneyBridge from '../content/EcoJourneyBridge.astro';
+import LinkedText from '../ui/LinkedText.astro';
+import type { PhraseLink } from '../../lib/serviceTextLinks';
 import { getHomePage } from '../../lib/sanity/client';
 
 interface ServiceItem {
@@ -73,6 +75,25 @@ if (collectionDescriptionLinkText && collectionDescriptionLinkHref && collection
 }
 
 
+
+// Inline links for the two intro paragraphs (existing wording; phrases are
+// skipped automatically when they would point at the current page).
+const gridLinkCounts = new Map<string, number>();
+const usedGridPhrases = new Set<string>();
+const descriptionPhrases: PhraseLink[] = [
+  ...(descriptionLinkText && descriptionLinkHref ? [{ text: descriptionLinkText, href: descriptionLinkHref }] : []),
+  { text: 'IT asset management', href: '/services/it-asset-tracking-services' },
+  { text: 'secure data destruction', href: '/services/secure-destruction' },
+  { text: 'information management', href: '/services/information-management' },
+  { text: 'business relocation', href: '/services/relocation' },
+];
+const collectionPhrases: PhraseLink[] = [
+  ...(collectionDescriptionLinkText && collectionDescriptionLinkHref ? [{ text: collectionDescriptionLinkText, href: collectionDescriptionLinkHref }] : []),
+  { text: 'laptops', href: '/laptop-collection-services' },
+  { text: 'servers', href: '/server-collection-services' },
+  { text: 'IT equipment disposal', href: '/services/secure-it-disposal-services' },
+  { text: 'collection services', href: '/services/collection' },
+];
 
 const fallbackImages = [
   '/images/services/1.webp',
@@ -199,15 +220,7 @@ const items = services
       
       {description && (
         <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {descriptionLinkText && descriptionLinkHref && descriptionLinkIndex >= 0 ? (
-            <>
-              {description.slice(0, descriptionLinkIndex)}
-              <a href={descriptionLinkHref} class={`text-[#146B5C] font-semibold ${descriptionLinkHoverUnderline ? 'hover:underline hover:underline-offset-2' : 'underline underline-offset-2'} hover:text-[#0D5549] transition-colors`}>
-                {descriptionLinkText}
-              </a>
-              {description.slice(descriptionLinkIndex + descriptionLinkText.length)}
-            </>
-          ) : description}
+          <LinkedText text={description} counts={gridLinkCounts} extra={descriptionPhrases} used={usedGridPhrases} budget={{ remaining: 4 }} />
         </p>
       )}
     </header>
@@ -302,15 +315,7 @@ const items = services
             Free IT Equipment Collection for UK Businesses
           </h3>
           <p class="text-slate-600 text-sm sm:text-base lg:text-[16.5px] leading-relaxed max-w-2xl mx-auto font-normal">
-            {collectionDescriptionLinkText && collectionDescriptionLinkHref && collectionDescriptionLinkIndex >= 0 ? (
-              <>
-                {collectionDescription.slice(0, collectionDescriptionLinkIndex)}
-                <a href={collectionDescriptionLinkHref} class={`text-[#146B5C] font-semibold ${collectionDescriptionLinkHoverUnderline ? 'hover:underline hover:underline-offset-2' : 'underline underline-offset-2'} hover:text-[#0D5549] transition-colors`}>
-                  {collectionDescriptionLinkText}
-                </a>
-                {collectionDescription.slice(collectionDescriptionLinkIndex + collectionDescriptionLinkText.length)}
-              </>
-            ) : collectionDescription}
+            <LinkedText text={collectionDescription} counts={gridLinkCounts} extra={collectionPhrases} used={usedGridPhrases} budget={{ remaining: 4 }} />
           </p>
         </div>
 

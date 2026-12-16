@@ -155,7 +155,7 @@ const stepLinks = { remaining: 4 };
                      leading-relaxed
                      font-sans font-normal"
             >
-              {pageData.hero?.subheading || 'We help organisations extend the life of technology, recover value from IT assets and responsibly manage equipment that reaches the end of its useful life.'}
+              <LinkedText text={pageData.hero?.subheading || 'We help organisations extend the life of technology, recover value from IT assets and responsibly manage equipment that reaches the end of its useful life.'} counts={new Map()} extra={[{ text: 'extend the life of technology', href: '/services/remarketing-recycling-services' }, { text: 'recover value from IT assets', href: '/services/it-asset-disposition-services' }, { text: 'responsibly manage equipment', href: '/services/secure-it-disposal-services' }]} used={new Set()} budget={{ remaining: 3 }} />
             </p>
 
             <!-- CTA Buttons -->

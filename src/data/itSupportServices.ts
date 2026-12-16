@@ -92,7 +92,7 @@ export const itSupportCategories: ITCategory[] = [
         features: [
           'Remote desktop access and technical troubleshooting',
           'User account access and password reset assistance',
-          '<a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Software installation</a>, configuration and troubleshooting',
+          '<a href="/it-support/software-installation" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Software installation</a>, configuration and troubleshooting',
           'Remote system updates and routine maintenance'
         ],
         sla: '15-minute priority remote response',
@@ -113,7 +113,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Network issues affect multiple employees',
-            description: 'Technical teams investigate <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">internet connectivity</a>, network access and shared system issues to identify the cause and restore access for affected employees.',
+            description: 'Technical teams investigate <a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">internet connectivity</a>, network access and shared system issues to identify the cause and restore access for affected employees.',
             descriptionIsHtml: true,
             impact: 'Network Issue Resolution'
           },
@@ -190,7 +190,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'Is remote IT support delivered remotely, on-site, or through a blended model?',
-            answer: 'We provide an efficient blended model: 95%+ of everyday software and account tickets are resolved instantly via remote access, with nationwide on-site engineers dispatched whenever <a href="/it-support/hardware-repair-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physical hardware fails</a>.',
+            answer: 'We provide an efficient blended model: 95%+ of everyday software and account tickets are resolved instantly via remote access, with nationwide on-site engineers dispatched whenever <a href="/it-support/hardware-repair-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical hardware fails</a>.',
             answerIsHtml: true
           },
           {
@@ -253,7 +253,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Office workstations require installation or setup',
-            description: 'Onsite IT support covers <a href="/it-support/office-it-setup" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">workstation installation</a>, device configuration and equipment setup to prepare systems for employee use.',
+            description: 'Onsite IT support covers <a href="/it-support/office-it-setup" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">workstation installation</a>, device configuration and equipment setup to prepare systems for employee use.',
             descriptionIsHtml: true,
             impact: 'Workstation Setup Support'
           },
@@ -266,7 +266,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Business IT equipment needs regular maintenance',
-            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address <a href="/it-support/proactive-it-maintenance" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">maintenance requirements</a> before they disrupt daily operations.',
+            description: 'Onsite technical assistance helps inspect IT equipment, identify recurring hardware issues, and address <a href="/it-support/proactive-it-maintenance" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">maintenance requirements</a> before they disrupt daily operations.',
             descriptionIsHtml: true,
             impact: 'Onsite IT Support'
           }
@@ -347,7 +347,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'What types of hardware issues can your onsite engineers fix?',
-            answer: 'Our engineers diagnose and resolve motherboards, power supplies, failed storage drives, damaged network interfaces, docking station faults, and <a href="/it-support/hardware-repair-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">desktop hardware malfunctions</a> with certified diagnostic tools.',
+            answer: 'Our engineers diagnose and resolve motherboards, power supplies, failed storage drives, damaged network interfaces, docking station faults, and <a href="/it-support/hardware-repair-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">desktop hardware malfunctions</a> with certified diagnostic tools.',
             answerIsHtml: true
           },
           {
@@ -424,14 +424,14 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Network issues disrupt business connectivity',
-            description: 'Identifying connection failures, <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network access problems</a> and configuration issues affecting workplace systems.',
+            description: 'Identifying connection failures, <a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network access problems</a> and configuration issues affecting workplace systems.',
             descriptionIsHtml: true,
             impact: 'Network Connectivity Assistance'
           },
           {
             number: '04',
             title: 'Email and application access problems occur',
-            description: 'Resolving account access, <a href="/it-support/email-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">email configuration</a> and application login issues to maintain uninterrupted employee access.',
+            description: 'Resolving account access, <a href="/it-support/email-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">email configuration</a> and application login issues to maintain uninterrupted employee access.',
             descriptionIsHtml: true,
             impact: 'Application & Email Support'
           }
@@ -517,7 +517,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'Do you support both Windows and Mac environments?',
-            answer: 'Yes. Our technical specialists provide full support for <a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows 10/11</a>, macOS, and hybrid multi-platform corporate environments.',
+            answer: 'Yes. Our technical specialists provide full support for <a href="/it-support/operating-system-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Windows 10/11</a>, macOS, and hybrid multi-platform corporate environments.',
             answerIsHtml: true
           },
           {
@@ -573,7 +573,7 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '03',
                     title: 'Mysterious network packet loss or VoIP call dropouts',
-                    description: '<a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wireshark packet inspection</a>, QoS queue auditing, and hop-by-hop latency tracing to pinpoint degraded network links.',
+                    description: '<a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Wireshark packet inspection</a>, QoS queue auditing, and hop-by-hop latency tracing to pinpoint degraded network links.',
                     descriptionIsHtml: true
           },
           {
@@ -604,7 +604,7 @@ export const itSupportCategories: ITCategory[] = [
         faqs: [
           {
             question: 'What happens if a workstation cannot be repaired software-wise?',
-            answer: 'If hardware fault is confirmed, we immediately stage a loan unit or replace the faulty SSD/motherboard/RAM from our <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">certified hardware inventory</a>.',
+            answer: 'If hardware fault is confirmed, we immediately stage a loan unit or replace the faulty SSD/motherboard/RAM from our <a href="/it-support/it-equipment-procurement" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">certified hardware inventory</a>.',
             answerIsHtml: true
           }
         ]
@@ -752,7 +752,7 @@ export const itSupportCategories: ITCategory[] = [
         faqs: [
           {
             question: 'How early should we plan our office IT setup before moving in?',
-            answer: 'We recommend engaging our IT setup team 3 to 6 weeks in advance of your move-in or expansion date to allow for site surveys, ISP line coordination, and <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">equipment procurement</a>.',
+            answer: 'We recommend engaging our IT setup team 3 to 6 weeks in advance of your move-in or expansion date to allow for site surveys, ISP line coordination, and <a href="/it-support/it-equipment-procurement" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">equipment procurement</a>.',
             answerIsHtml: true
           },
           {
@@ -769,12 +769,12 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How do you handle office network and Wi-Fi setup?',
-            answer: 'We deploy structured data cabling (Cat6/Cat6a), install comms racks and PoE switches, and configure high-density enterprise <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wi-Fi 6 access points</a> with segregated corporate and guest networks.',
+            answer: 'We deploy structured data cabling (Cat6/Cat6a), install comms racks and PoE switches, and configure high-density enterprise <a href="/it-support/wifi-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Wi-Fi 6 access points</a> with segregated corporate and guest networks.',
             answerIsHtml: true
           },
           {
             question: 'Can you install printers, copiers, and network storage during setup?',
-            answer: 'Yes. We connect network printers, configure <a href="/it-support/printer-support-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">centralized print drivers</a>, and set up local NAS or secure cloud storage access across all user accounts.',
+            answer: 'Yes. We connect network printers, configure <a href="/it-support/printer-support-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">centralized print drivers</a>, and set up local NAS or secure cloud storage access across all user accounts.',
             answerIsHtml: true
           },
           {
@@ -875,7 +875,7 @@ export const itSupportCategories: ITCategory[] = [
           'Comms cabinet audit, re-termination, and aesthetic dressing',
           'UPS battery runtime testing and load simulation',
           'Environmental temperature and humidity sensor integration',
-          'Core and distribution <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">switch firmware updates</a>'
+          'Core and distribution <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">switch firmware updates</a>'
         ],
         sla: '24/7 infrastructure telemetry monitoring',
                 scenariosHeading: 'When IT Infrastructure Support Makes a Difference',
@@ -898,7 +898,7 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '04',
                     title: 'Server room environmental & UPS battery alerts',
-                    description: 'Inspecting cooling efficiency, <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">sensor telemetry</a>, automatic transfer switches (ATS), and UPS runtime reserves.',
+                    description: 'Inspecting cooling efficiency, <a href="/it-support/it-monitoring" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">sensor telemetry</a>, automatic transfer switches (ATS), and UPS runtime reserves.',
                     descriptionIsHtml: true
           }
 ],
@@ -968,7 +968,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Office printers are unavailable across the network',
-            description: 'Troubleshooting <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network connections</a>, printer settings and queue errors to restore printing access.',
+            description: 'Troubleshooting <a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network connections</a>, printer settings and queue errors to restore printing access.',
             descriptionIsHtml: true,
             impact: 'Network Printer Support'
           },
@@ -1071,7 +1071,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How do you set up wireless and mobile printing?',
-            answer: 'We configure enterprise AirPrint, <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Wi-Fi Direct</a>, and secure mobile printing profiles so staff can print seamlessly and securely from laptops, tablets, and smartphones.',
+            answer: 'We configure enterprise AirPrint, <a href="/it-support/wifi-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Wi-Fi Direct</a>, and secure mobile printing profiles so staff can print seamlessly and securely from laptops, tablets, and smartphones.',
             answerIsHtml: true
           },
           {
@@ -1088,7 +1088,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             question: 'How quickly can a technician assist with an urgent printer issue?',
-            answer: 'We provide priority remote assistance within 15 minutes for urgent print stoppage, and can dispatch <a href="/it-support/onsite-it-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">onsite technicians</a> across the UK if hardware replacement or physical maintenance is required.',
+            answer: 'We provide priority remote assistance within 15 minutes for urgent print stoppage, and can dispatch <a href="/it-support/onsite-it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">onsite technicians</a> across the UK if hardware replacement or physical maintenance is required.',
             answerIsHtml: true
           }
         ]
@@ -1130,7 +1130,7 @@ export const itSupportCategories: ITCategory[] = [
           'Support device management and enrolment'
         ],
         features: [
-          '<a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows and macOS</a> setup',
+          '<a href="/it-support/operating-system-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Windows and macOS</a> setup',
           'SSD and RAM upgrades',
           'Battery and overheating diagnostics',
           'Temporary laptop support during repairs'
@@ -1366,7 +1366,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Repair Work',
-            description: 'We apply tested settings, replacement parts, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates or patches</a>.'
+            description: 'We apply tested settings, replacement parts, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firmware updates or patches</a>.'
           },
           {
             step: 4,
@@ -1381,7 +1381,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             stage: 'Pre-work',
             title: 'Fault diagnosis and parts sourcing',
-            description: 'We trace the fault to component level, <a href="/it-support/it-equipment-procurement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">source parts</a> and ask for your approval first.'
+            description: 'We trace the fault to component level, <a href="/it-support/it-equipment-procurement" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">source parts</a> and ask for your approval first.'
           },
           {
             stage: 'Active',
@@ -1435,7 +1435,7 @@ export const itSupportCategories: ITCategory[] = [
         featuresHeading: 'Core Installation Capabilities',
         features: [
           'Server, rack and power unit installation',
-          'Switch, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">router and firewall setup</a>',
+          'Switch, <a href="/it-support/router-firewall-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">router and firewall setup</a>',
           'Desktop, laptop and peripheral deployment',
           'Structured cabling, port labelling and connectivity testing'
         ],
@@ -1453,7 +1453,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Office relocation requiring network equipment setup',
-            description: 'We reconnect switches, routers and <a href="/it-support/wifi-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">access points</a>, then test connectivity across your workspace.',
+            description: 'We reconnect switches, routers and <a href="/it-support/wifi-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">access points</a>, then test connectivity across your workspace.',
             impact: 'Hands-On Engineering'
           },
           {
@@ -1590,7 +1590,7 @@ export const itSupportCategories: ITCategory[] = [
           {
                     number: '04',
                     title: 'Procuring software licensing with volume corporate discounts',
-                    description: 'Consolidating <a href="/it-support/microsoft-365-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Microsoft 365</a>, Adobe Creative Cloud, and endpoint security licenses under unified co-termed agreements.'
+                    description: 'Consolidating <a href="/it-support/microsoft-365-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Microsoft 365</a>, Adobe Creative Cloud, and endpoint security licenses under unified co-termed agreements.'
           }
 ],
         scopeHeading: "Know What's Covered Before Work Begins",
@@ -1605,7 +1605,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
                     title: 'Order tracking & asset tagging',
-                    description: 'Track logistics, pre-record device serial numbers, and apply custom <a href="/services/it-asset-tracking-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">asset barcode labels</a> prior to delivery.'
+                    description: 'Track logistics, pre-record device serial numbers, and apply custom <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">asset barcode labels</a> prior to delivery.'
           },
           {
                     title: 'Warranty & support registration',
@@ -1679,7 +1679,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Removing conflicting software versions during application upgrades',
-            description: 'Uninstalling outdated applications, removing residual configuration files, and deploying updated software with the latest <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">vendor patches</a>.'
+            description: 'Uninstalling outdated applications, removing residual configuration files, and deploying updated software with the latest <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">vendor patches</a>.'
           }
         ],
         workflowSteps: [
@@ -1708,7 +1708,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Software compatibility & licence assessment',
-            description: 'Check device specifications, <a href="/it-support/operating-system-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">operating system</a> requirements, application dependencies, and software licence availability before deployment.'
+            description: 'Check device specifications, <a href="/it-support/operating-system-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">operating system</a> requirements, application dependencies, and software licence availability before deployment.'
           },
           {
             title: 'Managed software deployment',
@@ -1807,7 +1807,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Supporting mixed operating system environments across business devices',
-            description: 'Managing <a href="/it-support/laptop-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Windows and macOS</a> environments, standardizing security configurations, enforcing encryption policies, and maintaining consistent access controls.'
+            description: 'Managing <a href="/it-support/laptop-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Windows and macOS</a> environments, standardizing security configurations, enforcing encryption policies, and maintaining consistent access controls.'
           },
           {
             number: '04',
@@ -1849,7 +1849,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Security updates & OS configuration',
-            description: 'Install the latest <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">cumulative security updates</a>, configure BitLocker/FileVault encryption, and apply appropriate operating system security policies.'
+            description: 'Install the latest <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">cumulative security updates</a>, configure BitLocker/FileVault encryption, and apply appropriate operating system security policies.'
           },
           {
             title: 'Performance testing & validation',
@@ -1941,7 +1941,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Configuring business email, shared calendars, and meeting rooms',
-            description: 'Setting up <a href="/it-support/email-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Exchange Online</a> shared mailboxes, calendar delegation, Send As permissions, and Microsoft Teams meeting room scheduling.'
+            description: 'Setting up <a href="/it-support/email-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Exchange Online</a> shared mailboxes, calendar delegation, Send As permissions, and Microsoft Teams meeting room scheduling.'
           },
           {
             number: '04',
@@ -1979,7 +1979,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Microsoft 365 administration & configuration',
-            description: 'Apply required configurations across Entra ID, Exchange Online, SharePoint, Teams, and <a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Intune</a> using established security and administration practices.'
+            description: 'Apply required configurations across Entra ID, Exchange Online, SharePoint, Teams, and <a href="/it-support/software-installation" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Intune</a> using established security and administration practices.'
           },
           {
             title: 'Application access & functionality testing',
@@ -2070,7 +2070,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Outlook repeatedly requesting passwords or experiencing performance issues',
-            description: 'Troubleshooting authentication errors, repairing <a href="/it-support/microsoft-365-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Outlook</a> profiles, clearing corrupted credentials, and resolving OST synchronization and application performance issues.'
+            description: 'Troubleshooting authentication errors, repairing <a href="/it-support/microsoft-365-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Outlook</a> profiles, clearing corrupted credentials, and resolving OST synchronization and application performance issues.'
           },
           {
             number: '03',
@@ -2097,7 +2097,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Configuration & Resolution',
-            description: 'Implementation of tested email settings, DNS authentication records, mailbox configurations, spam filtering, and required <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">security updates</a>.'
+            description: 'Implementation of tested email settings, DNS authentication records, mailbox configurations, spam filtering, and required <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">security updates</a>.'
           },
           {
             step: 4,
@@ -2207,7 +2207,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Office-wide internet connectivity failures disrupting business operations',
-            description: 'Investigating ISP connectivity problems, router failures, gateway configuration errors, and <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">WAN interruptions</a> to restore reliable internet access.'
+            description: 'Investigating ISP connectivity problems, router failures, gateway configuration errors, and <a href="/it-support/lan-wan-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">WAN interruptions</a> to restore reliable internet access.'
           },
           {
             number: '02',
@@ -2217,7 +2217,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '03',
             title: 'Remote employees experiencing corporate VPN connectivity failures',
-            description: 'Investigating VPN authentication errors, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firewall restrictions</a>, certificate issues, and routing configurations to restore secure remote network access.'
+            description: 'Investigating VPN authentication errors, <a href="/it-support/router-firewall-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firewall restrictions</a>, certificate issues, and routing configurations to restore secure remote network access.'
           },
           {
             number: '04',
@@ -2239,7 +2239,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Technical Resolution',
-            description: 'Implementation of tested network configurations, routing corrections, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and required hardware or connectivity repairs.'
+            description: 'Implementation of tested network configurations, routing corrections, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firmware updates</a>, and required hardware or connectivity repairs.'
           },
           {
             step: 4,
@@ -2358,7 +2358,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Guest wireless access creating security risks for internal business networks',
-            description: 'Configuring separate guest networks, <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">VLAN segmentation</a>, client isolation, and secure access controls to protect corporate systems and connected devices.'
+            description: 'Configuring separate guest networks, <a href="/it-support/lan-wan-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">VLAN segmentation</a>, client isolation, and secure access controls to protect corporate systems and connected devices.'
           }
         ],
         workflowSteps: [
@@ -2375,7 +2375,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Configuration & Resolution',
-            description: 'Implementation of tested wireless settings, access point adjustments, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and required hardware replacements to improve connectivity.'
+            description: 'Implementation of tested wireless settings, access point adjustments, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firmware updates</a>, and required hardware replacements to improve connectivity.'
           },
           {
             step: 4,
@@ -2477,7 +2477,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'New branch office seeking secure site-to-site VPN tunnel',
-            description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with <a href="/it-support/lan-wan-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">BGP dynamic routing</a> and automatic failover.'
+            description: 'Configuring redundant IPsec IKEv2 site-to-site tunnels with <a href="/it-support/lan-wan-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">BGP dynamic routing</a> and automatic failover.'
           },
           {
             number: '02',
@@ -2509,7 +2509,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Permanent Resolution',
-            description: 'Implementation of proven configurations, component swaps, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, or patches.'
+            description: 'Implementation of proven configurations, component swaps, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firmware updates</a>, or patches.'
           },
           {
             step: 4,
@@ -2618,7 +2618,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Network switch failure disrupting connectivity across office departments',
-            description: 'Investigating switch stack issues, restoring <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network connectivity</a>, checking configuration backups, and verifying link aggregation and port-channel settings.'
+            description: 'Investigating switch stack issues, restoring <a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network connectivity</a>, checking configuration backups, and verifying link aggregation and port-channel settings.'
           },
           {
             number: '03',
@@ -2645,7 +2645,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             step: 3,
             title: 'Network Configuration & Resolution',
-            description: 'Implementation of approved VLAN changes, routing configurations, switch replacements, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firmware updates</a>, and connectivity improvements.'
+            description: 'Implementation of approved VLAN changes, routing configurations, switch replacements, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firmware updates</a>, and connectivity improvements.'
           },
           {
             step: 4,
@@ -2657,7 +2657,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Physical & logical network assessment',
-            description: 'Review <a href="/it-support/hardware-installation-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network cabling</a>, fibre links, VLAN assignments, switch configurations, routing paths, and WAN connectivity across supported locations.'
+            description: 'Review <a href="/it-support/hardware-installation-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network cabling</a>, fibre links, VLAN assignments, switch configurations, routing paths, and WAN connectivity across supported locations.'
           },
           {
             title: 'Switching, routing & configuration',
@@ -2771,7 +2771,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Unpatched systems increasing security risks outside office hours',
-            description: 'Scheduling critical Microsoft and third-party <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">software patches</a> during approved maintenance windows, followed by system checks and rollback procedures where required.'
+            description: 'Scheduling critical Microsoft and third-party <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">software patches</a> during approved maintenance windows, followed by system checks and rollback procedures where required.'
           }
         ],
         workflowSteps: [
@@ -2808,7 +2808,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'System performance & service verification',
-            description: 'Confirm that system services, antivirus updates, <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">monitoring agents</a>, and backup processes are operating correctly following scheduled maintenance.'
+            description: 'Confirm that system services, antivirus updates, <a href="/it-support/it-monitoring" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">monitoring agents</a>, and backup processes are operating correctly following scheduled maintenance.'
           },
           {
             title: 'IT maintenance report',
@@ -2907,7 +2907,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '04',
             title: 'Network connectivity deteriorating before a complete service outage',
-            description: 'Continuous <a href="/it-support/network-troubleshooting" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">network monitoring</a> identifies rising latency, packet loss, and connection failures; engineers investigate potential faults and coordinate with the ISP when required.'
+            description: 'Continuous <a href="/it-support/network-troubleshooting" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network monitoring</a> identifies rising latency, packet loss, and connection failures; engineers investigate potential faults and coordinate with the ISP when required.'
           }
         ],
         workflowSteps: [
@@ -2936,7 +2936,7 @@ export const itSupportCategories: ITCategory[] = [
         scopeItems: [
           {
             title: 'Monitoring agent deployment',
-            description: 'Install approved monitoring agents across endpoints, servers, <a href="/it-support/router-firewall-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">firewalls</a>, and supported cloud services to collect system health and performance information.'
+            description: 'Install approved monitoring agents across endpoints, servers, <a href="/it-support/router-firewall-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">firewalls</a>, and supported cloud services to collect system health and performance information.'
           },
           {
             title: 'Alert configuration & threshold management',
@@ -3033,7 +3033,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '02',
             title: 'Business applications running outdated versions across employee devices',
-            description: 'Managing updates for applications such as Chrome, Zoom, and Adobe through <a href="/it-support/software-installation" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">centralized deployment</a>, reducing reliance on individual users to install updates.'
+            description: 'Managing updates for applications such as Chrome, Zoom, and Adobe through <a href="/it-support/software-installation" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">centralized deployment</a>, reducing reliance on individual users to install updates.'
           },
           {
             number: '03',
@@ -3084,7 +3084,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Support: Ongoing Monitoring',
-            description: 'Ongoing <a href="/it-support/it-monitoring" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">patch monitoring</a>, monthly security review, vendor bulletin analysis, and audit documentation generation.'
+            description: 'Ongoing <a href="/it-support/it-monitoring" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">patch monitoring</a>, monthly security review, vendor bulletin analysis, and audit documentation generation.'
           }
         ],
         faqs: [
@@ -3167,7 +3167,7 @@ export const itSupportCategories: ITCategory[] = [
           {
             number: '01',
             title: 'Managing IT costs through a predictable monthly support agreement',
-            description: 'Combining <a href="/it-support/remote-it-support" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">remote troubleshooting</a>, on-site engineer visits, and scheduled maintenance into an agreed monthly contract to help control unexpected support expenditure.'
+            description: 'Combining <a href="/it-support/remote-it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">remote troubleshooting</a>, on-site engineer visits, and scheduled maintenance into an agreed monthly contract to help control unexpected support expenditure.'
           },
           {
             number: '02',
@@ -3219,7 +3219,7 @@ export const itSupportCategories: ITCategory[] = [
           },
           {
             title: 'Ongoing support & preventive maintenance',
-            description: 'Delivery of day-to-day helpdesk assistance, agreed system maintenance, <a href="/it-support/patch-management" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">software patching</a>, and scheduled on-site support throughout the contract.'
+            description: 'Delivery of day-to-day helpdesk assistance, agreed system maintenance, <a href="/it-support/patch-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">software patching</a>, and scheduled on-site support throughout the contract.'
           },
           {
             title: 'Quarterly management reporting & reviews',
@@ -3308,7 +3308,7 @@ export function getITServiceExpandedFaqs(service: ITSubService): { question: str
     {
       question: `What contract terms apply to ${service.name}? Are there long-term tie-ins?`,
       answer: linksAnnualMaintenanceContracts
-        ? 'We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized <a href="/it-support/it-amc-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">Annual Maintenance Contracts</a> (AMC) with fixed fees.'
+        ? 'We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized <a href="/it-support/it-amc-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Annual Maintenance Contracts</a> (AMC) with fixed fees.'
         : `We believe in transparent, value-led partnerships without restrictive long-term lock-ins. You can engage us through flexible rolling monthly support agreements, prepaid engineer credit blocks, or customized Annual Maintenance Contracts (AMC) with fixed fees.`,
       answerIsHtml: linksAnnualMaintenanceContracts
     },

@@ -8,7 +8,7 @@ import { getPageFaqs } from '../data/pageFaqs';
 import ServicesCardGrid from '../components/services/ServicesCardGrid.astro';
 import CTA from '../components/global/cta.astro';
 import { getDivisions, getServices, getSectors } from '../lib/sanity/client';
-import { linkServiceText } from '../lib/serviceTextLinks';
+import { linkServiceText, linkTextWithPhrases } from '../lib/serviceTextLinks';
 
 const breadcrumbs = [
   { name: 'Services', url: '/services' },
@@ -24,7 +24,7 @@ const [divisions, services, sectors] = await Promise.all([
 const division = divisions.find((d) => d.slug === 'it-lifecycle-services-destruction')!;
 const divisionServices = services.filter((s) => s.divisionSlug === division.slug);
 const serviceLinkCounts = new Map<string, number>();
-const linkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 
 const clr = { accent: '#0F623A', dark: '#0A331E', light: '#F2F8F5' };
 
@@ -90,11 +90,14 @@ const journeyLinks = { remaining: 1 };
 
           <!-- Description -->
           <p class="mt-4 sm:mt-5 text-lg sm:text-xl lg:text-lg text-black max-w-lg leading-relaxed font-sans font-normal">
-            {linkServiceText(
+            {linkTextWithPhrases(
               division?.heroDescription ||
                 'Secure, accredited IT asset disposition (ITAD), verified data erasure, hardware remarketing, and circular zero-landfill electronic recycling for UK enterprise.',
-              serviceLinkCounts,
-              Astro.url.pathname,
+              { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: { remaining: 3 }, extra: [
+                { text: 'collection', href: '/services/collection' },
+                { text: 'remarketing', href: '/services/remarketing-recycling-services' },
+                { text: 'compliant recycling', href: '/environmental-policy' },
+              ] },
             ).map((part) => part.href
               ? <a href={part.href} class={linkClass}>{part.text}</a>
               : part.text)}
@@ -213,7 +216,7 @@ const journeyLinks = { remaining: 1 };
               Eliminate Data Breach Risks
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              <a href="/certifications" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">ADISA-certified sanitisation</a> ensures sensitive corporate data is permanently destroyed.
+              <a href="/certifications" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">ADISA-certified sanitisation</a> ensures sensitive corporate data is permanently destroyed.
             </p>
           </div>
 
@@ -244,7 +247,7 @@ const journeyLinks = { remaining: 1 };
               Zero-Landfill Circular Economy
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              <a href="/sustainability" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">100% compliant WEEE recycling</a> ensures obsolete hardware is refined into secondary commodities.
+              <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">100% compliant WEEE recycling</a> ensures obsolete hardware is refined into secondary commodities.
             </p>
           </div>
 
@@ -286,7 +289,7 @@ const journeyLinks = { remaining: 1 };
               <div class="tlc-copy-top">
                 <span class="tlc-step-badge">01</span>
                 <h3>Collect &amp; Secure</h3>
-                <p>GPS-tracked vehicles and vetted personnel <a href="/collection/all-equipement" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">collect hardware</a> with full chain of custody.</p>
+                <p>GPS-tracked vehicles and vetted personnel <a href="/collection/all-equipement" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">collect hardware</a> with full chain of custody.</p>
               </div>
               <div class="tlc-visual tlc-visual--collect" aria-hidden="true">
                 <img class="tlc-stage-icon" src="https://res.cloudinary.com/dlbeckur1/image/upload/v1792745836/Mint_Orbit_Delivery_Icon_zxgeqr.png" alt="" loading="lazy" decoding="async" />

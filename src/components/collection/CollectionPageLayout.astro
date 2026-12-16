@@ -31,7 +31,7 @@ const processLinks = { remaining: 3 };
 const securityLinks = { remaining: 4 };
 const circularLinks = { remaining: 4 };
 const relatedLinks = { remaining: 3 };
-const contextualLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const contextualLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 
 function linkFirstPhrase(text: string, phrase: string, href: string) {
   const phraseIndex = text.indexOf(phrase);
@@ -610,7 +610,7 @@ const relatedServices = data.relatedSlugs
     linkHoverUnderline={true}
   >
     <span slot="intro">
-      Everything you need to know about our secure <a href="/services/collection" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">IT equipment collection</a> process.
+      Everything you need to know about our secure <a href="/services/collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">IT equipment collection</a> process.
     </span>
   </FAQSection>
 

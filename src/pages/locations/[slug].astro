@@ -307,7 +307,7 @@ const heroInlineLinks = [
               Book your free {location.name} IT collection
             </h2>
             <p class="text-xs sm:text-[13.5px] text-slate-300 leading-relaxed font-sans">
-              Complete our enquiry form in less than 2 minutes. Our team will review your requirements and contact you by email or phone to discuss collection arrangements. Tell us what equipment you need collected, and we will confirm the available collection options. We will collect eligible equipment from your premises, manage the agreed processing requirements and provide relevant documentation.
+              Complete our enquiry form in less than 2 minutes. Our team will review your requirements and contact you by email or phone to discuss <a href="/services/collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">collection arrangements</a>. Tell us what equipment you need collected, and we will confirm the available collection options. We will collect eligible equipment from your premises, manage the agreed processing requirements and provide <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">relevant documentation</a>.
             </p>
           </div>
 
@@ -329,7 +329,7 @@ const heroInlineLinks = [
                 </label>
               </div>
               <p class="text-[11px] text-slate-400 mt-1">
-                We support businesses, educational institutions, charities and public sector organisations. This service is intended for business equipment rather than household or private waste.
+                We support businesses, <a href="/sectors/education-universities" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">educational institutions</a>, charities and <a href="/sectors/central-government" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">public sector organisations</a>. This service is intended for business equipment rather than household or private waste.
               </p>
             </div>
 
@@ -520,10 +520,10 @@ const heroInlineLinks = [
 
             <div class="space-y-4 text-sm sm:text-[14.5px] text-slate-600 leading-relaxed font-sans">
               <p>
-                Old IT equipment is more than unused office technology. It can contain confidential business information and create environmental responsibilities when it is no longer needed. TechSteps helps {location.name} businesses manage redundant IT through organised collection, appropriate data destruction and responsible recycling.
+                Old IT equipment is more than unused office technology. It can contain <a href="/information-security-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">confidential business information</a> and create environmental responsibilities when it is no longer needed. TechSteps helps {location.name} businesses manage redundant IT through organised collection, <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">appropriate data destruction</a> and <a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">responsible recycling</a>.
               </p>
               <p>
-                From creative agencies and professional offices to schools, financial organisations and public sector teams, we make it easier to manage unwanted IT equipment. Our services cover collection, secure handling, data destruction and responsible processing, with relevant documentation to support your business records.
+                From creative agencies and professional offices to schools, <a href="/sectors/finance" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">financial organisations</a> and <a href="/sectors/central-government" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">public sector teams</a>, we make it easier to manage unwanted IT equipment. Our services cover collection, secure handling, data destruction and responsible processing, with relevant documentation to support your business records.
               </p>
             </div>
           </div>
@@ -652,6 +652,11 @@ const heroInlineLinks = [
     eyebrow="COMMON QUESTIONS"
     heading="Frequently asked questions"
     intro={`Clear answers regarding business IT recycling, secure data destruction, equipment collection and recycling services in ${location.name}.`}
+    introLinks={[
+      { text: 'business IT recycling', href: '/services/remarketing-recycling-services' },
+      { text: 'secure data destruction', href: '/services/secure-it-disposal-services' },
+      { text: 'equipment collection', href: '/services/collection' },
+    ]}
     faqs={location.faqs}
     sectionId={`faq-${location.slug}`}
   />
@@ -667,7 +672,7 @@ const heroInlineLinks = [
             Ready to book?
           </h2>
           <p class="text-sm sm:text-base text-slate-300 font-sans max-w-xl">
-            Tell us what you've got. We'll confirm whether your collection qualifies as free, and book a slot at a convenient time for you.
+            <a href="/request-a-quote" class="font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors">Tell us what you've got</a>. We'll confirm whether your <a href="/services/collection" class="font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors">collection qualifies as free</a>, and <a href="/request-a-collection" class="font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors">book a slot</a> at a convenient time for you.
           </p>
         </div>
 

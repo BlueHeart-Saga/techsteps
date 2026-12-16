@@ -248,7 +248,7 @@ export const divisions: Division[] = [
     aboutBadge: 'Specialist Relocation Solutions',
     aboutTitle: 'Zero-Downtime Relocations for Mission-Critical Facilities',
     aboutParagraphs: [
-      'Relocating complex enterprise technology, specialised laboratories, historical archives, or entire <a href="/services/business-relocations-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">corporate headquarters</a> demands rigorous planning and specialist execution.',
+      'Relocating complex enterprise technology, specialised laboratories, historical archives, or entire <a href="/services/business-relocations-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">corporate headquarters</a> demands rigorous planning and specialist execution.',
       'Techsteps delivers complete end-to-end relocation management, combining security-vetted personnel, shock-absorbent anti-static logistics, and strict chain-of-custody protocols.',
     ],
     strategicValue: {
@@ -443,7 +443,7 @@ export const services: Service[] = [
     keyBenefits: [
       'Full legal admissibility under BS 10008 (Evidential Weight and Legal Admissibility of Electronic Information)',
       'Automated metadata extraction (OCR, ICR, barcode extraction) for instantaneous search',
-      'Seamless <a href="/services/document-management-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">API integration</a> with SharePoint, OpenText, Box, and enterprise ERPs',
+      'Seamless <a href="/services/document-management-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">API integration</a> with SharePoint, OpenText, Box, and enterprise ERPs',
       'Option for secure post-scan confidential destruction or off-site vault storage',
     ],
     process: [
@@ -525,7 +525,7 @@ export const services: Service[] = [
     process: [
       { stepNumber: 1, title: 'Information Audit', description: 'We map your existing records architecture, classification, and retention risks.' },
       { stepNumber: 2, title: 'Policy Structuring', description: 'Establish legally defensible retention and disposal schedules.' },
-      { stepNumber: 3, title: 'Integration & Governance', description: 'Deploy unified indexing across <a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">physical vaults</a> and digital cloud repositories.' },
+      { stepNumber: 3, title: 'Integration & Governance', description: 'Deploy unified indexing across <a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical vaults</a> and digital cloud repositories.' },
       { stepNumber: 4, title: 'Continuous Compliance', description: 'Automated lifecycle alerts notify compliance officers when records reach retention limits.' },
     ],
     capabilities: [

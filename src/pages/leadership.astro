@@ -1,4 +1,5 @@
 ---
+import LinkedText from '../components/ui/LinkedText.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroHeader from '../components/global/HeroHeader.astro';
 import CTA from '../components/global/cta.astro';
@@ -290,7 +291,7 @@ const insights = [
             )}
           </h1>
           <p class="text-base sm:text-lg text-slate-600 font-normal italic leading-relaxed max-w-2xl mx-auto">
-            &ldquo;{leadership?.hero?.subtitle || 'Responsible leadership is measured by the trust we earn, the security we protect, and the sustainable future we help build.'}&rdquo;
+            &ldquo;<LinkedText text={leadership?.hero?.subtitle || 'Responsible leadership is measured by the trust we earn, the security we protect, and the sustainable future we help build.'} counts={new Map()} extra={[{ text: 'integrity', href: '/about-us' }, { text: 'a commitment', href: '/our-commitment' }, { text: 'responsible technology lifecycle', href: '/sustainability' }, { text: 'the security we protect', href: '/information-security-policy' }, { text: 'sustainable future', href: '/sustainability' }]} used={new Set()} budget={{ remaining: 3 }} />&rdquo;
           </p>
         </div>
 

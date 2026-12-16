@@ -1,4 +1,5 @@
 ---
+import LinkedText from '../../components/ui/LinkedText.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/layout/Container.astro';
 import HeroHeader from '../../components/global/HeroHeader.astro';
@@ -58,7 +59,7 @@ const informationLinkPattern = new RegExp(
   `(${informationLinks.map(({ phrase }) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
   'gi',
 );
-const infoServiceLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const infoServiceLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 const linkInformationText = (text: string) => text.split(informationLinkPattern).map((part, index) => {
   if (index % 2 === 0) {
     return { text: part };
@@ -93,9 +94,7 @@ const linkInformationText = (text: string) => text.split(informationLinkPattern)
           </h1>
 
           <p class="mt-4 sm:mt-5 text-lg sm:text-xl lg:text-lg text-black max-w-lg leading-relaxed font-sans font-normal">
-            {linkInformationText(division?.heroDescription || 'Secure, organised and compliant information management solutions designed to help UK businesses store, manage, protect and access critical business information.').map((part) => part.href
-              ? <a href={part.href} class={infoServiceLinkClass}>{part.text}</a>
-              : part.text)}
+            <LinkedText text={division?.heroDescription || 'Secure, organised and compliant information management solutions designed to help UK businesses store, manage, protect and access critical business information.'} counts={new Map()} extra={[{ text: 'store', href: '/services/document-storage-services' }, { text: 'compliant information management solutions', href: '/services/document-management-services' }, { text: 'access critical business information', href: '/services/document-scanning-services' }]} used={new Set()} budget={{ remaining: 3 }} />
           </p>
 
           <div class="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">

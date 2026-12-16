@@ -100,7 +100,7 @@ const customServiceDetails: Record<string, Partial<ServiceDetailContent>> = {
       {
         stepNumber: '03',
         title: 'Secure Storage',
-        description: 'Documents are safely housed inside <a href="/services/vault-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">climate-controlled vaults</a> protected by 24/7 CCTV, VESDA smoke detection and dual-factor access control.',
+        description: 'Documents are safely housed inside <a href="/services/vault-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">climate-controlled vaults</a> protected by 24/7 CCTV, VESDA smoke detection and dual-factor access control.',
       },
       {
         stepNumber: '04',

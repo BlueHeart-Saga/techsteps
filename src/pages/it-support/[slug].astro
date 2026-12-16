@@ -13,6 +13,8 @@ import ServiceOverview from '../../components/it-support/ServiceOverview.astro';
 import ServiceGuidance from '../../components/it-support/ServiceGuidance.astro';
 import { getITServiceOverview, getITServiceGuidance } from '../../data/itSupportOverviews';
 import { getITServiceInlineLinks } from '../../data/itSupportInlineLinks';
+import { itSupportPageLinks, itSupportFaqLinks } from '../../data/itSupportPageLinks';
+import { linkHtmlWithPhrases, escapeTextForHtml, countHtmlLinks } from '../../lib/serviceTextLinks';
 import {
   allITSubServices,
   getITServiceBySlug,
@@ -40,6 +42,23 @@ const serviceFaqs = getITServiceExpandedFaqs(service);
 const serviceOverview = getITServiceOverview(service.slug);
 const serviceGuidance = getITServiceGuidance(service.slug);
 const serviceInlineLinks = getITServiceInlineLinks(service.slug);
+
+// Inline links for the remaining text blocks: hand-picked phrases from this
+// page's own copy, at most 5 links per block (existing links included).
+const pagePhrases = itSupportPageLinks[service.slug] ?? [];
+const usedPagePhrases = new Set<string>();
+const pageLinkCounts = new Map<string, number>();
+const blockBudget = (fragments: Array<string | undefined> = []) => ({ remaining: Math.max(0, 5 - countHtmlLinks(fragments)) });
+const linkBlock = (budget: { remaining: number }) => (html: string) =>
+  linkHtmlWithPhrases(html, { counts: pageLinkCounts, currentPath: Astro.url.pathname, budget, extra: pagePhrases, used: usedPagePhrases });
+const linkPlain = (budget: { remaining: number }) => (text: string) => linkBlock(budget)(escapeTextForHtml(text));
+const linkHero = linkPlain(blockBudget());
+const linkBenefit = linkPlain(blockBudget());
+const linkFeature = linkBlock(blockBudget(service.features));
+const linkScenario = linkBlock(blockBudget((service.scenarios || []).map((item: { description?: string }) => item.description)));
+const linkStandard = linkPlain(blockBudget());
+const linkStep = linkBlock(blockBudget((service.workflowSteps || []).map((item: { description?: string }) => item.description)));
+const linkScope = linkBlock(blockBudget((service.scopeItems || []).map((item: { description?: string }) => item.description)));
 
 const pageTitle = service.metaTitle || `${service.name} | UK IT Support & Solutions | TechSteps`;
 const pageDescription = service.metaDescription || service.shortDescription;
@@ -115,9 +134,7 @@ const faqSchema = {
         </h1>
 
         <!-- Long Description -->
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-3xl">
-          {service.longDescription}
-        </p>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-3xl" set:html={linkHero(service.longDescription)} />
 
         <!-- CTA Action Bar -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
@@ -159,7 +176,7 @@ const faqSchema = {
               {service.benefits.map((benefit) => (
                 <li class="flex items-start gap-3">
                   <span class="w-5 h-5 rounded-full bg-[#07572F] text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
-                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium">{benefit}</span>
+                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium" set:html={linkBenefit(benefit)} />
                 </li>
               ))}
             </ul>
@@ -176,12 +193,7 @@ const faqSchema = {
               {service.features.map((feature) => (
                 <li class="flex items-start gap-3">
                   <span class="w-2 h-2 rounded-full bg-[#07572F] shrink-0 mt-2"></span>
-                  {((service.slug === 'remote-it-support' && feature.includes('<a href="/it-support/software-installation"'))
-                    || (service.slug === 'it-infrastructure-support' && feature.includes('<a href="/it-support/patch-management"'))
-                    || (service.slug === 'laptop-support' && feature.includes('<a href="/it-support/operating-system-support"'))
-                    || (service.slug === 'hardware-installation-services' && feature.includes('<a href="/it-support/router-firewall-support"')))
-                    ? <span class="text-sm sm:text-[15px] text-slate-700 leading-snug" set:html={feature} />
-                    : <span class="text-sm sm:text-[15px] text-slate-700 leading-snug">{feature}</span>}
+                  <span class="text-sm sm:text-[15px] text-slate-700 leading-snug" set:html={linkFeature(feature)} />
                 </li>
               ))}
             </ul>
@@ -198,7 +210,7 @@ const faqSchema = {
             {service.benefits.map((benefit) => (
               <div class="flex items-start gap-3">
                 <span class="w-5 h-5 rounded-full bg-[#07572F] text-white flex items-center justify-center text-xs shrink-0 mt-0.5">✓</span>
-                <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium">{benefit}</span>
+                <span class="text-sm sm:text-[15px] text-slate-700 leading-snug font-medium" set:html={linkBenefit(benefit)} />
               </div>
             ))}
           </div>
@@ -218,6 +230,7 @@ const faqSchema = {
     heading={service.scenariosHeading || `When ${service.name} Makes a Difference`}
     footerLabel={service.scenariosFooterLabel}
     scenarios={service.scenarios}
+    linkify={linkScenario}
   />
 
   <!-- =====================================================
@@ -290,9 +303,7 @@ const faqSchema = {
                 )}
               </div>
               <h3 class="text-base font-bold text-slate-900 mb-2">{item.title}</h3>
-              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                {item.description}
-              </p>
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed" set:html={linkStandard(item.description)} />
             </div>
             {item.badge && (
               <div class="mt-4 pt-3 border-t border-slate-200/60 text-xs font-semibold text-[#07572F]">
@@ -331,7 +342,7 @@ const faqSchema = {
           <div class="p-6 rounded-[18px] bg-white border border-slate-200/80 shadow-xs hover:border-[#07572F]/40 transition-colors">
             <div class="w-10 h-10 rounded-[10px] bg-[#EAF5F1] text-[#07572F] font-bold text-base flex items-center justify-center mb-4">{stepItem.step}</div>
             <h3 class="text-base font-bold text-slate-900 mb-1.5">{stepItem.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed" set:html={stepItem.description} />
+            <p class="text-xs text-slate-600 leading-relaxed" set:html={linkStep(stepItem.description)} />
           </div>
         ))}
       </div>
@@ -349,6 +360,7 @@ const faqSchema = {
       heading={service.scopeHeading || "Know What's Covered Before Work Begins"}
       footerText={service.scopeFooterText}
       scopeItems={service.scopeItems}
+      linkify={linkScope}
     />
   )}
 
@@ -366,6 +378,7 @@ const faqSchema = {
     title={`Frequently Asked Questions About ${service.name}`}
     subtitle={service.faqSubtitle || `Everything you need to know about our ${service.name} SLA guarantees, engineering workflows, and UK-wide service coverage.`}
     faqs={serviceFaqs}
+    extraLinks={itSupportFaqLinks}
     sectionId="faqs"
   />
 

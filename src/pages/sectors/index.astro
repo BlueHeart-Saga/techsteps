@@ -22,7 +22,7 @@ const [sectors, divisions, sectorsPage] = await Promise.all([
   getSectorsPage(),
 ]);
 const serviceLinkCounts = new Map<string, number>();
-const serviceLinkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const serviceLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 
 // Verified core sectors in preferred display order with background photography
 const coreSectors = [
@@ -301,7 +301,7 @@ const lifecycleLinks = { remaining: 5 };
                    leading-relaxed
                    font-sans font-normal"
           >
-            {sectorsPage.hero?.subheading || 'Specialist information, IT lifecycle, destruction and relocation solutions designed around the strict compliance and security requirements of your organisation.'}
+            <LinkedText text={sectorsPage.hero?.subheading || 'Specialist information, IT lifecycle, destruction and relocation solutions designed around the strict compliance and security requirements of your organisation.'} counts={new Map()} extra={[{ text: 'Specialist information', href: '/services/information-management' }, { text: 'IT lifecycle', href: '/it-lifecycle-services-destruction' }, { text: 'relocation solutions', href: '/services/relocation' }]} used={new Set()} budget={{ remaining: 3 }} />
           </p>
 
           <!-- CTA Buttons -->

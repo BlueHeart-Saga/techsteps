@@ -214,7 +214,7 @@ const pillarPhrases = [
             )}
           </h1>
           <p class="text-base sm:text-lg text-slate-600 font-normal italic leading-relaxed max-w-3xl mx-auto">
-            &ldquo;{pageData?.hero?.subtitle || 'At TechSteps, our commitment goes beyond delivering services. We focus on protecting sensitive information, managing technology responsibly, maintaining operational accountability and helping organisations achieve sustainable outcomes.'}&rdquo;
+            &ldquo;<LinkedText text={pageData?.hero?.subtitle || 'At TechSteps, our commitment goes beyond delivering services. We focus on protecting sensitive information, managing technology responsibly, maintaining operational accountability and helping organisations achieve sustainable outcomes.'} counts={new Map()} extra={[{ text: 'protecting sensitive information', href: '/information-security-policy' }, { text: 'managing technology responsibly', href: '/sustainability' }, { text: 'operational accountability', href: '/certifications-accreditations' }]} used={new Set()} budget={{ remaining: 3 }} />&rdquo;
           </p>
         </div>
 

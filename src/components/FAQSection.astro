@@ -10,7 +10,7 @@
  * - Single-open accordion behaviour (first item open by default)
  * - Accessible keyboard interaction (Enter / Space) & ARIA attributes
  */
-import { linkServiceText } from '../lib/serviceTextLinks';
+import { linkServiceText, linkTextWithPhrases, linkHtmlWithPhrases, countHtmlLinks, type PhraseLink } from '../lib/serviceTextLinks';
 
 export interface FAQItem {
   question: string;
@@ -30,6 +30,9 @@ interface Props {
   heading?: string;
   title?: string;
   intro?: string;
+  introLinks?: PhraseLink[];
+  /** Optional hand-picked phrases linked (first occurrence) in the intro and answers. */
+  extraLinks?: PhraseLink[];
   subtitle?: string;
   faqs: FAQItem[];
   sectionId?: string;
@@ -61,7 +64,7 @@ const serviceLinkCounts = new Map<string, number>();
 // At most 5 inline links across this FAQ section.
 const faqLinkBudget = { remaining: 5 };
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, '');
-const digitalMailroomLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const digitalMailroomLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 const digitalMailroomFaqLinks = [
   {
     onlyPath: '/services/digital-mailroom-services',
@@ -647,9 +650,28 @@ function linkFirstPhrase(text: string, phrase: string, href: string, className: 
 const introParts = intro && !hasIntroSlot
   ? (disableLinks || disableAutoLinks)
     ? [{ text: intro }]
-    : linkServiceText(intro, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget)
+    : (Astro.props.introLinks?.length || Astro.props.extraLinks?.length)
+      ? linkTextWithPhrases(intro, { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: faqLinkBudget, extra: Astro.props.introLinks ?? Astro.props.extraLinks, maxPerTarget: 2 })
+      : linkServiceText(intro, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget)
   : [];
+const extraFaqLinks = Astro.props.extraLinks ?? [];
+// Links already written into the answers count towards the section's limit of 5.
+faqLinkBudget.remaining = Math.max(0, faqLinkBudget.remaining - countHtmlLinks(faqs.map((faq) => faq.answer)));
+// So do the fixed per-question links below.
+faqLinkBudget.remaining = Math.max(0, faqLinkBudget.remaining - faqs.filter((faq) => !disableLinks && digitalMailroomFaqLinks.some(
+  (item) => item.onlyPath === normalizedPath && item.question === faq.question && faq.answer.includes(item.phrase),
+)).length);
+const usedFaqPhrases = new Set<string>();
 const linkedFaqs = faqs.map((faq) => {
+  if (extraFaqLinks.length && !disableLinks) {
+    const options = { counts: serviceLinkCounts, currentPath: Astro.url.pathname, budget: faqLinkBudget, extra: extraFaqLinks, used: usedFaqPhrases, maxPerTarget: 2 };
+    return {
+      ...faq,
+      answerParts: faq.answerIsHtml
+        ? [{ text: linkHtmlWithPhrases(faq.answer, options), html: true }]
+        : linkTextWithPhrases(faq.answer, options),
+    } as typeof faq & { answerParts: FAQAnswerPart[] };
+  }
   const digitalMailroomFaqLink = digitalMailroomFaqLinks.find(
     (item) => item.onlyPath === normalizedPath && item.question === faq.question
   );
@@ -779,7 +801,7 @@ const linkedFaqs = faqs.map((faq) => {
     : linkServiceText(faq.answer, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget);
   return { ...faq, answerParts };
 });
-const linkClass = `text-[#0F623A] font-semibold ${linkHoverUnderline ? 'hover:underline hover:underline-offset-4' : 'underline underline-offset-4'} hover:text-[#0c4e2e] transition-colors`;
+const linkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 ---
 
 <section

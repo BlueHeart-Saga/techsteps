@@ -801,7 +801,7 @@ export const pageFaqs: Record<string, PageFaqConfig> = {
     faqs: [
       {
         question: 'What relocation disciplines does TechSteps handle for UK organisations?',
-        answer: 'We manage corporate office moves, specialist data centre and server relocations, laboratory relocations, <a href="/services/heritage-relocations-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">heritage and museum moves</a>, international shipments, and end-to-end project management.',
+        answer: 'We manage corporate office moves, specialist data centre and server relocations, laboratory relocations, <a href="/services/heritage-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">heritage and museum moves</a>, international shipments, and end-to-end project management.',
         answerIsHtml: true,
       },
       {
@@ -814,7 +814,7 @@ export const pageFaqs: Record<string, PageFaqConfig> = {
       },
       {
         question: 'Can you handle hazardous chemicals and sensitive laboratory samples?',
-        answer: 'Yes. Our <a href="/services/laboratory-relocations-storage-services" class="text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors">laboratory relocation team</a> operates ADR-certified vehicles, liquid nitrogen dry shippers, and calibrated temperature-monitored carriers for biological specimens and lab equipment.',
+        answer: 'Yes. Our <a href="/services/laboratory-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">laboratory relocation team</a> operates ADR-certified vehicles, liquid nitrogen dry shippers, and calibrated temperature-monitored carriers for biological specimens and lab equipment.',
         answerIsHtml: true,
       },
       {
