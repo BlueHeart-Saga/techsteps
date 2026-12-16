@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import HeroHeader from '../../components/global/HeroHeader.astro';
 import FAQSection from '../../components/FAQSection.astro';
@@ -33,6 +34,18 @@ const sectorLinks = [
 const faqConfig = getPageFaqs('moving-relocation-services');
 const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : (division?.faqs && division.faqs.length >= 6 ? division.faqs : (faqConfig?.faqs || []));
 const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://techsteps.co.uk').href;
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'proven project management', href: '/services/project-management-services' },
+  { text: 'public sectors', href: '/sectors/central-government' },
+];
+const valueLinks = { remaining: 1 };
+const journeyLinks = { remaining: 1 };
+
 ---
 
 <BaseLayout
@@ -170,7 +183,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
           </h2>
 
           <p class="text-base sm:text-lg text-emerald-100/80 leading-relaxed font-normal">
-            {division?.strategicValue?.description || "Mitigate operational downtime, protect delicate infrastructure assets, and ensure seamless continuity."}
+            <LinkedText text={division?.strategicValue?.description || "Mitigate operational downtime, protect delicate infrastructure assets, and ensure seamless continuity."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={valueLinks} />
           </p>
         </div>
 
@@ -188,7 +201,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
               Zero Unplanned Downtime
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Rigorous pre-move staging and weekend execution ensure your business is fully operational Monday morning.
+              Rigorous pre-move staging and <a href="/services/business-relocations-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">weekend execution</a> ensure your business is fully operational Monday morning.
             </p>
           </div>
 
@@ -203,7 +216,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
               Specialist Transit Protection
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Custom flight cases, anti-static wrapping, and air-ride fleet minimize shock, vibration, and thermal shifts.
+              <a href="/services/it-relocations-specialist-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Custom flight cases</a>, anti-static wrapping, and <a href="/services/laboratory-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">air-ride fleet</a> minimize shock, vibration, and thermal shifts.
             </p>
           </div>
 
@@ -256,7 +269,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
             {division?.customerJourney?.heading || "Our Relocation & Migration Process"}
           </h2>
           <p class="mt-3 text-lg sm:text-xl text-black font-normal">
-            {division?.customerJourney?.description || "A methodical 4-stage logistics protocol engineered to ensure flawless continuity and immediate operational sign-off."}
+            <LinkedText text={division?.customerJourney?.description || "A methodical 4-stage logistics protocol engineered to ensure flawless continuity and immediate operational sign-off."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={journeyLinks} />
           </p>
         </div>
 
@@ -278,7 +291,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
                 Audit & Strategy
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Comprehensive site survey, rack mapping, power/cooling analysis, and contingency planning.
+                <a href="/services/project-management-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Comprehensive site survey</a>, <a href="/services/it-relocations-specialist-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">rack mapping</a>, power/cooling analysis, and contingency planning.
               </p>
             </div>
 
@@ -293,7 +306,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
                 De-rack & Protect
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Port-by-port cable labelling, anti-static packaging, and custom padded flight cases.
+                Port-by-port cable labelling, <a href="/services/laboratory-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">anti-static packaging</a>, and custom padded flight cases.
               </p>
             </div>
 
@@ -308,7 +321,7 @@ const canonicalUrl = new URL('/services/relocation', Astro.site || 'https://tech
                 Dedicated Transit
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Direct GPS-monitored vehicle transport with hydraulic tail-lifts and air-ride suspension.
+                Direct <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">GPS-monitored vehicle transport</a> with hydraulic tail-lifts and air-ride suspension.
               </p>
             </div>
 

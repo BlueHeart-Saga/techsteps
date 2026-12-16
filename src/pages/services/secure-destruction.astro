@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import PageHero from '../../components/hero/PageHero.astro';
 import FAQSection from '../../components/FAQSection.astro';
@@ -32,6 +33,26 @@ const sectorLinks = [
 
 const faqConfig = getPageFaqs('secure-shredding-document-integrity');
 const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : (division?.faqs && division.faqs.length >= 6 ? division.faqs : (faqConfig?.faqs || []));
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'irreversible destruction', href: '/services/off-site-shredding-services' },
+  { text: 'regulatory fines', href: '/information-security-policy' },
+  { text: 'discarded hard drives', href: '/services/ultra-secure-hard-drive-destruction-services' },
+  { text: 'high-volume archival clearances', href: '/services/document-storage-services' },
+  { text: 'bulk archive clearances', href: '/services/document-storage-services' },
+  { text: 'on-site mobile shredding', href: '/services/on-site-shredding-services' },
+  { text: 'mobile cross-cut shredding', href: '/services/on-site-shredding-services' },
+  { text: 'severe regulatory penalties', href: '/information-security-policy' },
+
+];
+const introLinks = { remaining: 5 };
+const valueLinks = { remaining: 1 };
+const journeyLinks = { remaining: 1 };
+
 ---
 
 <BaseLayout
@@ -155,7 +176,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
 
           <div class="space-y-4 text-lg sm:text-xl text-black leading-relaxed font-sans font-normal">
             {(division?.aboutParagraphs && division.aboutParagraphs.length > 0) ? (
-              division.aboutParagraphs.map(p => <p>{p}</p>)
+              division.aboutParagraphs.map(p => <p><LinkedText text={p} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={introLinks} /></p>)
             ) : (
               <>
                 <p>
@@ -216,7 +237,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
           </h2>
 
           <p class="text-base sm:text-lg text-emerald-100/80 leading-relaxed font-normal">
-            {division?.strategicValue?.description || "Guard against data breaches, corporate espionage, and regulatory penalties while driving circular recycling."}
+            <LinkedText text={division?.strategicValue?.description || "Guard against data breaches, corporate espionage, and regulatory penalties while driving circular recycling."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={valueLinks} />
           </p>
         </div>
 
@@ -233,7 +254,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Ensure UK GDPR Compliance
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Comply strictly with Data Protection Act 2018 standards, eliminating privacy breach liabilities.
+              Comply strictly with <a href="/privacy-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Data Protection Act 2018 standards</a>, eliminating privacy breach liabilities.
             </p>
           </div>
 
@@ -250,7 +271,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Irreversible Shredding
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              High-torque cross-cut shredders reduce papers, tapes, and hard drives to unrecoverable particles.
+              <a href="/services/on-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">High-torque cross-cut shredders</a> reduce papers, tapes, and hard drives to unrecoverable particles.
             </p>
           </div>
 
@@ -265,7 +286,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               100% Recycled Paper Stream
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              100% of shredded confidential paper is baled and recycled into secondary paper products in UK mills.
+              100% of shredded confidential paper is baled and <a href="/services/simpler-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">recycled into secondary paper products</a> in UK mills.
             </p>
           </div>
 
@@ -280,7 +301,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Auditable Certificates
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Tamper-evident locked consoles and formal Certificates of Destruction provide foolproof audit proof.
+              <a href="/services/off-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Tamper-evident locked consoles</a> and formal Certificates of Destruction provide foolproof audit proof.
             </p>
           </div>
         </div>
@@ -302,7 +323,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
             {division?.customerJourney?.heading || "Our Secure Destruction Process"}
           </h2>
           <p class="mt-3 text-lg sm:text-xl text-black font-normal">
-            {division?.customerJourney?.description || "A secure, verifiable 4-step destruction framework engineered to maintain confidentiality from collection to final recycling."}
+            <LinkedText text={division?.customerJourney?.description || "A secure, verifiable 4-step destruction framework engineered to maintain confidentiality from collection to final recycling."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={journeyLinks} />
           </p>
         </div>
 
@@ -324,7 +345,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Contain & Deposit
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Place confidential documents or digital media into tamper-proof locked office consoles or sacks.
+                Place confidential documents or digital media into <a href="/services/off-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">tamper-proof locked office consoles</a> or sacks.
               </p>
             </div>
 
@@ -339,7 +360,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Vetted Collection
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                BS 7858 security-cleared personnel collect and transfer materials under verified custody.
+                <a href="/certifications-accreditations" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">BS 7858 security-cleared personnel</a> collect and transfer materials under verified custody.
               </p>
             </div>
 
@@ -354,7 +375,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Certified Shredding
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Mobile on-site shredder or secure facility cross-cuts material to BS EN 15713 standards.
+                <a href="/services/on-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Mobile on-site shredder</a> or secure facility cross-cuts material to BS EN 15713 standards.
               </p>
             </div>
 
@@ -369,7 +390,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Certify & Recycle
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Receive serialized Certificate of Destruction while shredded paper and metals are 100% recycled.
+                Receive <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">serialized Certificate of Destruction</a> while shredded paper and metals are <a href="/services/simpler-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">100% recycled</a>.
               </p>
             </div>
           </div>

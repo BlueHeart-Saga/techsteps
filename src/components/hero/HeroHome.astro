@@ -1,11 +1,21 @@
 ---
 import Container from '../layout/Container.astro';
+import LinkedText from '../ui/LinkedText.astro';
 import HeroHeader from '../global/HeroHeader.astro';
 import SectionBackground from '../SectionBackground.astro';
 import { getHomePage } from '../../lib/sanity/client';
 
 const homePage = await getHomePage();
 const hero = homePage?.hero;
+
+// Inline internal links in the hero copy (wording unchanged).
+const heroLinkCounts = new Map<string, number>();
+const heroLinkPhrases = [
+  { text: 'reuse and recycle', href: '/services/remarketing-recycling-services' },
+  { text: 'retired IT assets', href: '/services/it-asset-disposition-services' },
+  { text: 'reducing waste', href: '/sustainability' },
+];
+
 ---
 
 <!-- =========================
@@ -58,7 +68,7 @@ const hero = homePage?.hero;
 
           <!-- Description -->
           <p class="mt-3.5 sm:mt-4 lg:mt-4 xl:mt-5 text-base sm:text-lg lg:text-[16px] xl:text-[18px] text-slate-700 max-w-lg leading-relaxed font-sans font-normal">
-            {hero?.description || 'Techsteps securely reuse and recycle retired IT assets, reducing waste while recovering maximum value responsibly.'}
+            <LinkedText text={hero?.description || 'Techsteps securely reuse and recycle retired IT assets, reducing waste while recovering maximum value responsibly.'} counts={heroLinkCounts} extra={heroLinkPhrases} budget={{ remaining: 3 }} />
           </p>
 
           <!-- CTA Buttons -->

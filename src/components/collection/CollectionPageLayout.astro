@@ -6,6 +6,8 @@ import CTA from '../../components/global/cta.astro';
 import type { CollectionServiceData } from '../../data/collectionServices';
 import { collectionServices } from '../../data/collectionServices';
 import FAQSection from '../FAQSection.astro';
+import LinkedText from '../ui/LinkedText.astro';
+import { collectionInlineLinks } from '../../data/collectionInlineLinks';
 import { getPageFaqs } from '../../data/pageFaqs';
 
 interface Props {
@@ -15,6 +17,20 @@ interface Props {
 const { data } = Astro.props;
 
 const canonicalUrl = `https://techsteps.co.uk${data.route}`;
+
+// Inline internal links in existing copy (hand-picked phrases first, then the
+// general service dictionary). Budgets keep each section within 3-5 links,
+// allowing for the hand-placed links further down (up to 2 in the process
+// section, 1 elsewhere).
+const inlineLinkCounts = new Map<string, number>();
+const inlineLinkPhrases = collectionInlineLinks[data.slug] ?? [];
+const usedInlinePhrases = new Set<string>();
+const heroLinks = { remaining: 3 };
+const equipmentLinks = { remaining: 4 };
+const processLinks = { remaining: 3 };
+const securityLinks = { remaining: 4 };
+const circularLinks = { remaining: 4 };
+const relatedLinks = { remaining: 3 };
 const contextualLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 function linkFirstPhrase(text: string, phrase: string, href: string) {
@@ -144,7 +160,7 @@ const relatedServices = data.relatedSlugs
               <>
                 We arrange a suitable collection time, gather <a href="/laptop-collection-services" class="font-bold text-[#0F623A] hover:underline hover:text-[#0c4e2e] transition-colors">laptops</a> and desktop computers from your premises, and make sure each item is handled and accounted for.
               </>
-            ) : data.valueProposition}
+            ) : <LinkedText text={data.valueProposition} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={heroLinks} />}
           </p>
 
           <!-- Primary & Secondary CTAs -->
@@ -224,7 +240,7 @@ const relatedServices = data.relatedSlugs
           {data.equipmentTypesHeading}
         </h2>
         <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-3">
-          {data.equipmentTypesIntro}
+          <LinkedText text={data.equipmentTypesIntro} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={equipmentLinks} />
         </p>
       </div>
 
@@ -245,7 +261,7 @@ const relatedServices = data.relatedSlugs
               </div>
               
               <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                {category.description}
+                <LinkedText text={category.description} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={equipmentLinks} />
               </p>
 
               <ul class="space-y-2.5 pt-2 border-t border-slate-100">
@@ -304,7 +320,7 @@ const relatedServices = data.relatedSlugs
           {data.processHeading || 'How the Collection Process Works'}
         </h2>
         <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-3">
-          {data.processIntro}
+          <LinkedText text={data.processIntro} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={processLinks} />
         </p>
       </div>
 
@@ -344,7 +360,7 @@ const relatedServices = data.relatedSlugs
                             ? linkFirstPhrase(step.description, 'track their retired printers', '/services/it-asset-tracking-services').map((part) => part.href
                               ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
                               : part.text)
-                      : step.description}
+                      : <LinkedText text={step.description} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={processLinks} />}
               </p>
             </div>
           </div>
@@ -367,7 +383,7 @@ const relatedServices = data.relatedSlugs
           {data.securityHeading}
         </h2>
         <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-3">
-          {data.securityIntro}
+          <LinkedText text={data.securityIntro} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={securityLinks} />
         </p>
       </div>
 
@@ -422,7 +438,7 @@ const relatedServices = data.relatedSlugs
                                 ? linkFirstPhrase(point.description, 'physically destroyed', '/services/ultra-secure-hard-drive-destruction-services').map((part) => part.href
                                   ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
                                   : part.text)
-                        : point.description}
+                        : <LinkedText text={point.description} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={securityLinks} />}
             </p>
           </div>
         ))}
@@ -444,7 +460,7 @@ const relatedServices = data.relatedSlugs
           {data.circularHeading}
         </h2>
         <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-3">
-          {data.circularIntro}
+          <LinkedText text={data.circularIntro} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={circularLinks} />
         </p>
       </div>
 
@@ -502,7 +518,7 @@ const relatedServices = data.relatedSlugs
                                     ? linkFirstPhrase(opt.description, 'appropriate recycling processes', '/sustainability').map((part) => part.href
                                       ? <a href={part.href} class={contextualLinkClass}>{part.text}</a>
                                       : part.text)
-                      : opt.description}
+                      : <LinkedText text={opt.description} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={circularLinks} />}
               </p>
             </div>
           </div>
@@ -526,7 +542,7 @@ const relatedServices = data.relatedSlugs
             {data.relatedServicesHeading}
           </h2>
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-2">
-            {data.relatedServicesIntro}
+            <LinkedText text={data.relatedServicesIntro} counts={inlineLinkCounts} extra={inlineLinkPhrases} used={usedInlinePhrases} budget={relatedLinks} />
           </p>
         </div>
 

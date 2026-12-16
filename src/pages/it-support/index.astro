@@ -4,6 +4,7 @@
  * Complete UK Enterprise IT Support & Managed Services Directory
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import CTA from '../../components/global/cta.astro';
@@ -62,6 +63,16 @@ const stats = [
   { value: "4 Hours", label: "Nationwide Onsite SLA", desc: "Field engineers on-site across the UK" },
   { value: "ISO 27001", label: "Security & Compliance", desc: "Certified UK information security" },
 ];
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'on-site technical resolution', href: '/it-support/onsite-it-support' },
+];
+const categoryLinks = { remaining: 1 };
+
 ---
 
 <BaseLayout
@@ -88,7 +99,7 @@ const stats = [
 
         <!-- Subtitle -->
         <p class="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-8 font-normal">
-          Eliminate workplace downtime with certified UK engineers. From 15-minute remote helpdesk diagnostics to nationwide on-site hardware support and cloud optimization.
+          Eliminate workplace downtime with certified UK engineers. From 15-minute <a href="/it-support/remote-it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">remote helpdesk diagnostics</a> to nationwide <a href="/it-support/onsite-it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">on-site hardware support</a> and <a href="/it-support/microsoft-365-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">cloud optimization</a>.
         </p>
 
         <!-- CTA Buttons -->
@@ -136,7 +147,7 @@ const stats = [
           Complete IT Support Service Directory
         </h2>
         <p class="text-base text-slate-600 leading-relaxed">
-          Six specialised technical pillars covering all aspects of enterprise workplace technology, hardware maintenance, network infrastructure, and 24/7 managed operations.
+          Six specialised technical pillars covering all aspects of <a href="/it-support/office-it-setup" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">enterprise workplace technology</a>, <a href="/it-support/hardware-repair-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">hardware maintenance</a>, <a href="/it-support/it-infrastructure-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">network infrastructure</a>, and <a href="/it-support/it-monitoring" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">24/7 managed operations</a>.
         </p>
       </div>
 
@@ -183,7 +194,7 @@ const stats = [
                     <span class="text-xs font-bold text-slate-400">0{catIndex + 1}</span>
                     <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">{category.name}</h3>
                   </div>
-                  <p class="text-sm text-slate-500 mt-0.5">{category.description}</p>
+                  <p class="text-sm text-slate-500 mt-0.5"><LinkedText text={category.description} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={categoryLinks} /></p>
                 </div>
               </div>
 
@@ -249,7 +260,7 @@ const stats = [
             Why UK Businesses Rely on TechSteps for IT Support
           </h2>
           <p class="text-sm text-slate-300">
-            Predictable response times, dedicated account management, and accredited UK security standards with zero long-term tie-ins.
+            Predictable response times, dedicated account management, and <a href="/certifications-accreditations" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">accredited UK security standards</a> with zero long-term tie-ins.
           </p>
         </div>
 
@@ -257,19 +268,19 @@ const stats = [
           <div class="p-5 rounded-[16px] bg-white/5 border border-white/10">
             <div class="text-3xl font-extrabold text-[#2DD4BF] mb-1">15 Mins</div>
             <div class="text-sm font-semibold text-white">Guaranteed Response</div>
-            <p class="text-xs text-slate-300 mt-1">Direct contact with a certified engineer, not an unassisted triage queue.</p>
+            <p class="text-xs text-slate-300 mt-1">Direct contact with a <a href="/it-support/remote-it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">certified engineer</a>, not an unassisted triage queue.</p>
           </div>
 
           <div class="p-5 rounded-[16px] bg-white/5 border border-white/10">
             <div class="text-3xl font-extrabold text-[#2DD4BF] mb-1">UK Wide</div>
             <div class="text-sm font-semibold text-white">Field Engineers</div>
-            <p class="text-xs text-slate-300 mt-1">Satellite-tracked mobile engineering units dispatched for physical repairs.</p>
+            <p class="text-xs text-slate-300 mt-1">Satellite-tracked mobile engineering units dispatched for <a href="/it-support/hardware-repair-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical repairs</a>.</p>
           </div>
 
           <div class="p-5 rounded-[16px] bg-white/5 border border-white/10">
             <div class="text-3xl font-extrabold text-[#2DD4BF] mb-1">100%</div>
             <div class="text-sm font-semibold text-white">Certified Team</div>
-            <p class="text-xs text-slate-300 mt-1">CompTIA, Microsoft 365, Cisco CCNA, and Cyber Essentials certified professionals.</p>
+            <p class="text-xs text-slate-300 mt-1">CompTIA, <a href="/it-support/microsoft-365-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Microsoft 365</a>, <a href="/it-support/lan-wan-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Cisco CCNA</a>, and Cyber Essentials certified professionals.</p>
           </div>
         </div>
       </div>

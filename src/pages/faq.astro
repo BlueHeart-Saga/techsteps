@@ -47,6 +47,12 @@ const categories: FAQCategory[] = rawCategories.map((c) => ({
 
 const rawItems = (faqPage.items || []) as FAQItem[];
 const serviceLinkCounts = new Map<string, number>();
+// At most 5 inline links per FAQ category section.
+const categoryLinkBudgets = new Map<string, { remaining: number }>();
+const budgetFor = (id: string) => {
+  if (!categoryLinkBudgets.has(id)) categoryLinkBudgets.set(id, { remaining: 5 });
+  return categoryLinkBudgets.get(id)!;
+};
 const serviceLinkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 const faqsByCategory: Record<string, { title: string; icon: string; items: FAQItem[] }> = {};
@@ -214,7 +220,7 @@ const faqPageSchema = {
                     <!-- Directly Visible Answer (NO HOVER TO REVEAL) -->
                     <div class="pt-3.5 border-t border-slate-100 text-black text-base sm:text-lg leading-relaxed">
                       <p>
-                        {linkServiceText(item.answer, serviceLinkCounts, Astro.url.pathname).map((part) => part.href
+                        {linkServiceText(item.answer, serviceLinkCounts, Astro.url.pathname, 2, budgetFor(catId)).map((part) => part.href
                           ? <a href={part.href} class={serviceLinkClass}>{part.text}</a>
                           : part.text)}
                       </p>

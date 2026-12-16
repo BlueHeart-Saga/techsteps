@@ -5,6 +5,7 @@ import HeroHeader from '../../components/global/HeroHeader.astro';
 import SectorGrid from '../../components/sectors/SectorGrid.astro';
 import CTA from '../../components/global/cta.astro';
 import FAQSection from '../../components/FAQSection.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import { getPageFaqs } from '../../data/pageFaqs';
 import { getDivisions, getServices, getServicesPage, getSectors } from '../../lib/sanity/client';
 
@@ -109,6 +110,23 @@ const businessBenefits = [
   },
 ];
 
+
+// Inline internal links in existing card copy (wording unchanged).
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const servicesIndexPhrases = [
+  { text: 'hardware or archive inventories', href: '/services/it-asset-tracking-services' },
+  { text: 'digitisation schedules', href: '/services/document-scanning-services' },
+  { text: 'live chain-of-custody tracking', href: '/services/secure-collection-services' },
+  { text: 'sanitisation certificates', href: '/services/secure-it-disposal-services' },
+  { text: 'accredited personnel', href: '/certifications-accreditations' },
+  { text: 'zero-landfill disposal methods', href: '/environmental-policy' },
+  { text: 'dedicated account management', href: '/contact' },
+];
+// The intro paragraphs above these cards already carry 1-2 links.
+const processCardLinks = { remaining: 4 };
+const valueCardLinks = { remaining: 3 };
+
 ---
 
 <BaseLayout
@@ -136,7 +154,7 @@ const businessBenefits = [
           </h1>
 
           <p class="text-lg sm:text-xl text-black leading-relaxed font-normal">
-            Explore practical, secure, and responsible solutions for managing institutional information, technology assets, and mission-critical business operations throughout their lifecycle.
+            Explore practical, secure, and responsible solutions for <a href="/services/information-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">managing institutional information</a>, <a href="/services/it-lifecycle" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">technology assets</a>, and <a href="/services/moving-relocation-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">mission-critical business operations</a> throughout their lifecycle.
           </p>
 
           <div class="pt-1">
@@ -181,7 +199,7 @@ const businessBenefits = [
           The Right Expertise, All in One Place
         </h2>
         <p class="text-lg sm:text-xl text-black leading-relaxed font-normal mt-3">
-          From physical documents to end-of-life technology, our services help businesses manage essential assets with greater control, security, and efficiency.
+          From <a href="/services/document-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical documents</a> to <a href="/services/it-asset-disposition-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">end-of-life technology</a>, our services help businesses manage essential assets with greater control, security, and efficiency.
         </p>
       </div>
 
@@ -232,7 +250,7 @@ const businessBenefits = [
             </h2>
 
             <p class="text-lg sm:text-xl text-black leading-relaxed font-normal">
-              Keep business information organised, accessible and protected through high-security document warehousing, scanning, digital mailroom automation, and enterprise document management systems.
+              Keep business information organised, accessible and protected through <a href="/services/document-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">high-security document warehousing</a>, <a href="/services/document-scanning-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">scanning</a>, <a href="/services/digital-mailroom-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">digital mailroom automation</a>, and <a href="/services/document-management-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">enterprise document management systems</a>.
             </p>
 
             <!-- Pill Rows with Check Icons -->
@@ -310,7 +328,7 @@ const businessBenefits = [
             </h2>
 
             <p class="text-lg sm:text-xl text-black leading-relaxed font-normal">
-              From collecting retired IT equipment to secure data sanitization, asset remarketing, and compliant e-waste recovery, help your organisation extract value while meeting ESG commitments.
+              From <a href="/services/collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">collecting retired IT equipment</a> to <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">secure data sanitization</a>, <a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">asset remarketing</a>, and <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">compliant e-waste recovery</a>, help your organisation extract value while meeting <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">ESG commitments</a>.
             </p>
 
             <div class="pt-3 flex flex-wrap items-center gap-3">
@@ -347,7 +365,7 @@ const businessBenefits = [
               Specialist IT Equipment Collection
             </h2>
             <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-normal mt-2">
-              Protect your chain of custody with dedicated collection protocols engineered for specific hardware form factors.
+              Protect your <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">chain of custody</a> with <a href="/request-a-collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">dedicated collection protocols</a> engineered for <a href="/collection/all-equipement" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">specific hardware form factors</a>.
             </p>
           </div>
 
@@ -417,7 +435,7 @@ const businessBenefits = [
             </h2>
 
             <p class="text-lg sm:text-xl text-black leading-relaxed font-normal">
-              Protect sensitive business records and hard drives through controlled, on-site or off-site destruction procedures compliant with British and European standards.
+              Protect <a href="/secure-shredding-document-integrity" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">sensitive business records</a> and <a href="/services/ultra-secure-hard-drive-destruction-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">hard drives</a> through controlled, <a href="/services/on-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">on-site</a> or <a href="/services/off-site-shredding-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">off-site destruction</a> procedures compliant with British and European standards.
             </p>
 
             <div class="space-y-3 pt-1">
@@ -494,7 +512,7 @@ const businessBenefits = [
             </h2>
 
             <p class="text-lg sm:text-xl text-black leading-relaxed font-normal">
-              Support corporate relocations with structured logistics planning and coordinated handling of archives, server racks, desktop fleets, and delicate equipment.
+              Support <a href="/services/business-relocations-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">corporate relocations</a> with structured logistics planning and coordinated handling of <a href="/services/heritage-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">archives</a>, <a href="/services/it-relocations-specialist-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">server racks</a>, desktop fleets, and <a href="/services/laboratory-relocations-storage-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">delicate equipment</a>.
             </p>
 
             <div class="space-y-3 pt-1">
@@ -545,7 +563,7 @@ const businessBenefits = [
           More Than Individual Services. A Connected Approach.
         </h2>
         <p class="text-lg sm:text-xl text-black leading-relaxed font-normal mt-3">
-          Every organisation maintains different regulatory parameters. TechSteps helps align the appropriate sequence of disciplines so no asset falls outside auditable governance.
+          Every organisation maintains different regulatory parameters. TechSteps helps align the appropriate sequence of disciplines so no asset falls outside <a href="/certifications-accreditations" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">auditable governance</a>.
         </p>
       </div>
 
@@ -560,7 +578,7 @@ const businessBenefits = [
               {item.title}
             </h3>
             <p class="text-base sm:text-lg text-black leading-relaxed font-normal">
-              {item.text}
+              <LinkedText text={item.text} counts={inlineLinkCounts} extra={servicesIndexPhrases} used={usedInlinePhrases} budget={processCardLinks} />
             </p>
           </div>
         ))}
@@ -579,7 +597,7 @@ const businessBenefits = [
           Built Around What Matters to Your Business
         </h2>
         <p class="text-lg sm:text-xl text-black leading-relaxed font-normal mt-3">
-          Our operational framework is engineered around core principles of data protection, regulatory compliance, environmental sustainability, and dedicated partnership.
+          Our operational framework is engineered around core principles of <a href="/information-security-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">data protection</a>, regulatory compliance, <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">environmental sustainability</a>, and dedicated partnership.
         </p>
       </div>
 
@@ -620,7 +638,7 @@ const businessBenefits = [
                 {benefit.title}
               </h3>
               <p class="text-base sm:text-lg text-black leading-relaxed font-normal">
-                {benefit.text}
+                <LinkedText text={benefit.text} counts={inlineLinkCounts} extra={servicesIndexPhrases} used={usedInlinePhrases} budget={valueCardLinks} />
               </p>
             </div>
           </div>
@@ -641,7 +659,7 @@ const businessBenefits = [
         </h2>
 
         <p class="text-lg sm:text-xl text-black leading-relaxed font-normal max-w-4xl mx-auto">
-          Tailored lifecycle and information management solutions designed for the regulatory, security, and operational demands of distinct industries.
+          Tailored lifecycle and <a href="/services/information-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">information management solutions</a> designed for the regulatory, security, and operational demands of <a href="/sectors" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">distinct industries</a>.
         </p>
       </div>
 

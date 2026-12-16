@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Container from '../components/layout/Container.astro';
 import HeroHeader from '../components/global/HeroHeader.astro';
 import CommonCTA from '../components/global/CommonCTA.astro';
+import LinkedText from '../components/ui/LinkedText.astro';
 import { getSustainabilityPage } from '../lib/sanity/client';
 
 const pageData = await getSustainabilityPage();
@@ -76,6 +77,27 @@ const serviceCards = [
     url: '/services/it-relocations-specialist-services',
   },
 ];
+
+// Inline internal links in existing card copy (wording unchanged).
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const sustainabilityPhrases = [
+  // Approach cards (CMS)
+  { text: 'Secure GPS-tracked transport', href: '/services/secure-collection-services' },
+  { text: 'serial number scanning', href: '/services/it-asset-tracking-services' },
+  { text: 'NIST 800-88 compliant data wiping', href: '/services/secure-it-disposal-services' },
+  { text: 'physical degaussing', href: '/services/ultra-secure-hard-drive-destruction-services' },
+  { text: 'remarketing high-value IT equipment', href: '/services/remarketing-recycling-services' },
+  { text: 'WEEE-compliant shredding', href: '/environmental-policy' },
+  // Process steps
+  { text: 'Securely collect technology', href: '/services/secure-collection-services' },
+  { text: 'Remove or destroy data', href: '/services/secure-it-disposal-services' },
+  { text: 'continued use or remarketing', href: '/services/remarketing-recycling-services' },
+  { text: 'asset and lifecycle documentation', href: '/services/it-asset-tracking-services' },
+];
+const approachLinks = { remaining: 5 };
+const stepLinks = { remaining: 4 };
+
 ---
 
 <BaseLayout
@@ -274,7 +296,7 @@ const serviceCards = [
                       )}
                     </div>
                     <p class="text-sm sm:text-base text-slate-700 font-semibold leading-relaxed">
-                      {s.desc}
+                      <LinkedText text={s.desc} counts={inlineLinkCounts} extra={sustainabilityPhrases} used={usedInlinePhrases} budget={approachLinks} />
                     </p>
                   </div>
                 </div>
@@ -312,7 +334,7 @@ const serviceCards = [
                 </h3>
               </div>
               <p class="text-base text-slate-700 leading-relaxed font-semibold min-h-[3lh] min-h-[4.5rem]">
-                {s.desc}
+                <LinkedText text={s.desc} counts={inlineLinkCounts} extra={sustainabilityPhrases} used={usedInlinePhrases} budget={stepLinks} />
               </p>
             </div>
           ))}
@@ -773,7 +795,7 @@ const serviceCards = [
               Better Decisions. Better Outcomes.
             </h2>
             <p class="text-lg sm:text-xl text-slate-800 leading-relaxed font-medium">
-              Sustainability isn't a single step in the technology lifecycle. It's a consideration at every stage — from collection and data security to reuse, recovery and responsible recycling.
+              Sustainability isn't a single step in the technology lifecycle. It's a consideration at every stage — from collection and <a href="/information-security-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">data security</a> to reuse, recovery and <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">responsible recycling</a>.
             </p>
           </div>
 

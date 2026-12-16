@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkedText from '../components/ui/LinkedText.astro';
 import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
 import CTA from '../components/global/cta.astro';
@@ -150,6 +151,27 @@ const fallbackImages = [
   '/images/services/3.jpg',
   '/images/services/4.jpg',
 ];
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'wiped or destroyed', href: '/services/secure-it-disposal-services' },
+  { text: 'physical shredding', href: '/services/ultra-secure-hard-drive-destruction-services' },
+  { text: 'documented chain of custody', href: '/services/secure-collection-services' },
+  { text: 'tested, refurbished and resold', href: '/services/remarketing-recycling-services' },
+  { text: 'cost of IT refresh cycles', href: '/it-support/it-equipment-procurement' },
+  { text: 'certified processing', href: '/environmental-policy' },
+  { text: 'zero-to-landfill commitment', href: '/environmental-policy' },
+  { text: 'Scope 3 greenhouse gas emissions', href: '/sustainability' },
+  { text: 'BS 7858 protocols', href: '/certifications-accreditations' },
+  { text: 'robust cybersecurity frameworks', href: '/information-security-policy' },
+  { text: 'UK GDPR standards', href: '/privacy-policy' },
+];
+const pillarLinks = { remaining: 5 };
+const esgLinks = { remaining: 5 };
+
 ---
 
 <BaseLayout
@@ -418,10 +440,10 @@ const fallbackImages = [
                 <div class={`w-12 h-0.5 ${isFeatured ? 'bg-emerald-400' : 'bg-[#0F623A]'}`}></div>
 
                 <p class={`text-sm font-bold leading-snug ${isFeatured ? 'text-emerald-50' : 'text-slate-800'}`}>
-                  {pillar.desc}
+                  <LinkedText text={pillar.desc} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={pillarLinks} />
                 </p>
                 <p class={`text-sm sm:text-base leading-relaxed font-normal ${isFeatured ? 'text-emerald-100/75' : 'text-black'}`}>
-                  {pillar.detail}
+                  <LinkedText text={pillar.detail} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={pillarLinks} />
                 </p>
               </div>
             </div>
@@ -443,7 +465,7 @@ const fallbackImages = [
           Recycle Smart,<br class="hidden sm:block" /> Protect Everything
         </h2>
         <p class="text-lg sm:text-xl text-black leading-relaxed font-normal max-w-2xl">
-          Our IT recycling services combine secure data erasure, equipment refurbishment and eco-friendly disposal, giving businesses a simple and reliable way to manage end-of-life technology.
+          Our IT recycling services combine <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">secure data erasure</a>, <a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">equipment refurbishment</a> and <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">eco-friendly disposal</a>, giving businesses a simple and reliable way to manage end-of-life technology.
         </p>
       </div>
 
@@ -640,7 +662,7 @@ const fallbackImages = [
                     </span>
                   </div>
                   <p class="text-base sm:text-lg text-black leading-relaxed font-normal max-w-2xl">
-                    {item.desc}
+                    <LinkedText text={item.desc} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={esgLinks} />
                   </p>
                 </div>
               </div>
@@ -689,7 +711,7 @@ const fallbackImages = [
         </h2>
 
         <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl mx-auto">
-          Techsteps plc maintains rigorous oversight of cyber risk, chain-of-custody security, health &amp; safety compliance, and environmental stewardship. For investor relations queries, financial disclosures, or governance mandates, please contact our corporate affairs team.
+          Techsteps plc maintains rigorous oversight of <a href="/information-security-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">cyber risk</a>, <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">chain-of-custody security</a>, health &amp; safety compliance, and <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">environmental stewardship</a>. For investor relations queries, financial disclosures, or governance mandates, please contact our corporate affairs team.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 text-xs text-left">

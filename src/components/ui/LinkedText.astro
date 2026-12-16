@@ -1,0 +1,39 @@
+---
+/**
+ * Renders existing copy with phrases turned into internal links. The wording
+ * is never changed.
+ *
+ * 1. `extra`: hand-picked phrases for this page (case-sensitive, whole
+ *    words). Each is linked once per page, at its first occurrence; pass the
+ *    same `used` set to every LinkedText on the page.
+ * 2. The general service-phrase dictionary (src/lib/serviceTextLinks.ts)
+ *    then links any remaining known service names.
+ *
+ * `counts` (one map per page) limits repeats of a dictionary target;
+ * `budget` (one object per section) caps the total links in a section.
+ */
+import { linkTextWithPhrases, type PhraseLink } from '../../lib/serviceTextLinks';
+
+interface Props {
+  text?: string | null;
+  counts: Map<string, number>;
+  budget?: { remaining: number };
+  extra?: PhraseLink[];
+  used?: Set<string>;
+  maxPerTarget?: number;
+  /** 'light' for white/pale backgrounds, 'dark' for brand-green backgrounds. */
+  tone?: 'light' | 'dark';
+}
+
+const { text, counts, budget, extra, used, maxPerTarget = 1, tone = 'light' } = Astro.props;
+const parts = text
+  ? linkTextWithPhrases(text, { counts, currentPath: Astro.url.pathname, budget, extra, used, maxPerTarget })
+  : [];
+
+const linkClass =
+  tone === 'dark'
+    ? 'font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors'
+    : 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
+---
+
+{parts.map((part) => (part.href ? <a href={part.href} class={linkClass}>{part.text}</a> : part.text))}

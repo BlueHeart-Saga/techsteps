@@ -4,6 +4,8 @@ import Container from '../../components/layout/Container.astro';
 import HeroSector from '../../components/hero/HeroSector.astro';
 import CTA from '../../components/global/cta.astro';
 import FAQSection from '../../components/FAQSection.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
+import { sectorInlineLinks } from '../../data/sectorInlineLinks';
 import { getPageFaqs } from '../../data/pageFaqs';
 import { getSectors, getServices, getCaseStudies, getSiteSettings } from '../../lib/sanity/client';
 import { generateSectorSchema, generateBreadcrumbSchema } from '../../lib/seo/jsonld';
@@ -178,6 +180,21 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
 
   return false;
 });
+
+// Inline internal links in existing copy (wording unchanged): hand-picked
+// sector phrases first, then the general service dictionary. One budget per
+// section keeps each within 3-5 links.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const darkInlineLinkClass = 'font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors';
+const linkBudgets = {
+  organisations: { remaining: 5 },
+  challenges: { remaining: 5 },
+  helps: { remaining: 4 },
+  // The security section already carries 4 hand-placed links below.
+  security: { remaining: 1 },
+};
+
 ---
 
 <BaseLayout
@@ -202,7 +219,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
           Tailored for {sector.title} Organisations
         </h2>
         <p class="mt-3 text-base sm:text-lg text-slate-700 leading-relaxed font-sans font-normal">
-          {sector.summary}
+          <LinkedText text={sector.summary} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.organisations} />
         </p>
       </div>
 
@@ -228,7 +245,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
                 </h3>
 
                 <p class="nhs-card-desc text-sm sm:text-base text-slate-600 leading-relaxed font-sans transition-colors">
-                  {org.description}
+                  <LinkedText text={org.description} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.organisations} />
                 </p>
               </div>
             </div>
@@ -431,7 +448,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
                     {item.need}
                   </h3>
                   <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-                    {item.needDesc}
+                    <LinkedText text={item.needDesc} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.challenges} />
                   </p>
                 </div>
 
@@ -466,7 +483,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
                     </a>
                   </h4>
                   <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-                    {item.service.summary || item.service.solution || 'Certified lifecycle delivery meeting strict statutory requirements.'}
+                    <LinkedText text={item.service.summary || item.service.solution || 'Certified lifecycle delivery meeting strict statutory requirements.'} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.challenges} />
                   </p>
                 </div>
               </div>
@@ -503,7 +520,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
             </div>
 
             <p class="text-base sm:text-lg text-slate-700 leading-relaxed font-sans text-justify">
-              {sector.howTechstepsHelps}
+              <LinkedText text={sector.howTechstepsHelps} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.helps} />
             </p>
 
             {sector.solutions && sector.solutions.length > 0 && (
@@ -514,7 +531,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
                       ✓
                     </div>
                     <span class="text-sm sm:text-base font-medium text-slate-900 leading-snug text-justify">
-                      <strong class="font-bold">{sol.title}</strong> — <span class="text-slate-600 font-normal">{sol.description}</span>
+                      <strong class="font-bold">{sol.title}</strong> — <span class="text-slate-600 font-normal"><LinkedText text={sol.description} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.helps} /></span>
                     </span>
                   </div>
                 ))}
@@ -552,7 +569,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
           Security Built into Every Step
         </h2>
         <p class="mt-3 text-base sm:text-lg text-emerald-100/85 leading-relaxed font-sans max-w-2xl font-normal">
-          Certified information governance, security-vetted personnel, and unbroken chain of custody protecting {sector.title.toLowerCase()} operations nationwide.
+          Certified <a href="/information-security-policy" class={darkInlineLinkClass}>information governance</a>, <a href="/our-commitment" class={darkInlineLinkClass}>security-vetted personnel</a>, and <a href="/services/secure-collection-services" class={darkInlineLinkClass}>unbroken chain of custody</a> protecting {sector.title.toLowerCase()} operations nationwide.
         </p>
       </div>
 
@@ -570,7 +587,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
                     ✓
                   </div>
                   <span class="text-sm sm:text-base text-emerald-100/90 leading-relaxed font-sans">
-                    {note}
+                    <LinkedText text={note} counts={inlineLinkCounts} extra={sectorInlineLinks} used={usedInlinePhrases} budget={linkBudgets.security} tone="dark" />
                   </span>
                 </li>
               ))}
@@ -593,7 +610,7 @@ const matchingCaseStudy = (caseStudies || []).find((c) => {
           </div>
 
           <p class="text-sm text-emerald-100/80 leading-relaxed font-sans">
-            Every procedure is executed under verified quality, security, and statutory data protection frameworks.
+            Every procedure is executed under verified quality, security, and statutory <a href="/certifications-accreditations" class={darkInlineLinkClass}>data protection frameworks</a>.
           </p>
 
           {sector.complianceStandards && sector.complianceStandards.length > 0 ? (

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkedText from '../components/ui/LinkedText.astro';
 import Container from '../components/layout/Container.astro';
 import HeroHeader from '../components/global/HeroHeader.astro';
 import CTA from '../components/global/cta.astro';
@@ -23,6 +24,21 @@ const globalPresenceSchema = {
     '@id': 'https://techsteps.co.uk/#organization',
   },
 };
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'retired solid-state drives', href: '/services/ultra-secure-hard-drive-destruction-services' },
+  { text: 'robust data protection policies', href: '/information-security-policy' },
+  { text: 'zero-landfill diversion', href: '/environmental-policy' },
+  { text: 'corporate lifecycle operations', href: '/services/it-lifecycle' },
+  { text: '5-year background checks', href: '/certifications-accreditations' },
+  { text: 'hazardous WEEE transport', href: '/services/remarketing-recycling-services' },
+];
+const standardsLinks = { remaining: 5 };
+
 ---
 
 <BaseLayout
@@ -51,7 +67,7 @@ const globalPresenceSchema = {
             Global <span class="text-[#0F623A]">Presence</span>
           </h1>
           <p class="text-base sm:text-lg text-slate-600 font-normal italic leading-relaxed max-w-2xl mx-auto">
-            &ldquo;Supporting organisations across key international markets with certified ITAD, secure cross-border logistics, and sustainable technology asset management.&rdquo;
+            &ldquo;Supporting organisations across key international markets with <a href="/services/it-asset-disposition-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">certified ITAD</a>, <a href="/services/europe-international-domestic-moves-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">secure cross-border logistics</a>, and <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">sustainable technology asset management</a>.&rdquo;
           </p>
         </div>
 
@@ -172,7 +188,7 @@ const globalPresenceSchema = {
             </blockquote>
 
             <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
-              The sovereign operational core of TechSteps. Operating from audited high-security processing centres in Hainault and Stafford, we manage certified ITAD collections, ADISA-accredited data sanitisation, and accredited zero-landfill electronic recycling nationwide.
+              The sovereign operational core of TechSteps. Operating from audited high-security processing centres in Hainault and Stafford, we manage <a href="/services/collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">certified ITAD collections</a>, <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">ADISA-accredited data sanitisation</a>, and accredited zero-landfill electronic recycling nationwide.
             </p>
           </div>
 
@@ -227,7 +243,7 @@ const globalPresenceSchema = {
             </blockquote>
 
             <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
-              We provide multinational corporations with certified enterprise IT asset disposal, secure transatlantic relocations, and verified chain-of-custody, aligned seamlessly with UK sovereign compliance standards.
+              We provide multinational corporations with <a href="/services/it-asset-disposition-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">certified enterprise IT asset disposal</a>, <a href="/services/europe-international-domestic-moves-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">secure transatlantic relocations</a>, and <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">verified chain-of-custody</a>, aligned seamlessly with UK sovereign compliance standards.
             </p>
           </div>
 
@@ -254,7 +270,7 @@ const globalPresenceSchema = {
             </blockquote>
 
             <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
-              Expanding our international roadmap, TechSteps is actively preparing our regional establishment in India. This upcoming facility will deliver 24/7 global asset tracking, client support, and multi-timezone logistics coordination for global enterprises.
+              Expanding our international roadmap, TechSteps is actively preparing our regional establishment in India. This upcoming facility will deliver 24/7 <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">global asset tracking</a>, <a href="/it-support" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">client support</a>, and multi-timezone logistics coordination for global enterprises.
             </p>
           </div>
 
@@ -303,7 +319,7 @@ const globalPresenceSchema = {
                   {std.name}
                 </h3>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {std.description}
+                  <LinkedText text={std.description} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={standardsLinks} />
                 </p>
               </div>
             ))}

@@ -16,6 +16,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../../components/layout/Container.astro';
 import FAQSection from '../../components/FAQSection.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import { locationsList, getLocationBySlug } from '../../data/locationsData';
 import { getSiteSettings, getLocations } from '../../lib/sanity/client';
 
@@ -104,6 +105,22 @@ const locationJsonLd = [
     ],
   },
 ];
+
+// Inline internal links in existing copy (wording unchanged).
+const inlineLinkClass = 'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
+const inlineLinkCounts = new Map<string, number>();
+const heroInlineLinks = [
+  { text: 'Business IT collection', href: '/services/collection' },
+  { text: 'business IT collection', href: '/services/collection' },
+  { text: 'business IT equipment collection', href: '/services/collection' },
+  { text: 'IT asset collection', href: '/services/collection' },
+  { text: 'business IT recycling', href: '/services/remarketing-recycling-services' },
+  { text: 'secure server decommissioning', href: '/server-collection-services' },
+  { text: 'secure data destruction', href: '/services/secure-it-disposal-services' },
+  { text: 'data destruction', href: '/services/secure-it-disposal-services' },
+  { text: 'WEEE recycling', href: '/services/remarketing-recycling-services' },
+];
+
 ---
 
 <BaseLayout
@@ -159,7 +176,7 @@ const locationJsonLd = [
           </h1>
 
           <p class="text-base sm:text-lg text-teal-50/90 leading-relaxed font-sans mb-8 max-w-2xl">
-            {location.heroDescription}
+            <LinkedText text={location.heroDescription} counts={inlineLinkCounts} extra={heroInlineLinks} budget={{ remaining: 3 }} tone="dark" />
           </p>
 
           <div>
@@ -187,7 +204,7 @@ const locationJsonLd = [
           Clear communication. Easy collection. Certificates provided.
         </h2>
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-          Unused IT equipment can create storage, data security and environmental challenges for businesses. Whether you are upgrading office technology or clearing redundant equipment, choosing a suitable recycling service helps protect business information and manage electronic waste responsibly.
+          Unused IT equipment can create storage, <a href="/information-security-policy" class={inlineLinkClass}>data security</a> and environmental challenges for businesses. Whether you are upgrading office technology or clearing redundant equipment, choosing a suitable <a href="/services/remarketing-recycling-services" class={inlineLinkClass}>recycling service</a> helps protect business information and manage <a href="/environmental-policy" class={inlineLinkClass}>electronic waste</a> responsibly.
         </p>
       </div>
 
@@ -204,7 +221,7 @@ const locationJsonLd = [
               Free qualifying collections
             </h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-sans">
-              Free collection for 10+ qualifying laptops, PCs or servers across {location.name} and surrounding areas, subject to collection eligibility.
+              Free collection for 10+ qualifying <a href="/laptop-collection-services" class={inlineLinkClass}>laptops</a>, PCs or servers across {location.name} and surrounding areas, subject to collection eligibility.
             </p>
           </div>
         </div>
@@ -219,7 +236,7 @@ const locationJsonLd = [
               Secure data destruction
             </h3>
             <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-sans">
-              Appropriate data destruction options for retired IT equipment, including software-based erasure and physical destruction, depending on device requirements.
+              Appropriate data destruction options for retired IT equipment, including <a href="/services/secure-it-disposal-services" class={inlineLinkClass}>software-based erasure</a> and physical destruction, depending on device requirements.
             </p>
           </div>
         </div>
@@ -608,7 +625,7 @@ const locationJsonLd = [
           IT recycling collections across all {location.boroughsOrDistricts.length} {location.name} areas and beyond.
         </h2>
         <p class="text-sm sm:text-base text-slate-600 font-sans">
-          We support business IT recycling collections across {location.name}, {location.region} and nearby commercial locations.
+          We support <a href="/services/collection" class={inlineLinkClass}>business IT recycling collections</a> across {location.name}, {location.region} and nearby commercial locations.
         </p>
       </div>
 

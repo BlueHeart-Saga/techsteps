@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkedText from '../components/ui/LinkedText.astro';
 import Container from '../components/layout/Container.astro';
 import Section from '../components/layout/Section.astro';
 import HeroHome from '../components/hero/HeroHome.astro';
@@ -106,6 +107,24 @@ const divisionMetadata: Record<
     accreditation: 'BAR Accredited • SafeContractor • ISO 9001',
   },
 };
+
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'dependable IT asset management', href: '/services/it-asset-tracking-services' },
+  { text: 'sensitive information', href: '/information-security-policy' },
+  { text: 'end-of-life services', href: '/services/it-asset-disposition-services' },
+  { text: 'responsible reuse, recycling', href: '/services/remarketing-recycling-services' },
+  { text: 'traceable processes', href: '/services/secure-collection-services' },
+  { text: 'IT asset lifecycle', href: '/services/it-lifecycle' },
+  { text: 'certified data destruction', href: '/services/secure-it-disposal-services' },
+  { text: 'different industries', href: '/sectors' },
+];
+const whyChooseLinks = { remaining: 5 };
+const sectorsIntroLinks = { remaining: 3 };
 
 ---
 
@@ -372,7 +391,7 @@ const divisionMetadata: Record<
         </h2>
 
         <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {homePage?.whyChoose?.description || "TechSteps combines secure handling, reliable service, complete lifecycle solutions, and sustainability to deliver dependable IT asset management for organisations across the UK."}
+          <LinkedText text={homePage?.whyChoose?.description || "TechSteps combines secure handling, reliable service, complete lifecycle solutions, and sustainability to deliver dependable IT asset management for organisations across the UK."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={whyChooseLinks} />
         </p>
       </div>
 
@@ -397,7 +416,7 @@ const divisionMetadata: Record<
               </div>
 
               <p class="text-sm sm:text-[14.5px] text-slate-600 leading-relaxed">
-                {homePage?.whyChoose?.features?.[0]?.description || "Secure handling of IT assets and sensitive information, supported by responsible processes and appropriate documentation."}
+                <LinkedText text={homePage?.whyChoose?.features?.[0]?.description || "Secure handling of IT assets and sensitive information, supported by responsible processes and appropriate documentation."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={whyChooseLinks} />
               </p>
             </div>
           </div>
@@ -422,7 +441,7 @@ const divisionMetadata: Record<
               </div>
 
               <p class="text-sm sm:text-[14.5px] text-slate-600 leading-relaxed">
-                {homePage?.whyChoose?.features?.[1]?.description || "Integrated IT asset management, collection, and end-of-life services through a coordinated approach."}
+                <LinkedText text={homePage?.whyChoose?.features?.[1]?.description || "Integrated IT asset management, collection, and end-of-life services through a coordinated approach."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={whyChooseLinks} />
               </p>
             </div>
           </div>
@@ -447,7 +466,7 @@ const divisionMetadata: Record<
               </div>
 
               <p class="text-sm sm:text-[14.5px] text-slate-600 leading-relaxed">
-                {homePage?.whyChoose?.features?.[2]?.description || "Promote responsible reuse, recycling, and resource management to support more sustainable business operations."}
+                <LinkedText text={homePage?.whyChoose?.features?.[2]?.description || "Promote responsible reuse, recycling, and resource management to support more sustainable business operations."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={whyChooseLinks} />
               </p>
             </div>
           </div>
@@ -472,7 +491,7 @@ const divisionMetadata: Record<
               </div>
 
               <p class="text-sm sm:text-[14.5px] text-slate-600 leading-relaxed">
-                {homePage?.whyChoose?.features?.[3]?.description || "Dependable collection coordination, clear communication, and traceable processes with completion records where applicable."}
+                <LinkedText text={homePage?.whyChoose?.features?.[3]?.description || "Dependable collection coordination, clear communication, and traceable processes with completion records where applicable."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={whyChooseLinks} />
               </p>
             </div>
           </div>
@@ -503,7 +522,7 @@ const divisionMetadata: Record<
           {homePage?.sectorsSection?.heading || "Supporting Businesses Across Every Sector"}
         </h2>
         <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          {homePage?.sectorsSection?.description || "TechSteps provides secure, sustainable, and reliable IT asset lifecycle, certified data destruction, and compliance-driven solutions across different industries."}
+          <LinkedText text={homePage?.sectorsSection?.description || "TechSteps provides secure, sustainable, and reliable IT asset lifecycle, certified data destruction, and compliance-driven solutions across different industries."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={sectorsIntroLinks} />
         </p>
       </div>
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import HeroHeader from '../../components/global/HeroHeader.astro';
 import CommonCTA from '../../components/global/CommonCTA.astro';
@@ -190,6 +191,31 @@ const accreditations = [
   { name: 'King’s Award Enterprise', logo: '/images/certifications/kings-award.jpg' },
   { name: 'Diamond Membership', logo: '/images/certifications/diamond-member.png' },
 ];
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'chain of custody', href: '/services/secure-collection-services' },
+  { text: 'ADISA-certified data destruction', href: '/services/secure-it-disposal-services' },
+  { text: 'End-to-end IT asset management', href: '/services/it-asset-tracking-services' },
+  { text: 'circular economy value recovery', href: '/services/remarketing-recycling-services' },
+  { text: 'Safeguard information and technology', href: '/information-security-policy' },
+  { text: 'chain-of-custody documentation', href: '/services/secure-collection-services' },
+  { text: 'real-time reporting', href: '/services/it-asset-tracking-services' },
+  { text: 'zero-landfill commitment', href: '/environmental-policy' },
+  { text: 'GPS-tracked collection', href: '/services/secure-collection-services' },
+  { text: 'BS 7858 vetted personnel', href: '/certifications-accreditations' },
+  { text: 'ADISA-certified data erasure', href: '/services/secure-it-disposal-services' },
+  { text: 'Refurbishment and remarketing', href: '/services/remarketing-recycling-services' },
+  { text: 'WEEE-compliant responsible recycling', href: '/environmental-policy' },
+  { text: 'serialized certificates', href: '/services/it-asset-tracking-services' },
+];
+const pillarLinks = { remaining: 4 };
+const principleLinks = { remaining: 4 };
+const lifecycleLinks = { remaining: 5 };
+
 ---
 
 <BaseLayout
@@ -479,7 +505,7 @@ const accreditations = [
               </div>
               <div class="space-y-1.5">
                 <h3 class="text-base sm:text-lg font-semibold text-slate-900 font-display">{p.label}</h3>
-                <p class="text-base text-black leading-relaxed">{p.desc}</p>
+                <p class="text-base text-black leading-relaxed"><LinkedText text={p.desc} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={pillarLinks} /></p>
               </div>
             </div>
           ))}
@@ -588,7 +614,7 @@ const accreditations = [
             </div>
             <div class="relative pt-8 pb-8 px-0 border-t-2 border-slate-200 group-hover:border-[#2D6A4F] transition-colors duration-300">
               <span class="inline-block text-[15px] font-bold uppercase tracking-[0.2em] text-[#2D6A4F] mb-3">{principle.label}</span>
-              <p class="text-base text-slate-700 leading-relaxed">{principle.desc}</p>
+              <p class="text-base text-slate-700 leading-relaxed"><LinkedText text={principle.desc} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={principleLinks} /></p>
             </div>
           </div>
         ))}
@@ -621,8 +647,8 @@ const accreditations = [
       <p
         class="mt-4 text-base text-slate-600 max-w-2xl mx-auto leading-relaxed"
       >
-        {sectorsPage?.lifecycle?.description ||
-          'Whatever the sector, our approach connects security, asset management and responsible lifecycle decisions.'}
+        <LinkedText text={sectorsPage?.lifecycle?.description ||
+          'Whatever the sector, our approach connects security, asset management and responsible lifecycle decisions.'} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={lifecycleLinks} />
       </p>
     </div>
 
@@ -817,7 +843,7 @@ const accreditations = [
               <p
                 class="text-xs text-slate-600 leading-relaxed max-w-xs mx-auto"
               >
-                {step.desc}
+                <LinkedText text={step.desc} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={lifecycleLinks} />
               </p>
 
             </div>
@@ -1150,7 +1176,7 @@ const accreditations = [
         {/*<span class="inline-block text-[11px] font-bold tracking-[0.2em] uppercase text-[#0F623A] mb-3 font-mono">Accreditations</span>*/}
         <h2 class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight mb-4 font-display">Aligned with Us.</h2>
         <p class="text-lg text-black leading-relaxed font-sans">
-          Our services are designed to help organisations manage technology and information with security, accountability and responsible lifecycle practices.
+          Our services are designed to help organisations <a href="/services/it-lifecycle" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">manage technology</a> and <a href="/services/information-management" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">information</a> with security, accountability and <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">responsible lifecycle practices</a>.
         </p>
       </div>
 

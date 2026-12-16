@@ -15,6 +15,7 @@
  */
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import FAQSection from '../../components/FAQSection.astro';
 import { locationsList as defaultLocationsList } from '../../data/locationsData';
@@ -76,6 +77,21 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
     answer: "You can select your city from the directory below to view local dispatch times and complete the quick 2-minute booking form. Alternatively, call our UK team directly on +44 1784 640216 or email collection@techsteps.co.uk."
   }
 ];
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'secure data destruction', href: '/services/secure-it-disposal-services' },
+  { text: 'WEEE recycling', href: '/services/remarketing-recycling-services' },
+  { text: 'Business IT collection', href: '/services/collection' },
+  { text: 'laptops', href: '/laptop-collection-services' },
+  { text: 'servers', href: '/server-collection-services' },
+];
+// The section intro already carries a link.
+const locationCardLinks = { remaining: 4 };
+
 ---
 
 <BaseLayout
@@ -159,7 +175,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
           Clear communication. Easy collection. Certificates provided.
         </h2>
         <p class="text-sm text-slate-600 leading-relaxed font-sans">
-          Responsible IT asset disposal available everywhere in the UK. Responsive service that makes compliance effortless.
+          <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Responsible IT asset disposal</a> available everywhere in the UK. Responsive service that makes compliance effortless.
         </p>
       </div>
 
@@ -172,7 +188,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
             Free qualifying collections
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-sans">
-            Zero collection fees for 10+ qualifying laptops, PCs or servers in all UK locations.
+            Zero collection fees for 10+ qualifying <a href="/laptop-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">laptops</a>, PCs or <a href="/server-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">servers</a> in all UK locations.
           </p>
         </div>
 
@@ -184,7 +200,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
             Secure data destruction
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-sans">
-            ADISA Standard 8.0 & BS EN 15713 sanitisation, degaussing or physical shredding.
+            ADISA Standard 8.0 & BS EN 15713 sanitisation, degaussing or <a href="/services/ultra-secure-hard-drive-destruction-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">physical shredding</a>.
           </p>
         </div>
 
@@ -208,7 +224,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
             Carbon-negative recycling
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-sans">
-            Reuse-first circular lifecycle offsetting 150% of collection emissions. 0% landfill.
+            <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Reuse-first circular lifecycle</a> offsetting 150% of collection emissions. 0% landfill.
           </p>
         </div>
       </div>
@@ -341,7 +357,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
 
                 <!-- Short Tagline -->
                 <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4">
-                  {loc.heroDescription}
+                  <LinkedText text={loc.heroDescription} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={locationCardLinks} />
                 </p>
 
                 <!-- Boroughs Preview -->
@@ -410,7 +426,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
             Security-Cleared Logistics from Dartford HQ, Stafford &amp; Hainault Hubs
           </h2>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-sans">
-            Operating our own fleet of GPS-tracked vehicles, TechSteps connects regional city offices with accredited high-security processing facilities. Whether you have 10 laptops in Cambridge or 1,200 server blades across Edinburgh and London, our team coordinates smooth, secure asset retirement.
+            Operating our own fleet of <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">GPS-tracked vehicles</a>, TechSteps connects regional city offices with <a href="/certifications-accreditations" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">accredited high-security processing facilities</a>. Whether you have 10 laptops in Cambridge or 1,200 server blades across Edinburgh and London, our team coordinates smooth, secure asset retirement.
           </p>
           <div class="flex flex-wrap gap-4 pt-2">
             <div class="flex items-center gap-2 text-xs font-medium text-slate-200">
@@ -428,7 +444,7 @@ const masterFaqs = (pageData?.faqs && pageData.faqs.length > 0) ? pageData.faqs 
         <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-[20px] p-6 space-y-4 backdrop-blur-xs">
           <h3 class="text-lg font-bold text-white font-display">Need a custom enterprise quote?</h3>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Multi-site corporate decommissions, data centre rack clearances, and timed out-of-hours collections arranged nationwide.
+            <a href="/services/it-asset-disposition-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">Multi-site corporate decommissions</a>, <a href="/server-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">data centre rack clearances</a>, and timed <a href="/request-a-collection" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">out-of-hours collections</a> arranged nationwide.
           </p>
           <div class="pt-2 flex flex-col sm:flex-row gap-3">
             <a

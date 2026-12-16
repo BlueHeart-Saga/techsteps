@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LinkedText from '../../components/ui/LinkedText.astro';
 import Container from '../../components/layout/Container.astro';
 import PageHero from '../../components/hero/PageHero.astro';
 import FAQSection from '../../components/FAQSection.astro';
@@ -32,6 +33,24 @@ const sectorLinks = [
 
 const faqConfig = getPageFaqs('it-lifecycle-services-destruction');
 const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : (division?.faqs && division.faqs.length >= 6 ? division.faqs : (faqConfig?.faqs || []));
+
+// Inline internal links in existing copy (wording unchanged): at most 5 per
+// section, counting links already in that section's other paragraphs.
+const inlineLinkCounts = new Map<string, number>();
+const usedInlinePhrases = new Set<string>();
+const inlinePhrases = [
+  { text: 'retiring legacy equipment securely', href: '/services/it-asset-disposition-services' },
+  { text: 'recovering maximum residual value', href: '/services/remarketing-recycling-services' },
+  { text: 'stringent environmental standards', href: '/environmental-policy' },
+  { text: 'data security', href: '/information-security-policy' },
+  { text: 'verifiable circular outcome', href: '/sustainability' },
+  { text: 'data breaches', href: '/information-security-policy' },
+  { text: 'chain-of-custody model', href: '/services/secure-collection-services' },
+];
+const introLinks = { remaining: 5 };
+const valueLinks = { remaining: 1 };
+const journeyLinks = { remaining: 1 };
+
 ---
 
 <BaseLayout
@@ -156,7 +175,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
           <div class="space-y-4 text-lg sm:text-xl text-black leading-relaxed font-sans font-normal">
             {(division?.aboutParagraphs && division.aboutParagraphs.length > 0) ? (
               division.aboutParagraphs.map((paragraph) => (
-                <p>{paragraph}</p>
+                <p><LinkedText text={paragraph} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={introLinks} /></p>
               ))
             ) : (
               <>
@@ -218,7 +237,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
           </h2>
 
           <p class="text-base sm:text-lg text-emerald-100/80 leading-relaxed font-normal">
-            {division?.strategicValue?.description || "Mitigate data exposure, recover capital value, and meet stringent circular economy standards."}
+            <LinkedText text={division?.strategicValue?.description || "Mitigate data exposure, recover capital value, and meet stringent circular economy standards."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={valueLinks} />
           </p>
         </div>
 
@@ -235,7 +254,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Eliminate Data Breach Risks
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              ADISA-certified sanitisation ensures sensitive corporate data is permanently destroyed.
+              <a href="/services/secure-it-disposal-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">ADISA-certified sanitisation</a> ensures sensitive corporate data is permanently destroyed.
             </p>
           </div>
 
@@ -251,7 +270,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Recover Maximum Asset Value
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Expert refurbishment and global remarketing return residual revenue to your organisation.
+              Expert refurbishment and <a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">global remarketing</a> return residual revenue to your organisation.
             </p>
           </div>
 
@@ -266,7 +285,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Zero-Landfill Circular Economy
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              100% compliant WEEE recycling ensures obsolete hardware is refined into secondary commodities.
+              100% <a href="/environmental-policy" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">compliant WEEE recycling</a> ensures obsolete hardware is refined into secondary commodities.
             </p>
           </div>
 
@@ -281,7 +300,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
               Auditable ESG Compliance
             </h3>
             <p class="text-sm text-emerald-100/75 leading-relaxed font-normal">
-              Detailed serialised asset reporting and certified destruction simplify regulatory disclosures.
+              Detailed <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">serialised asset reporting</a> and certified destruction simplify regulatory disclosures.
             </p>
           </div>
         </div>
@@ -303,7 +322,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
             {division?.customerJourney?.heading || "Our IT Lifecycle & Disposition Process"}
           </h2>
           <p class="mt-3 text-lg sm:text-xl text-black font-normal">
-            {division?.customerJourney?.description || "A structured, secure end-to-end framework to collect, audit, sanitise and remarket or recycle technology assets."}
+            <LinkedText text={division?.customerJourney?.description || "A structured, secure end-to-end framework to collect, audit, sanitise and remarket or recycle technology assets."} counts={inlineLinkCounts} extra={inlinePhrases} used={usedInlinePhrases} budget={journeyLinks} />
           </p>
         </div>
 
@@ -325,7 +344,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Collect & Secure
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                GPS-tracked vehicles and vetted personnel collect hardware with full chain of custody.
+                <a href="/services/secure-collection-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">GPS-tracked vehicles</a> and vetted personnel collect hardware with full chain of custody.
               </p>
             </div>
 
@@ -340,7 +359,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Audit & Ingest
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Every unit is barcoded, scanned, and logged by serial number into our secure portal.
+                Every unit is barcoded, scanned, and <a href="/services/it-asset-tracking-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">logged by serial number</a> into our secure portal.
               </p>
             </div>
 
@@ -355,7 +374,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Sanitise & Grade
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                ADISA-certified data sanitisation and comprehensive hardware functionality grading.
+                ADISA-certified data sanitisation and comprehensive <a href="/services/remarketing-recycling-services" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">hardware functionality grading</a>.
               </p>
             </div>
 
@@ -370,7 +389,7 @@ const faqs = (faqConfig?.faqs && faqConfig.faqs.length >= 6) ? faqConfig.faqs : 
                 Remarket or Recycle
               </h3>
               <p class="mt-2.5 text-sm sm:text-base text-black leading-relaxed font-normal">
-                Recover value through refurbishment or process end-of-life items via zero-landfill WEEE streams.
+                Recover value through refurbishment or process end-of-life items via <a href="/sustainability" class="font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors">zero-landfill WEEE streams</a>.
               </p>
             </div>
           </div>

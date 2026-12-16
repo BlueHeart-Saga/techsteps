@@ -58,6 +58,8 @@ if (!faqs || faqs.length === 0) {
 }
 
 const serviceLinkCounts = new Map<string, number>();
+// At most 5 inline links across this FAQ section.
+const faqLinkBudget = { remaining: 5 };
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, '');
 const digitalMailroomLinkClass = 'text-[#0F623A] font-semibold hover:underline hover:underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 const digitalMailroomFaqLinks = [
@@ -645,7 +647,7 @@ function linkFirstPhrase(text: string, phrase: string, href: string, className: 
 const introParts = intro && !hasIntroSlot
   ? (disableLinks || disableAutoLinks)
     ? [{ text: intro }]
-    : linkServiceText(intro, serviceLinkCounts, Astro.url.pathname)
+    : linkServiceText(intro, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget)
   : [];
 const linkedFaqs = faqs.map((faq) => {
   const digitalMailroomFaqLink = digitalMailroomFaqLinks.find(
@@ -774,7 +776,7 @@ const linkedFaqs = faqs.map((faq) => {
           { text: faq.answer.slice(phraseIndex + link.phrase.length) },
         ];
       })()
-    : linkServiceText(faq.answer, serviceLinkCounts, Astro.url.pathname);
+    : linkServiceText(faq.answer, serviceLinkCounts, Astro.url.pathname, 2, faqLinkBudget);
   return { ...faq, answerParts };
 });
 const linkClass = `text-[#0F623A] font-semibold ${linkHoverUnderline ? 'hover:underline hover:underline-offset-4' : 'underline underline-offset-4'} hover:text-[#0c4e2e] transition-colors`;
