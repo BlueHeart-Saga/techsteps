@@ -1,0 +1,53 @@
+---
+/**
+ * Second text-led section for IT support sub-pages: "is this right for
+ * you?" guidance on a full-width brand-green band. Centred single column,
+ * no cards, so it reads differently from the "In Plain Terms" section above.
+ */
+import Container from '../layout/Container.astro';
+import type { ITServiceGuidance } from '../../data/itSupportOverviews';
+
+interface Props {
+  serviceName: string;
+  guidance: ITServiceGuidance;
+}
+
+const { serviceName, guidance } = Astro.props;
+const headingId = `guidance-heading-${serviceName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<section class="relative z-[1] py-16 sm:py-20 bg-[#0F623A] text-white" aria-labelledby={headingId}>
+  <Container>
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-200 mb-3 font-mono">
+        {guidance.eyebrow || 'Before You Decide'}
+      </span>
+      <h2
+        id={headingId}
+        class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight font-display leading-tight text-white"
+      >
+        {guidance.heading}
+      </h2>
+      <div class="mx-auto mt-6 h-1 w-14 rounded-full bg-emerald-300/70" aria-hidden="true"></div>
+
+      {guidance.paragraphs.map((paragraph, index) => (
+        <p
+          class:list={[
+            'leading-[1.8] text-emerald-50/90',
+            index === 0 ? 'mt-8 text-lg sm:text-xl text-white font-medium' : 'mt-5 text-base sm:text-[17px]',
+          ]}
+        >
+          {paragraph}
+        </p>
+      ))}
+
+      <a
+        href="/contact"
+        class="group mt-9 inline-flex items-center gap-2 text-base sm:text-lg font-semibold text-white underline decoration-emerald-300/60 decoration-2 underline-offset-[6px] hover:decoration-white transition-colors"
+      >
+        Talk to us about {serviceName}
+        <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+      </a>
+    </div>
+  </Container>
+</section>

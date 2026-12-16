@@ -274,3 +274,205 @@ export const itSupportOverviews: Record<string, ITServiceOverview> = {
 export function getITServiceOverview(slug: string): ITServiceOverview | undefined {
   return itSupportOverviews[slug];
 }
+
+// ---------------------------------------------------------------------------
+// Second text section: "Is this right for you?" guidance, shown lower on the
+// page (between the scope cards and the FAQs). Same rules as above: no
+// certifications, response times or figures unless Techsteps confirms them.
+// ---------------------------------------------------------------------------
+
+export interface ITServiceGuidance {
+  eyebrow?: string;
+  heading: string;
+  paragraphs: string[];
+}
+
+export const itSupportGuidance: Record<string, ITServiceGuidance> = {
+  'remote-it-support': {
+    heading: 'Is remote support the right fit for your team?',
+    paragraphs: [
+      'Remote support suits businesses whose staff rely on laptops, desktops and cloud applications day to day, whether they work in the office, at home or across several sites. It is usually the quickest way to deal with password problems, software errors, email issues and slow devices.',
+      'It works best alongside onsite support for the jobs that need hands-on attention. Before you start, it helps to have a simple list of your users, devices and key applications, so our team can get to know your setup and help from the first call.',
+    ],
+  },
+
+  'onsite-it-support': {
+    heading: 'When to book an engineer on site',
+    paragraphs: [
+      'Onsite support is the right choice when the problem is physical, such as hardware that will not start, cabling faults, new equipment to install or comms room checks. It also suits offices that prefer regular planned visits so small issues are dealt with before they grow.',
+      'Many businesses pair it with remote support, keeping visits for the work that genuinely needs someone present. Letting us know about access arrangements, parking and any security requirements in advance helps each visit run smoothly.',
+    ],
+  },
+
+  'technical-support': {
+    heading: 'Who technical support is designed for',
+    paragraphs: [
+      'Technical support suits businesses without a dedicated IT team, or with a small team that needs extra help. Staff get one place to report problems with computers, software, email or connectivity, without needing to know what is causing them.',
+      'If you already know where most problems come from, a more focused service such as network or Microsoft 365 support may sit alongside it. A short conversation about the issues your team faces most often is the best place to start.',
+    ],
+  },
+
+  'it-troubleshooting': {
+    heading: 'When a problem needs deeper investigation',
+    paragraphs: [
+      'Troubleshooting is the right step when a fault keeps coming back after the usual fixes, such as repeated crashes, freezes, error screens or a device that is slower than it should be. It is also useful before deciding whether to repair or replace a machine.',
+      'It helps to note when the problem happens, what the user was doing and any error messages that appear. Even rough notes like these can shorten the investigation considerably.',
+    ],
+  },
+
+  'office-it-setup': {
+    heading: 'Planning a new or refreshed office?',
+    paragraphs: [
+      'Office IT setup suits businesses moving into new premises, expanding into extra space or reorganising their current layout. It works best when we are involved early, before desks, power and network points are finalised.',
+      'A floor plan, a headcount and a list of the equipment you already have give us everything we need to plan. If you are moving from another office, our relocation service can handle taking down and moving the existing equipment too.',
+    ],
+  },
+
+  'it-infrastructure-support': {
+    heading: 'Is your infrastructure getting the attention it needs?',
+    paragraphs: [
+      'Infrastructure support suits businesses that keep servers, network equipment or a comms cabinet on site. If nobody has looked closely at your power, cabling or cooling for a while, a review is a sensible first step.',
+      'It often works alongside IT monitoring and proactive maintenance, which keep watch between visits. Any existing diagrams, equipment lists or supplier details you can share will help us build an accurate picture quickly.',
+    ],
+  },
+
+  'printer-support-services': {
+    heading: 'When printer support makes sense',
+    paragraphs: [
+      'Printer support suits any office where printing is part of daily work, from invoices and contracts to labels and delivery notes. It is especially useful when printers are shared across teams or used from laptops and phones.',
+      'It helps to know the make and model of your printers and how staff connect to them. If you are adding new devices, our hardware installation service can set them up as part of the same visit.',
+    ],
+  },
+
+  'laptop-support': {
+    heading: 'Is laptop support right for your business?',
+    paragraphs: [
+      'Laptop support suits businesses whose staff work on the move, from home or across several sites. It covers everyday problems, upgrades and keeping devices consistent, so people can work wherever they need to.',
+      'When a laptop needs physical repair, our hardware repair service takes over. A simple record of who has which device makes support quicker and helps you plan replacements.',
+    ],
+  },
+
+  'hardware-repair-services': {
+    heading: 'Should you repair or replace?',
+    paragraphs: [
+      'Repair is worth considering for devices that are otherwise in good condition but have a specific fault, such as a damaged screen, a worn keyboard, a failed charging port or overheating. It is often quicker and cheaper than buying new.',
+      'If a device is near the end of its useful life, we will say so. In that case, our procurement service can source a replacement, and the old device can be securely wiped and reused or recycled through Techsteps.',
+    ],
+  },
+
+  'hardware-installation-services': {
+    heading: 'When to bring in installation support',
+    paragraphs: [
+      'Installation support suits businesses adding servers, network equipment, workstations or meeting room technology, especially where new kit must work with existing systems. It is also useful when replacing equipment that is already in service.',
+      'Sharing the equipment list, the planned location and any timing constraints in advance lets us plan the work around your business. If you have not bought the hardware yet, our procurement service can help you choose it.',
+    ],
+  },
+
+  'it-equipment-procurement': {
+    heading: 'Is procurement support right for you?',
+    paragraphs: [
+      'Procurement support suits businesses planning a hardware refresh, equipping new starters or standardising the devices used across teams. It is particularly useful when you want equipment that will be easy to support for years to come.',
+      'Knowing what each role needs, how many devices are required and when they are needed helps us recommend the right options. When old equipment is retired, it can go through Techsteps for secure data wiping and responsible reuse or recycling.',
+    ],
+  },
+
+  'software-installation': {
+    heading: 'When managed software installation pays off',
+    paragraphs: [
+      'Managed installation suits businesses rolling out new applications, onboarding staff regularly or keeping software consistent across many devices. The more devices you have, the more time a consistent approach saves.',
+      'It helps to know which applications each team uses and how licences are bought. If devices are due an operating system upgrade, it often makes sense to plan both pieces of work together.',
+    ],
+  },
+
+  'operating-system-support': {
+    heading: 'Is an operating system review due?',
+    paragraphs: [
+      'Operating system support suits businesses running devices that are due an upgrade, behaving inconsistently or reaching the end of vendor support. It is also worth considering when security settings differ from one machine to the next.',
+      'A list of your devices and the business applications they run lets us check compatibility before any changes are made. Software installation and patch management can then keep things consistent after the upgrade.',
+    ],
+  },
+
+  'microsoft-365-support': {
+    heading: 'Who benefits most from Microsoft 365 support',
+    paragraphs: [
+      'Microsoft 365 support suits businesses that rely on Outlook, Teams, SharePoint or OneDrive but do not have the time or specialist knowledge to manage them properly. It is also useful after a migration, when settings need tidying up.',
+      'Telling us how your teams share files, who should have access to what, and any security requirements from customers or insurers helps us shape the setup around how you work.',
+    ],
+  },
+
+  'email-support': {
+    heading: 'When it is time to look at your email',
+    paragraphs: [
+      'Email support suits businesses whose messages land in spam, bounce unexpectedly or stop syncing to phones. It is also worth considering if your staff are receiving more phishing emails, or if you are moving away from an older email system.',
+      'Access to your domain settings and a list of the mailboxes you use will let us check your setup quickly. If you use Microsoft 365, email support works closely with our Microsoft 365 service.',
+    ],
+  },
+
+  'network-troubleshooting': {
+    heading: 'When to call in network troubleshooting',
+    paragraphs: [
+      'Network troubleshooting is the right step when connections drop, speeds fall at certain times of day or some users can reach systems while others cannot. It is also valuable after changes to the network that have not gone to plan.',
+      'Noting when problems happen, which areas or users are affected and any recent changes gives our engineers a head start. Once the fault is fixed, LAN and WAN support or IT monitoring can help keep the network stable.',
+    ],
+  },
+
+  'wifi-support': {
+    heading: 'Is your Wi-Fi holding your team back?',
+    paragraphs: [
+      'Wi-Fi support suits offices with dead spots, connections that drop during video calls, or wireless networks that have grown piecemeal over time. It is also useful when you move premises or change your office layout.',
+      'A floor plan and a rough idea of where people struggle with the signal help us plan the assessment. If wired connections or switches need work too, our LAN and WAN support can cover them at the same time.',
+    ],
+  },
+
+  'router-firewall-support': {
+    heading: 'Does your firewall need attention?',
+    paragraphs: [
+      'Router and firewall support suits businesses whose firewall was set up years ago and rarely reviewed, or who need secure remote access for staff working away from the office. It is also important when customers or insurers ask how your network is protected.',
+      'Details of your current equipment, internet connections and remote access needs help us review the setup. Patch management and IT monitoring can then help keep it secure and up to date.',
+    ],
+  },
+
+  'lan-wan-support': {
+    heading: 'Is your network ready for what comes next?',
+    paragraphs: [
+      'LAN and WAN support suits businesses with several offices, growing teams or networks that have expanded without a clear plan. It is particularly useful when guests, phones and business systems all share the same network.',
+      'Existing network diagrams, equipment details and information about your internet links help us understand your starting point. Network troubleshooting is available if you have a specific problem that needs fixing first.',
+    ],
+  },
+
+  'proactive-it-maintenance': {
+    heading: 'Is proactive maintenance right for your business?',
+    paragraphs: [
+      'Proactive maintenance suits businesses that would rather prevent problems than react to them, especially where downtime is costly. It is a natural next step if you find the same kinds of issues coming up again and again.',
+      'It works hand in hand with IT monitoring and patch management, and can form part of an annual maintenance contract. A list of your systems and how important each one is to the business helps us set the right priorities.',
+    ],
+  },
+
+  'it-monitoring': {
+    heading: 'Who benefits most from IT monitoring',
+    paragraphs: [
+      'Monitoring suits businesses that depend on servers, network equipment or key online services, where an unnoticed failure would stop people working. It is also useful for spotting gradual problems such as storage filling up or certificates nearing expiry.',
+      'Telling us which systems matter most and who should be contacted when something goes wrong helps us set up sensible alerts. Proactive maintenance can then act on what monitoring finds.',
+    ],
+  },
+
+  'patch-management': {
+    heading: 'When structured patching becomes essential',
+    paragraphs: [
+      'Patch management suits businesses with more devices than can comfortably be updated by hand, or where updates are currently left to individual users. It is also important when customers, insurers or regulators ask how you keep systems secure.',
+      'Knowing which applications your business depends on and when work is least likely to be interrupted helps us plan the update schedule. Operating system support can help bring older devices up to date first.',
+    ],
+  },
+
+  'it-amc-services': {
+    heading: 'Is an annual maintenance contract right for you?',
+    paragraphs: [
+      'An AMC suits businesses that want predictable IT costs and a single, long-term partner for support, maintenance and planning. It is particularly useful for growing businesses that have outgrown arranging help one job at a time.',
+      'The contract can bring together remote and onsite support, monitoring, maintenance and regular reviews, shaped around your priorities. A conversation about your systems, your team and where IT causes the most frustration is the best starting point.',
+    ],
+  },
+};
+
+export function getITServiceGuidance(slug: string): ITServiceGuidance | undefined {
+  return itSupportGuidance[slug];
+}
