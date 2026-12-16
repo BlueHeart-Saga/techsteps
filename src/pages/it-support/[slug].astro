@@ -12,6 +12,7 @@ import ServiceScopeClarity from '../../components/it-support/ServiceScopeClarity
 import ServiceOverview from '../../components/it-support/ServiceOverview.astro';
 import ServiceGuidance from '../../components/it-support/ServiceGuidance.astro';
 import { getITServiceOverview, getITServiceGuidance } from '../../data/itSupportOverviews';
+import { getITServiceInlineLinks } from '../../data/itSupportInlineLinks';
 import {
   allITSubServices,
   getITServiceBySlug,
@@ -38,6 +39,7 @@ const siblingServices = currentCategory?.services.filter((s) => s.slug !== servi
 const serviceFaqs = getITServiceExpandedFaqs(service);
 const serviceOverview = getITServiceOverview(service.slug);
 const serviceGuidance = getITServiceGuidance(service.slug);
+const serviceInlineLinks = getITServiceInlineLinks(service.slug);
 
 const pageTitle = service.metaTitle || `${service.name} | UK IT Support & Solutions | TechSteps`;
 const pageDescription = service.metaDescription || service.shortDescription;
@@ -221,7 +223,7 @@ const faqSchema = {
   <!-- =====================================================
        3b. TEXT-LED OVERVIEW (no cards: breaks up the card-heavy layout)
   ====================================================== -->
-  {serviceOverview && <ServiceOverview serviceName={service.name} overview={serviceOverview} />}
+  {serviceOverview && <ServiceOverview serviceName={service.name} overview={serviceOverview} links={serviceInlineLinks?.overview} />}
 
   <!-- =====================================================
        4. HIGH-LEVEL ENTERPRISE SECTION: SLA & ARCHITECTURE MATRIX
@@ -353,7 +355,7 @@ const faqSchema = {
   <!-- =====================================================
        6b. TEXT-LED GUIDANCE ("is this right for you?", green band)
   ====================================================== -->
-  {serviceGuidance && <ServiceGuidance serviceName={service.name} guidance={serviceGuidance} />}
+  {serviceGuidance && <ServiceGuidance serviceName={service.name} guidance={serviceGuidance} links={serviceInlineLinks?.guidance} />}
 
   <!-- =====================================================
        7. FREQUENTLY ASKED QUESTIONS (8 TO 10 Q&As)

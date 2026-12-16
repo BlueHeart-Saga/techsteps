@@ -6,13 +6,27 @@
  */
 import Container from '../layout/Container.astro';
 import type { ITServiceOverview } from '../../data/itSupportOverviews';
+import type { InlineLink } from '../../data/itSupportInlineLinks';
+import { segmentWithLinks } from '../../lib/inlineLinks';
 
 interface Props {
   serviceName: string;
   overview: ITServiceOverview;
+  links?: InlineLink[];
 }
 
-const { serviceName, overview } = Astro.props;
+const { serviceName, overview, links = [] } = Astro.props;
+
+// Lead, body paragraphs and takeaway, with existing phrases turned into links.
+const [leadSegments, ...restSegments] = segmentWithLinks(
+  [overview.lead, ...overview.paragraphs, overview.takeaway],
+  links,
+  `${serviceName} overview`,
+);
+const takeawaySegments = restSegments.pop() ?? [];
+const paragraphSegments = restSegments;
+const linkClass =
+  'font-semibold text-[#146B5C] no-underline hover:underline decoration-2 underline-offset-4 hover:text-[#0F623A] transition-colors';
 const headingId = `overview-heading-${serviceName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
@@ -38,18 +52,18 @@ const headingId = `overview-heading-${serviceName.toLowerCase().replace(/[^a-z0-
       <!-- Prose column -->
       <div class="lg:col-span-8 max-w-[68ch]">
         <p class="text-lg sm:text-xl text-slate-800 leading-relaxed font-medium">
-          {overview.lead}
+          {leadSegments.map((s) => (s.href ? <a href={s.href} class={linkClass}>{s.text}</a> : s.text))}
         </p>
 
-        {overview.paragraphs.map((paragraph) => (
+        {paragraphSegments.map((segments) => (
           <p class="mt-5 text-base sm:text-[17px] text-slate-600 leading-[1.8]">
-            {paragraph}
+            {segments.map((s) => (s.href ? <a href={s.href} class={linkClass}>{s.text}</a> : s.text))}
           </p>
         ))}
 
         <blockquote class="mt-8 border-l-4 border-[#0F623A] pl-5 sm:pl-6">
           <p class="text-lg sm:text-xl font-semibold text-[#0F623A] leading-snug font-display">
-            {overview.takeaway}
+            {takeawaySegments.map((s) => (s.href ? <a href={s.href} class={linkClass}>{s.text}</a> : s.text))}
           </p>
         </blockquote>
       </div>

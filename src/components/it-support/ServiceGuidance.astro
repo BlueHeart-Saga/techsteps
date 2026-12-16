@@ -6,13 +6,20 @@
  */
 import Container from '../layout/Container.astro';
 import type { ITServiceGuidance } from '../../data/itSupportOverviews';
+import type { InlineLink } from '../../data/itSupportInlineLinks';
+import { segmentWithLinks } from '../../lib/inlineLinks';
 
 interface Props {
   serviceName: string;
   guidance: ITServiceGuidance;
+  links?: InlineLink[];
 }
 
-const { serviceName, guidance } = Astro.props;
+const { serviceName, guidance, links = [] } = Astro.props;
+const paragraphSegments = segmentWithLinks(guidance.paragraphs, links, `${serviceName} guidance`);
+// Light green on the brand-green band, so links stay readable.
+const linkClass =
+  'font-semibold text-emerald-200 no-underline hover:underline decoration-2 underline-offset-4 hover:text-white transition-colors';
 const headingId = `guidance-heading-${serviceName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
@@ -30,14 +37,14 @@ const headingId = `guidance-heading-${serviceName.toLowerCase().replace(/[^a-z0-
       </h2>
       <div class="mx-auto mt-6 h-1 w-14 rounded-full bg-emerald-300/70" aria-hidden="true"></div>
 
-      {guidance.paragraphs.map((paragraph, index) => (
+      {paragraphSegments.map((segments, index) => (
         <p
           class:list={[
             'leading-[1.8] text-emerald-50/90',
             index === 0 ? 'mt-8 text-lg sm:text-xl text-white font-medium' : 'mt-5 text-base sm:text-[17px]',
           ]}
         >
-          {paragraph}
+          {segments.map((s) => (s.href ? <a href={s.href} class={linkClass}>{s.text}</a> : s.text))}
         </p>
       ))}
 
