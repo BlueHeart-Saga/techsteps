@@ -7,7 +7,7 @@ import { linkServiceText } from '../lib/serviceTextLinks';
 
 const about = await getAboutPage();
 const serviceLinkCounts = new Map<string, number>();
-const linkClass = 'text-[#0F623A] font-semibold underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
+const linkClass = 'text-[#0F623A] font-semibold no-underline hover:underline underline-offset-4 hover:text-[#0c4e2e] transition-colors';
 
 const canonicalUrl = 'https://techsteps.co.uk/about-us';
 const cta = about?.cta;

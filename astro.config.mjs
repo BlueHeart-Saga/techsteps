@@ -35,6 +35,7 @@ export default defineConfig({
     '/information-management': '/services/information-management',
     '/insights/case-studies': '/insights',
     '/case-studies': '/services',
+    '/services/all-equipement-services': '/collection/all-equipement',
     '/it-asset-management-services-uk': '/services/it-asset-tracking-services',
     '/it-asset-management-services': '/services/it-asset-tracking-services',
     '/it-asset-management': '/services/it-asset-tracking-services',
