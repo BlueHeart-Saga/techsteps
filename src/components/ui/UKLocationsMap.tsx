@@ -136,7 +136,7 @@ export default function UKLocationsMap({
           <div style="font-size: 10px; font-weight: 700; color: #146B5C; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1px;">London & South East</div>
           <div style="font-size: 11px; color: #475569; margin-top: 4px; line-height: 1.35;">Unit B, Roebuck Road, Hainault Business Park, IG6 3UF</div>
           <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-size: 10.5px; font-weight: 600; color: #64748B;">020 8501 5050</span>
+            <span style="font-size: 10.5px; font-weight: 600; color: #64748B;">+44 1784 640216</span>
             <a href="${HUBS.hainault.gmapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 10.5px; font-weight: 700; color: #146B5C; text-decoration: underline;">Directions ↗</a>
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function UKLocationsMap({
           <div style="font-size: 10px; font-weight: 700; color: #146B5C; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1px;">Midlands & Regional</div>
           <div style="font-size: 11px; color: #475569; margin-top: 4px; line-height: 1.35;">Rickerscote Hall Lane, Stafford, ST17 4HF</div>
           <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-size: 10.5px; font-weight: 600; color: #64748B;">020 8501 5050</span>
+            <span style="font-size: 10.5px; font-weight: 600; color: #64748B;">+44 1784 640216</span>
             <a href="${HUBS.stafford.gmapsUrl}" target="_blank" rel="noopener noreferrer" style="font-size: 10.5px; font-weight: 700; color: #146B5C; text-decoration: underline;">Directions ↗</a>
           </div>
         </div>

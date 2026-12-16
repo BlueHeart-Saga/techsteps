@@ -112,8 +112,8 @@ async function main() {
           address: 'Rickerscote Hall Ln, Stafford ST17 4HF',
         },
         email: 'collection@techsteps.co.uk',
-        phone: '+44 (0) 20 7946 0888',
-        freephone: '0800 083 4700',
+        phone: '+44 1784 640216',
+        freephone: '+44 1784 640216',
         socialHeading: 'Follow our social media',
       },
     })

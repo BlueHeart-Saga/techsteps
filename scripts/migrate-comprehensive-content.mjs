@@ -372,7 +372,7 @@ async function main() {
         {
           _key: 'sec_3',
           heading: '3. Feedback & Contact Assistance',
-          body: 'We welcome your feedback on the accessibility of the Techsteps website. If you encounter accessibility barriers or require documentation in an alternative format, please contact our Digital Accessibility Team at collection@techsteps.co.uk or call +44 (0) 20 7946 0888.',
+          body: 'We welcome your feedback on the accessibility of the Techsteps website. If you encounter accessibility barriers or require documentation in an alternative format, please contact our Digital Accessibility Team at collection@techsteps.co.uk or call +44 1784 640216.',
         },
       ],
     },
