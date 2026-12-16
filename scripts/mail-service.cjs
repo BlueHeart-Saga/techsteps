@@ -140,22 +140,22 @@ function renderFooter() {
         <table align="center" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto 16px auto;">
           <tr>
             <td style="padding:0 6px;" align="center">
-              <a href="https://www.facebook.com" target="_blank" title="Facebook" style="text-decoration:none; display:inline-block;">
+              <a href="https://www.facebook.com/profile.php?id=61584942775645" target="_blank" title="Facebook" style="text-decoration:none; display:inline-block;">
                 <img src="https://techsteps.co.uk/images/email/icon-facebook.png" width="26" height="26" alt="Facebook" style="display:block; border:0; outline:none; border-radius:50%;" />
               </a>
             </td>
             <td style="padding:0 6px;" align="center">
-              <a href="https://techsteps.co.uk" target="_blank" title="Techsteps Official Website" style="text-decoration:none; display:inline-block;">
+              <a href="https://www.techsteps.co.uk/" target="_blank" title="Techsteps Official Website" style="text-decoration:none; display:inline-block;">
                 <img src="https://techsteps.co.uk/images/email/icon-website.png" width="26" height="26" alt="Website" style="display:block; border:0; outline:none; border-radius:50%;" />
               </a>
             </td>
             <td style="padding:0 6px;" align="center">
-              <a href="https://www.linkedin.com/company/techsteps-uk/" target="_blank" title="LinkedIn" style="text-decoration:none; display:inline-block;">
+              <a href="https://www.linkedin.com/company/techsteps-uk/posts/?feedView=all" target="_blank" title="LinkedIn" style="text-decoration:none; display:inline-block;">
                 <img src="https://techsteps.co.uk/images/email/icon-linkedin.png" width="26" height="26" alt="LinkedIn" style="display:block; border:0; outline:none; border-radius:50%;" />
               </a>
             </td>
             <td style="padding:0 6px;" align="center">
-              <a href="https://www.instagram.com" target="_blank" title="Instagram" style="text-decoration:none; display:inline-block;">
+              <a href="https://www.instagram.com/techsteps_official/" target="_blank" title="Instagram" style="text-decoration:none; display:inline-block;">
                 <img src="https://techsteps.co.uk/images/email/icon-instagram.png" width="26" height="26" alt="Instagram" style="display:block; border:0; outline:none; border-radius:50%;" />
               </a>
             </td>
