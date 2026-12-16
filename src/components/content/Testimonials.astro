@@ -20,6 +20,17 @@ const {
 
 const sanityTestimonials = await getTestimonials();
 
+const distinctAvatars: Record<string, string> = {
+  'Grace Mitchell': '/images/testimonials/client-grace-mitchell.jpg',
+  'Oliver Harrison': '/images/testimonials/client-oliver-harrison.jpg',
+  'Victoria Collins': '/images/testimonials/client-victoria-collins.jpg',
+  'George Richardson': '/images/testimonials/client-george-richardson.jpg',
+  'Benjamin Clarke': '/images/testimonials/client-benjamin-clarke.jpg',
+  'Daniel Whitaker': '/images/testimonials/client-daniel-whitaker.jpg',
+};
+
+const avatarPool = Object.values(distinctAvatars);
+
 // Default 6 enterprise testimonials ordered to match the client design mockup
 const fallbackTestimonials: TestimonialItem[] = [
   {
@@ -30,7 +41,7 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'Enterprise Technology Corp',
     industry: 'Technology',
     rating: 5,
-    avatar: '/images/testimonials/avatar-6.jpg',
+    avatar: distinctAvatars['Grace Mitchell'],
   },
   {
     id: 't2',
@@ -40,7 +51,7 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'Defence Prime Contractor',
     industry: 'Defence',
     rating: 5,
-    avatar: '/images/testimonials/avatar-1.jpg',
+    avatar: distinctAvatars['Oliver Harrison'],
   },
   {
     id: 't3',
@@ -50,7 +61,7 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'NHS Foundation Trust',
     industry: 'Healthcare',
     rating: 5,
-    avatar: '/images/testimonials/avatar-2.jpg',
+    avatar: distinctAvatars['Victoria Collins'],
   },
   {
     id: 't4',
@@ -60,7 +71,7 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'Tier 1 Investment Bank',
     industry: 'Financial Services',
     rating: 5,
-    avatar: '/images/testimonials/avatar-3.jpg',
+    avatar: distinctAvatars['George Richardson'],
   },
   {
     id: 't5',
@@ -70,7 +81,7 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'Central Government Agency',
     industry: 'Central Government',
     rating: 5,
-    avatar: '/images/testimonials/avatar-4.jpg',
+    avatar: distinctAvatars['Benjamin Clarke'],
   },
   {
     id: 't6',
@@ -80,18 +91,9 @@ const fallbackTestimonials: TestimonialItem[] = [
     company: 'Russell Group University',
     industry: 'Education & Research',
     rating: 5,
-    avatar: '/images/testimonials/avatar-5.jpg',
+    avatar: distinctAvatars['Daniel Whitaker'],
   },
 ];
-
-const distinctAvatars: Record<string, string> = {
-  'Grace Mitchell': '/images/testimonials/avatar-6.jpg',
-  'Oliver Harrison': '/images/testimonials/avatar-1.jpg',
-  'Victoria Collins': '/images/testimonials/avatar-2.jpg',
-  'George Richardson': '/images/testimonials/avatar-3.jpg',
-  'Benjamin Clarke': '/images/testimonials/avatar-4.jpg',
-  'Daniel Whitaker': '/images/testimonials/avatar-5.jpg',
-};
 
 const rawSourceList: TestimonialItem[] = (customTestimonials && customTestimonials.length > 0)
   ? customTestimonials
@@ -125,12 +127,22 @@ const sortedList = [...rawSourceList].sort((a, b) => {
   return 0;
 });
 
+const seenAvatars = new Set<string>();
 const items: TestimonialItem[] = sortedList.map((item, index) => {
-  const fallbackAvatar = distinctAvatars[item.author] || `/images/testimonials/avatar-${(index % 6) + 1}.jpg`;
+  const preferredAvatar = distinctAvatars[item.author] || avatarPool[index % avatarPool.length];
+  let resolvedAvatar =
+    item.avatar && !item.avatar.includes('/images/leadership/')
+      ? item.avatar
+      : preferredAvatar;
+  if (seenAvatars.has(resolvedAvatar)) {
+    resolvedAvatar =
+      avatarPool.find((candidate) => !seenAvatars.has(candidate)) || preferredAvatar;
+  }
+  seenAvatars.add(resolvedAvatar);
   const overrides = mockOverrides[item.author] || {};
   return {
     ...item,
-    avatar: item.avatar || fallbackAvatar,
+    avatar: resolvedAvatar,
     ...overrides,
   };
 });
@@ -422,7 +434,7 @@ function getInitials(name: string): string {
       const cards = Array.from(track.querySelectorAll('.testimonial-card-item'));
       if (!cards.length) return;
 
-      const totalOriginal = 6;
+      const totalOriginal = Math.max(1, Math.floor(cards.length / 4)) || 6;
       let singleSetWidth = 0;
 
       const measureSetWidth = () => {

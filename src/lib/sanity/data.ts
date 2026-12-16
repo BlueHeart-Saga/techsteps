@@ -3316,7 +3316,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'Defence Prime Contractor',
     industry: 'Defence',
     rating: 5,
-    avatar: '/images/testimonials/avatar-1.jpg',
+    avatar: '/images/testimonials/client-oliver-harrison.jpg',
     order: 1,
   },
   {
@@ -3327,7 +3327,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'NHS Foundation Trust',
     industry: 'Healthcare',
     rating: 5,
-    avatar: '/images/testimonials/avatar-2.jpg',
+    avatar: '/images/testimonials/client-victoria-collins.jpg',
     order: 2,
   },
   {
@@ -3338,7 +3338,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'Tier 1 Investment Bank',
     industry: 'Financial Services',
     rating: 5,
-    avatar: '/images/testimonials/avatar-3.jpg',
+    avatar: '/images/testimonials/client-george-richardson.jpg',
     order: 3,
   },
   {
@@ -3349,7 +3349,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'Central Government Agency',
     industry: 'Central Government',
     rating: 5,
-    avatar: '/images/testimonials/avatar-4.jpg',
+    avatar: '/images/testimonials/client-benjamin-clarke.jpg',
     order: 4,
   },
   {
@@ -3360,7 +3360,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'Russell Group University',
     industry: 'Education & Research',
     rating: 5,
-    avatar: '/images/testimonials/avatar-5.jpg',
+    avatar: '/images/testimonials/client-daniel-whitaker.jpg',
     order: 5,
   },
   {
@@ -3371,7 +3371,7 @@ export const testimonials: TestimonialItem[] = [
     company: 'Enterprise Technology Corp',
     industry: 'Technology',
     rating: 5,
-    avatar: '/images/testimonials/avatar-6.jpg',
+    avatar: '/images/testimonials/client-grace-mitchell.jpg',
     order: 6,
   },
 ];

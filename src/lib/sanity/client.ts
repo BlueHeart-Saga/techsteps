@@ -1789,13 +1789,15 @@ export async function getRequestCollectionPage(): Promise<RequestCollectionPageD
 }
 
 const DEFAULT_TESTIMONIAL_AVATARS: Record<string, string> = {
-  'Oliver Harrison': '/images/testimonials/avatar-1.jpg',
-  'Victoria Collins': '/images/testimonials/avatar-2.jpg',
-  'George Richardson': '/images/testimonials/avatar-3.jpg',
-  'Benjamin Clarke': '/images/testimonials/avatar-4.jpg',
-  'Daniel Whitaker': '/images/testimonials/avatar-5.jpg',
-  'Grace Mitchell': '/images/testimonials/avatar-6.jpg',
+  'Oliver Harrison': '/images/testimonials/client-oliver-harrison.jpg',
+  'Victoria Collins': '/images/testimonials/client-victoria-collins.jpg',
+  'George Richardson': '/images/testimonials/client-george-richardson.jpg',
+  'Benjamin Clarke': '/images/testimonials/client-benjamin-clarke.jpg',
+  'Daniel Whitaker': '/images/testimonials/client-daniel-whitaker.jpg',
+  'Grace Mitchell': '/images/testimonials/client-grace-mitchell.jpg',
 };
+
+const TESTIMONIAL_AVATAR_POOL = Object.values(DEFAULT_TESTIMONIAL_AVATARS);
 
 const TESTIMONIAL_AUTHOR_RENAMES: Record<string, string> = {
   'Rachel Adams': 'Grace Mitchell',
@@ -1826,11 +1828,14 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
         const seenAvatars = new Set<string>();
         return data.map((item: any, index: number) => {
           const author = TESTIMONIAL_AUTHOR_RENAMES[item.author] || item.author;
-          const fallback = DEFAULT_TESTIMONIAL_AVATARS[author] || `/images/testimonials/avatar-${(index % 6) + 1}.jpg`;
-          let avatar = item.avatar || fallback;
-          // Guard against duplicated avatar values so all 6 testimonials have distinct images
+          const fallback = DEFAULT_TESTIMONIAL_AVATARS[author] || TESTIMONIAL_AVATAR_POOL[index % TESTIMONIAL_AVATAR_POOL.length];
+          let avatar =
+            item.avatar && !String(item.avatar).includes('/images/leadership/')
+              ? item.avatar
+              : fallback;
+          // Guard against duplicated avatar values so all testimonials have distinct images
           if (seenAvatars.has(avatar)) {
-            avatar = fallback;
+            avatar = TESTIMONIAL_AVATAR_POOL.find((candidate) => !seenAvatars.has(candidate)) || fallback;
           }
           seenAvatars.add(avatar);
           return {
