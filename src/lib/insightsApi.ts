@@ -354,6 +354,23 @@ class InsightsApiService {
    * Fetches published content across pages of size <= 50 (MediaHub API cap).
    * When limit is omitted, null, <= 0, or Infinity, fetches all available posts.
    */
+  /**
+   * getContent with retries. A failed page returns null and is not cached, so
+   * retrying avoids silently dropping up to 50 posts when one request times out
+   * (e.g. during a production build).
+   */
+  private async getContentWithRetry(params: any, attempts = 3): Promise<any> {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      const res = await this.getContent(params);
+      if (res && Array.isArray(res.items)) return res;
+      if (attempt < attempts) {
+        await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+      }
+    }
+    console.error(`[insightsApi] MediaHub content page failed after ${attempts} attempts (skip=${params.skip ?? 0})`);
+    return null;
+  }
+
   private async fetchPaginatedContent(
     params: { section_slug?: string; category_slug?: string; limit?: number | null } = {}
   ): Promise<any[]> {
@@ -362,7 +379,7 @@ class InsightsApiService {
     const hasExplicitLimit = typeof limit === "number" && Number.isFinite(limit) && limit > 0;
     const firstPageLimit = hasExplicitLimit ? Math.min(limit, pageSize) : pageSize;
 
-    const firstRes = await this.getContent({
+    const firstRes = await this.getContentWithRetry({
       skip: 0,
       limit: firstPageLimit,
       ...(section_slug && { section_slug }),
@@ -384,7 +401,7 @@ class InsightsApiService {
       const pagePromises = [];
       for (let i = 1; i < pagesToFetch; i++) {
         pagePromises.push(
-          this.getContent({
+          this.getContentWithRetry({
             skip: i * pageSize,
             limit: pageSize,
             ...(section_slug && { section_slug }),

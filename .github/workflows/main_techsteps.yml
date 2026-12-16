@@ -6,10 +6,20 @@ on:
       - main
   workflow_dispatch:
   repository_dispatch:
-    types: [sanity-publish, sanity]
+    types: [sanity-publish, sanity, mediahub-publish]
+  schedule:
+    # Hourly: rebuild only if MediaHub insights changed since the last deploy.
+    - cron: '17 * * * *'
+    # Daily: always rebuild (catches edits inside post bodies).
+    - cron: '40 3 * * *'
 
 permissions:
   contents: read
+
+# Never run two deploys of this app at the same time; queue them instead.
+concurrency:
+  group: deploy-${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -25,10 +35,44 @@ jobs:
           node-version: '22.x'
           cache: 'npm'
 
+      # The site is a static build: MediaHub posts only appear after a rebuild.
+      - name: Fingerprint MediaHub insights
+        id: mediahub
+        run: echo "fingerprint=$(node scripts/mediahub-fingerprint.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: Look up last deployed fingerprint
+        id: lastdeploy
+        uses: actions/cache/restore@v4
+        with:
+          path: .mediahub-fingerprint
+          key: mediahub-${{ steps.mediahub.outputs.fingerprint }}
+          lookup-only: true
+
+      - name: Decide whether to deploy
+        id: decide
+        env:
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          FINGERPRINT: ${{ steps.mediahub.outputs.fingerprint }}
+          ALREADY_DEPLOYED: ${{ steps.lastdeploy.outputs.cache-hit }}
+        run: |
+          deploy=true
+          if [ "$EVENT_SCHEDULE" = "17 * * * *" ]; then
+            if [ "$FINGERPRINT" = "unavailable" ]; then
+              echo "MediaHub unreachable; skipping hourly deploy to avoid publishing an empty Insights section."
+              deploy=false
+            elif [ "$ALREADY_DEPLOYED" = "true" ]; then
+              echo "No MediaHub changes since the last deploy ($FINGERPRINT); skipping."
+              deploy=false
+            fi
+          fi
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
+        if: steps.decide.outputs.deploy == 'true'
         run: npm ci
 
       - name: Build Astro
+        if: steps.decide.outputs.deploy == 'true'
         run: npm run build
         env:
           NODE_ENV: production
@@ -38,11 +82,13 @@ jobs:
           SANITY_DATASET: ${{ secrets.PUBLIC_SANITY_DATASET || secrets.SANITY_DATASET || 'techsteps' }}
 
       - name: Install production dependencies in dist
+        if: steps.decide.outputs.deploy == 'true'
         run: |
           cd dist
           npm install --omit=dev
 
       - name: Verify Astro output
+        if: steps.decide.outputs.deploy == 'true'
         run: |
           echo "Checking Astro build..."
           test -f dist/index.html
@@ -57,6 +103,7 @@ jobs:
           find dist -maxdepth 2 -type f | head -50
 
       - name: Deploy to Azure Web App
+        if: steps.decide.outputs.deploy == 'true'
         uses: azure/webapps-deploy@v3
         with:
           app-name: 'TECHSTEPS'
@@ -65,3 +112,14 @@ jobs:
           clean: true
           restart: true
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_07A0ED0BF0F74B2F8747A08AC90AAD0E }}
+
+      - name: Record deployed fingerprint
+        if: steps.decide.outputs.deploy == 'true' && steps.mediahub.outputs.fingerprint != 'unavailable' && steps.lastdeploy.outputs.cache-hit != 'true'
+        run: echo "${{ steps.mediahub.outputs.fingerprint }}" > .mediahub-fingerprint
+
+      - name: Save deployed fingerprint
+        if: steps.decide.outputs.deploy == 'true' && steps.mediahub.outputs.fingerprint != 'unavailable' && steps.lastdeploy.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .mediahub-fingerprint
+          key: mediahub-${{ steps.mediahub.outputs.fingerprint }}
