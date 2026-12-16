@@ -1,0 +1,58 @@
+---
+/**
+ * Text-led editorial section for IT support sub-pages.
+ * Deliberately has no cards or boxes: it breaks up the card-heavy layout
+ * with readable prose between the scenario cards and the standards grid.
+ */
+import Container from '../layout/Container.astro';
+import type { ITServiceOverview } from '../../data/itSupportOverviews';
+
+interface Props {
+  serviceName: string;
+  overview: ITServiceOverview;
+}
+
+const { serviceName, overview } = Astro.props;
+const headingId = `overview-heading-${serviceName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<section class="py-16 sm:py-20 bg-white border-b border-slate-100" aria-labelledby={headingId}>
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 max-w-6xl mx-auto">
+      <!-- Heading column -->
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#07572F] mb-3 font-mono">
+            {overview.eyebrow || 'In Plain Terms'}
+          </span>
+          <h2
+            id={headingId}
+            class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight font-display leading-tight"
+          >
+            {overview.heading}
+          </h2>
+          <div class="mt-6 h-1 w-14 rounded-full bg-[#0F623A]" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Prose column -->
+      <div class="lg:col-span-8 max-w-[68ch]">
+        <p class="text-lg sm:text-xl text-slate-800 leading-relaxed font-medium">
+          {overview.lead}
+        </p>
+
+        {overview.paragraphs.map((paragraph) => (
+          <p class="mt-5 text-base sm:text-[17px] text-slate-600 leading-[1.8]">
+            {paragraph}
+          </p>
+        ))}
+
+        <blockquote class="mt-8 border-l-4 border-[#0F623A] pl-5 sm:pl-6">
+          <p class="text-lg sm:text-xl font-semibold text-[#0F623A] leading-snug font-display">
+            {overview.takeaway}
+          </p>
+        </blockquote>
+      </div>
+    </div>
+  </Container>
+</section>

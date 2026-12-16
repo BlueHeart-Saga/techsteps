@@ -9,6 +9,8 @@ import FAQSection from '../../components/FAQSection.astro';
 import CTA from '../../components/global/cta.astro';
 import ServiceScenarios from '../../components/it-support/ServiceScenarios.astro';
 import ServiceScopeClarity from '../../components/it-support/ServiceScopeClarity.astro';
+import ServiceOverview from '../../components/it-support/ServiceOverview.astro';
+import { getITServiceOverview } from '../../data/itSupportOverviews';
 import {
   allITSubServices,
   getITServiceBySlug,
@@ -33,6 +35,7 @@ if (service.customRoute) {
 const currentCategory = itSupportCategories.find((c) => c.id === service.categorySlug);
 const siblingServices = currentCategory?.services.filter((s) => s.slug !== service.slug) || [];
 const serviceFaqs = getITServiceExpandedFaqs(service);
+const serviceOverview = getITServiceOverview(service.slug);
 
 const pageTitle = service.metaTitle || `${service.name} | UK IT Support & Solutions | TechSteps`;
 const pageDescription = service.metaDescription || service.shortDescription;
@@ -212,6 +215,11 @@ const faqSchema = {
     footerLabel={service.scenariosFooterLabel}
     scenarios={service.scenarios}
   />
+
+  <!-- =====================================================
+       3b. TEXT-LED OVERVIEW (no cards: breaks up the card-heavy layout)
+  ====================================================== -->
+  {serviceOverview && <ServiceOverview serviceName={service.name} overview={serviceOverview} />}
 
   <!-- =====================================================
        4. HIGH-LEVEL ENTERPRISE SECTION: SLA & ARCHITECTURE MATRIX
