@@ -34,7 +34,7 @@ export default defineConfig({
   redirects: {
     '/information-management': '/services/information-management',
     '/insights/case-studies': '/insights',
-    '/case-studies': '/services',
+    '/case-studies': '/insights',
     '/services/all-equipement-services': '/collection/all-equipement',
     '/it-asset-management-services-uk': '/services/it-asset-tracking-services',
     '/it-asset-management-services': '/services/it-asset-tracking-services',
@@ -96,6 +96,7 @@ export default defineConfig({
           '/book-pickup',
           '/services/book-pickup-services',
           '/insights/case-studies',
+          '/case-studies',
           '/sitemap.xml',
           '/sitemap-index.xml',
           '/it-asset-management-services-uk',

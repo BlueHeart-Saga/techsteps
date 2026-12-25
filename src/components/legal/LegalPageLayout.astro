@@ -247,9 +247,19 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                         : part.text)}
                     </p>
                   )}
-                  {sec.callout && sec.callout.length > 0 && (
+                  {Array.isArray(sec.callout) && sec.callout.length > 0 ? (
                     <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
-                      {sec.callout.map((item) => (
+                      {sec.callout.map((item: any) => (
+                        <div>
+                          {item.label && <strong>{item.label}: </strong>}
+                          <span>{item.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : sec.callout && !Array.isArray(sec.callout) && (sec.callout.title || (sec.callout.items && sec.callout.items.length > 0)) && (
+                    <div class="p-4 rounded-[12px] bg-slate-50 border border-slate-200/80 text-xs sm:text-sm space-y-1 font-mono">
+                      {sec.callout.title && <div class="font-bold text-slate-900 mb-1">{sec.callout.title}</div>}
+                      {sec.callout.items?.map((item: any) => (
                         <div>
                           {item.label && <strong>{item.label}: </strong>}
                           <span>{item.value}</span>
@@ -259,10 +269,10 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                   )}
                   {sec.cards && sec.cards.length > 0 && (
                     <div class="space-y-3">
-                      {sec.cards.map((c) => (
+                      {sec.cards.map((c: any) => (
                         <div class="p-4 rounded-[12px] border border-slate-200 bg-white shadow-2xs">
                           <h3 class="font-semibold text-slate-900 text-base">{c.title}</h3>
-                          <p class="text-sm sm:text-base text-black mt-1 leading-relaxed">{c.text}</p>
+                          <p class="text-sm sm:text-base text-black mt-1 leading-relaxed">{c.text || c.description}</p>
                         </div>
                       ))}
                     </div>
@@ -302,8 +312,15 @@ const heroTitle = pageTitleMap[activeSlug] || title;
                     </ul>
                   ) : sec.listItems && sec.listItems.length > 0 && (
                     <ul class="list-disc pl-5 space-y-2 text-black">
-                      {sec.listItems.map((li) => (
-                        <li>{li}</li>
+                      {sec.listItems.map((li: any) => (
+                        typeof li === 'string' ? (
+                          <li>{li}</li>
+                        ) : (
+                          <li>
+                            {li?.label && <strong>{li.label} </strong>}
+                            {li?.text || li?.value || ''}
+                          </li>
+                        )
                       ))}
                     </ul>
                   )}

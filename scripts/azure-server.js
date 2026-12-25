@@ -473,7 +473,7 @@ const ROOT_REDIRECTS = {
   '/quote': '/request-a-quote',
   '/terms': '/terms-and-conditions',
   '/insights/case-studies': '/insights',
-  '/case-studies': '/services',
+  '/case-studies': '/insights',
 };
 
 const server = http.createServer((req, res) => {
