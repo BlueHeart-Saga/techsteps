@@ -168,12 +168,60 @@ function stripInlineMarkdown(text: string): string {
     .trim();
 }
 
+function escapeHtmlAttr(str: string): string {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function classifyTechStepsUrl(rawUrl: string): { href: string; isInternal: boolean } | null {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return null;
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return null;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return { href: trimmed, isInternal: true };
+  }
+  if (trimmed.startsWith('#')) {
+    return { href: trimmed, isInternal: true };
+  }
+  if (/^(mailto:|tel:)/i.test(trimmed)) {
+    return { href: trimmed, isInternal: true };
+  }
+  try {
+    const normalized = /^[a-z][a-z0-9+.-]*:/i.test(trimmed)
+      ? trimmed
+      : trimmed.startsWith('//')
+        ? `https:${trimmed}`
+        : `https://${trimmed}`;
+    const parsed = new URL(normalized);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'techsteps.co.uk' || host === 'www.techsteps.co.uk') {
+      const path = `${parsed.pathname || '/'}${parsed.search || ''}${parsed.hash || ''}`;
+      return { href: path || '/', isInternal: true };
+    }
+    return { href: parsed.toString(), isInternal: false };
+  } catch {
+    return null;
+  }
+}
+
 function formatInline(text: string): string {
   return text
     // Images
     .replace(/!\[(.*?)\]\((.*?)\)/g, '<figure class="my-8 rounded-2xl overflow-hidden bg-[#F4FAF6]"><img src="$2" alt="$1" class="w-full h-auto object-cover block" loading="lazy" /></figure>')
-    // Links (avoid matching already processed image markdown)
-    .replace(/(?<!\!)\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#146B5C] font-semibold underline decoration-[#146B5C]/40 underline-offset-4 hover:text-[#0D5549] hover:decoration-[#0D5549] transition-colors">$1</a>')
+    // Links (avoid matching already processed image markdown); distinguish internal vs external URLs
+    .replace(/(?<!\!)\[(.*?)\]\((.*?)\)/g, (_m, label: string, rawUrl: string) => {
+      const classified = classifyTechStepsUrl(rawUrl);
+      if (!classified) return label;
+      const safeHref = escapeHtmlAttr(classified.href);
+      const attrs = classified.isInternal
+        ? `href="${safeHref}"`
+        : `href="${safeHref}" target="_blank" rel="noopener noreferrer"`;
+      return `<a ${attrs} class="text-[#146B5C] font-semibold underline decoration-[#146B5C]/40 underline-offset-4 hover:text-[#0D5549] hover:decoration-[#0D5549] transition-colors">${label}</a>`;
+    })
     // Inline code
     .replace(/`([^`]+)`/g, '<code class="bg-[#EDF6F1] text-[#0D5549] px-1.5 py-0.5 rounded text-sm font-mono">$1</code>')
     // Bold / Italic
@@ -203,6 +251,8 @@ function renderArticleWithToc(content: string = ''): { html: string; toc: TocIte
   let listType: 'ul' | 'ol' | null = null;
   let listBuffer: string[] = [];
   let paragraphBuffer: string[] = [];
+  let inCodeBlock = false;
+  let codeBuffer: string[] = [];
 
   const flushList = () => {
     if (!listType || listBuffer.length === 0) {
@@ -233,11 +283,47 @@ function renderArticleWithToc(content: string = ''): { html: string; toc: TocIte
   };
 
   for (const rawLine of lines) {
-    const line = rawLine.trim();
+    const trimmedFence = rawLine.trim();
+
+    if (trimmedFence.startsWith('```')) {
+      flushParagraph();
+      flushList();
+      if (!inCodeBlock) {
+        inCodeBlock = true;
+        codeBuffer = [];
+      } else {
+        inCodeBlock = false;
+        const escapedCode = codeBuffer
+          .join('\n')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        out.push(
+          `<pre class="my-7 p-5 rounded-2xl bg-[#0D1B16] text-[#ECFDF5] overflow-x-auto text-sm font-mono leading-relaxed"><code>${escapedCode}</code></pre>`
+        );
+        codeBuffer = [];
+      }
+      continue;
+    }
+
+    if (inCodeBlock) {
+      codeBuffer.push(rawLine);
+      continue;
+    }
+
+    const line = trimmedFence;
 
     if (!line) {
       flushParagraph();
       flushList();
+      continue;
+    }
+
+    // Horizontal divider
+    if (/^(-{3,}|\*{3,})$/.test(line)) {
+      flushParagraph();
+      flushList();
+      out.push('<hr class="my-9 border-[#D6E7DF]" />');
       continue;
     }
 
@@ -265,6 +351,73 @@ function renderArticleWithToc(content: string = ''): { html: string; toc: TocIte
         `<h3 class="font-display text-[19px] sm:text-[22px] font-bold text-[#0D5549] mt-8 mb-3 tracking-[-0.01em] leading-[1.32]">${formatInline(rawTitle)}</h3>`
       );
       continue;
+    }
+
+    // Pull quote (>>)
+    const pullQuoteMatch = line.match(/^>>\s+(.+)$/);
+    if (pullQuoteMatch) {
+      flushParagraph();
+      flushList();
+      out.push(
+        `<aside class="my-9 py-6 px-6 border-y border-[#146B5C]/25 text-center font-display text-[20px] sm:text-[23px] font-semibold italic text-[#0D1B16] leading-[1.5]">&ldquo;${formatInline(pullQuoteMatch[1].trim())}&rdquo;</aside>`
+      );
+      continue;
+    }
+
+    // Callout (Note:, Tip:, Warning:, Info:, Success:)
+    const calloutMatch = line.match(/^(Note|Tip|Warning|Info|Success):\s+(.+)$/i);
+    if (calloutMatch) {
+      flushParagraph();
+      flushList();
+      const kind = calloutMatch[1].toLowerCase();
+      const boxCls =
+        kind === 'warning'
+          ? 'bg-[#FFF8EB] border-[#D97706]/30 text-[#78350F]'
+          : kind === 'tip' || kind === 'success'
+            ? 'bg-[#ECFDF5] border-[#146B5C]/25 text-[#064E3B]'
+            : 'bg-[#F4FAF6] border-[#146B5C]/25 text-[#0F2922]';
+      out.push(
+        `<div class="my-6 p-5 rounded-2xl border ${boxCls} text-[15.5px] sm:text-[16.5px] leading-[1.7]"><strong class="font-bold uppercase tracking-wider text-xs mr-2">${calloutMatch[1]}:</strong>${formatInline(calloutMatch[2].trim())}</div>`
+      );
+      continue;
+    }
+
+    // Standalone CTA button: [CTA: Label](url)
+    const ctaMatch = line.match(/^\[CTA:\s*(.+?)\]\((.*?)\)$/i);
+    if (ctaMatch) {
+      flushParagraph();
+      flushList();
+      const classified = classifyTechStepsUrl(ctaMatch[2]);
+      if (classified) {
+        const attrs = classified.isInternal
+          ? `href="${escapeHtmlAttr(classified.href)}"`
+          : `href="${escapeHtmlAttr(classified.href)}" target="_blank" rel="noopener noreferrer"`;
+        out.push(
+          `<div class="my-7"><a ${attrs} class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#146B5C] hover:bg-[#0D5549] text-white text-sm font-semibold transition-colors">${escapeHtmlAttr(ctaMatch[1].trim())}</a></div>`
+        );
+      }
+      continue;
+    }
+
+    // Standalone YouTube / Vimeo video URL
+    const standaloneUrlMatch = line.match(/^(https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|vimeo\.com\/)\S+)$/i);
+    if (standaloneUrlMatch) {
+      flushParagraph();
+      flushList();
+      const vUrl = standaloneUrlMatch[1];
+      const ytM = vUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+      const vmM = vUrl.match(/vimeo\.com\/(\d+)/);
+      const embedSrc = ytM
+        ? `https://www.youtube.com/embed/${ytM[1]}`
+        : vmM
+          ? `https://player.vimeo.com/video/${vmM[1]}`
+          : null;
+      if (embedSrc) {
+        out.push(
+          `<div class="my-8 aspect-video rounded-2xl overflow-hidden bg-[#0D1B16]"><iframe src="${escapeHtmlAttr(embedSrc)}" title="Embedded video" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+        );
+        continue;
+      }
     }
 
     // Blockquote
@@ -415,9 +568,10 @@ const authorInitials = authorName
 
         <!-- Subtitle / Editorial Deck -->
         {post.subtitle && (
-          <p class="text-lg sm:text-[21px] text-[#334155] font-normal leading-[1.55] mb-6 max-w-3xl">
-            {post.subtitle}
-          </p>
+          <p
+            class="text-lg sm:text-[21px] text-[#334155] font-normal leading-[1.55] mb-6 max-w-3xl"
+            set:html={formatInline(post.subtitle)}
+          />
         )}
 
         <!-- Borderless Author Attribution -->

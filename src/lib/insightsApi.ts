@@ -671,8 +671,27 @@ class InsightsApiService {
           case "text":
           case "paragraph":
             return val;
-          case "quote":
-            return val ? `> ${val}` : "";
+          case "quote": {
+            if (!val) return "";
+            const author = typeof data.author === "string" && data.author.trim() ? ` — ${data.author.trim()}` : "";
+            return `> ${val}${author}`;
+          }
+          case "pull-quote":
+            return val ? `>> ${val}` : "";
+          case "callout": {
+            if (!val) return "";
+            const tone = String(data.tone || data.variant || "info").toLowerCase();
+            const label = tone === "warning" ? "Warning" : tone === "tip" ? "Tip" : tone === "success" ? "Success" : "Note";
+            return `${label}: ${val}`;
+          }
+          case "code":
+            return val ? `\`\`\`${data.language || ""}\n${val}\n\`\`\`` : "";
+          case "cta": {
+            const label = val || data.label || "Learn more";
+            return data.url ? `[CTA: ${label}](${data.url})` : label;
+          }
+          case "divider":
+            return "---";
           case "list":
           case "bullet-list":
             return (data.items || [])
